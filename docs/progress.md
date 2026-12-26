@@ -1,0 +1,186 @@
+# Build Progress Log — *Ankunft: Freiburg*
+
+A chronological log of everything built, decided, fixed, and verified as we bring Season 1 (A1 Freiburg) to life.
+
+---
+
+## Timeline
+
+### 1. Project Kickoff & Planning Docs
+- Locked in core design decisions: **Season 1 (Goethe A1 in Freiburg)** first, **Vite + React + TypeScript + Tailwind + `inkjs`**, international university student protagonist arriving with 2 suitcases & tight budget, and **painterly 2D illustrated scenes + expressive portraits**.
+- Initialized the workspace in `d:\explore\learning-german` with Vite 8, React 19, TypeScript, Tailwind CSS v4, `inkjs`, `zustand`, `framer-motion`, and `lucide-react`.
+- Added `src/vite-env.d.ts` for Vite client/CSS/raw asset TypeScript declarations and verified clean initial build (`tsc -b && vite build`).
+- Authored foundational planning documents:
+  - `docs/idea.md` — Core vision & 3-season A1→B1 arc (Freiburg → Leipzig → Berlin).
+  - `docs/series-bible.md` — Protagonist, Freiburg setting, 6 recurring characters, and core learning mechanics.
+  - `docs/season1-freiburg-map.md` — 10-episode Goethe A1 curriculum & story grid.
+  - `docs/architecture.md` — Folder layout, Ink tag protocol, and TypeScript data contracts.
+
+### 2. Illustrated Art Pipeline (Episode 1)
+- Generated painterly 2D illustrated artwork and copied into `public/assets/`:
+  - `public/assets/scenes/hbf_platform.jpg` (Freiburg Hauptbahnhof morning platform with ICE train).
+  - `public/assets/portraits/frau_sommer.jpg` (Frau Sommer warm station portrait).
+- Hit temporary Nano Banana server 503 capacity limits on the remaining 5 assets (`hbf_tram_bridge`, `tram_vag_interior`, `stusie_exterior`, `herr_richter`, `jonas_weber`).
+- Built custom stylized SVG architectural backdrops (`SceneBackdrop.tsx`) and character portrait illustrations (`CharacterStage.tsx`) as seamless fallbacks—ready to automatically switch to generated `.jpg` illustrations the moment they are added to `public/assets/`.
+
+### 3. Core Engine, State Store & Curated A1 Lexicon
+- Created strict TypeScript domain types in `src/types/game.ts`.
+- Created cast & location registries in `src/data/characters.ts` and `src/data/scenes.ts`.
+- Authored curated Episode 1 Goethe A1 lexicon in `src/data/dictionary.ts` (110+ German words & conjugated forms with `der`/`die`/`das` gender metadata, plurals, English glosses, and Freiburg cultural tips).
+- Built the narrative & learning engine:
+  - `src/engine/tagParser.ts` — Parses `# scene:`, `# lighting:`, `# speaker:`, `# mood:`, `# register:`, `# prop:`, `# satzbau:`, `# phone_ping:`, `# euro:`, `# kultur:`, `# vocab:`, `# upgrade:`, `# xray:`, `# freeze_hint_1..3:`, `# english:`, and `# episode_complete:`.
+  - `src/engine/tokenizer.ts` — Tokenizes German sentences into clickable dictionary words with Grammar X-Ray role spans.
+  - `src/engine/inkRunner.ts` — Compiles `.ink` scripts client-side via `inkjs/full`, binds player/game variables, and steps beats & choices cleanly.
+  - `src/store/useGameStore.ts` — Persisted Zustand store (`ankunft-freiburg-v1`) managing €450 budget, *Kultur-Meter*, *DeutschPhone* chat & ledger, *Notizbuch*, phrasing upgrades, HUD toasts, and learning toggles.
+
+### 4. Episode 1 Screenplay & Interactive Mechanics
+- Authored full branching Episode 1 screenplay (`src/data/episodes/ep01.ink` — **„Endlich in Freiburg“**) spanning 4 Freiburg scenes: Gleis 3 arrival with Frau Sommer, Stühlingerbrücke tram stop & VAG kiosk, inside VAG Linie 4 (*Entwerter* stamp trap + Herr Richter ticket inspection), and StuSie dorm courtyard arrival with Jonas.
+- Authored `src/data/episodes/ep01.meta.ts` with the 10-episode Season 1 roadmap, incoming *DeutschPhone* messages from Jonas, two *Satzbau* challenges, and Episode Autopsy phrasing upgrades.
+- Built the complete visual-novel & active-learning UI:
+  - `src/components/TitleScreen.tsx` — Hero landing screen, customizable protagonist name, and 10-episode Season 1 roadmap.
+  - `src/components/stage/SceneBackdrop.tsx` & `CharacterStage.tsx` — Full-bleed painterly scenes, lighting grades, location plates, and Persona-style framed character portraits with mood badges.
+  - `src/components/stage/HudBar.tsx` — Top HUD with live € Konto, Kultur-Meter bar, `der/die/das` gender toggle, Grammar X-Ray toggle, English Assist toggle, DeutschPhone unread badge, Notizbuch counter, and animated feedback toasts.
+  - `src/components/dialogue/InteractiveText.tsx` & `DialogueBox.tsx` — Click-any-word dictionary popovers, gender color-coding, Grammar X-Ray inline annotations, formal `Sie` / casual `du` register pills, and 3-Tier Freeze Shield rescue hints.
+  - `src/components/mechanics/PropInspector.tsx` — Interactive Freiburg Hbf DB signboard and VAG Ticket Kiosk (*Einzelfahrschein €2.80* vs *Regio24 €10.80* vs *Ohne Ticket*).
+  - `src/components/mechanics/SatzbauModal.tsx` — Tactile word-tile sentence-order snapping challenges with 3-tier Freeze Shield and live German word-order feedback.
+  - `src/components/mechanics/EpisodeAutopsy.tsx` — Post-episode debrief showing remaining budget, Kultur-Meter rank, phrasing/culture upgrades, and Goethe A1 skills practiced.
+  - `src/components/overlays/DeutschPhone.tsx` & `NotizbuchDrawer.tsx` — Diegetic smartphone (Chat, VAG live departures, Konto ledger, Briefkasten 14-day *Anmeldung* countdown) and filterable *Notizbuch*.
+
+### 5. Automated Verification & Bug Fixes
+- **Bug caught & fixed (Ink tag syntax):** Smoke-testing `ep01.ink` with `inkjs/full` revealed that `|` inside Ink `# kultur:` / `# euro:` tags conflicts with Ink's inline conditional syntax. Switched delimiter to `::` in `tagParser.ts` and `ep01.ink` → 0 compiler errors.
+- **Bug caught & fixed (Freeze Shield tag attachment):** Moving `# freeze_hint_1..3` tags directly onto the dialogue line block immediately above choices eliminated empty tag-only beats before choices.
+- **Verified all 5 major Episode 1 branches end-to-end** via Node + `inkjs/full`:
+  - Polite + Single Ticket + Stamped (26 beats → complete)
+  - Casual + Single Ticket + Unstamped + Polite Apology (28 beats → complete)
+  - Casual + Single Ticket + Unstamped + €60 Fine (27 beats → complete)
+  - Station Signboard + Day Ticket + Stamped (23 beats → complete)
+  - No Ticket + €60 Fine (23 beats → complete)
+- Verified clean TypeScript + Vite production build (`tsc -b && vite build` → 0 errors).
+
+### 6. Live Browser Playtest & Polish Pass
+- Started Vite dev server cleanly on `http://127.0.0.1:5180/` (fixed PowerShell positional argument quirk with `npx vite --port 5180 --host 127.0.0.1`).
+- Ran full end-to-end interactive browser playtest across Title Screen → Freiburg Hbf → Frau Sommer (dictionary popover, Grammar X-Ray, Freeze Shield) → Stühlingerbrücke → DeutschPhone unread chat → Satzbau #1 → VAG Ticket Kiosk (`€450.00 → €447.20`) → Entwerter stamp → Herr Richter inspection → StuSie arrival & Jonas Satzbau #2 → Episode 1 Autopsy (`Freiburg-Profi 🌟`, `90 / 100 Kultur`, `48 Notizbuch entries`).
+- **Fixes applied from live browser testing:**
+  - Added `translate="no" class="notranslate"` and `<meta name="google" content="notranslate" />` to `index.html` so Chrome Auto-Translate never translates the German learning dialogue or mutates React DOM nodes.
+  - Added an inline SVG favicon to `index.html` (eliminated `/favicon.ico` 404).
+  - Floated the tap-any-word `WordPopover` above the dialogue line (`InteractiveText.tsx`) and tuned `CharacterStage` height across desktop viewports so choices, portrait, and popover stay cleanly above the fold on 720p screens.
+  - Polished 3 minor `ep01.ink` metadata lines (`# xray:` match alignment on Frau Sommer & Herr Richter lines, narrator attribution on the scanner prompt, and removed literal asterisks on the Entwerter choice).
+- Re-verified clean production build (`tsc -b && vite build` → 0 errors).
+
+### 7. Core Philosophy Locked — "Real Germany vs. Textbook German" Manifesto
+- Aligned deeply on the real newcomer experience: when a student lands in Germany for the first time, textbook phrases fall apart because the real world is 100% German and moves fast.
+- Permanently codified the **Real Germany Struggle & Decode Manifesto** across all planning documents:
+  - `docs/idea.md` — Added Section 1B (*The Core Manifesto: Real Germany vs. Textbook German*): struggling protagonist, 100% pure German props (zero printed English), relatable newcomer inner voice that shifts into German over time, built-in survival escapes (*„Wie bitte?“*, *„Langsamer, bitte!“*), and real-world friction in every episode.
+  - `docs/series-bible.md` — Updated Protagonist profile & Design Guardrails to enforce non-robotic beginner phrasing, pure-German tappable props, and NPC slow-down/rephrase behavior.
+  - `docs/season1-freiburg-map.md` — Added Section 2B (*Real-World Friction Matrix: Textbook vs. Real Germany*) mapping the exact authentic German traps across all 10 Freiburg episodes.
+
+### 8. Episode 1 Realism Upgrade & Ultra-Easy Tap-to-Decode Navigation
+- Expanded `src/data/dictionary.ts` to 170+ real-world A1 words with **compound word breakdowns** (`Stadt + Bahn + Brücke`, `ent- + Wert`, `Einzel + Fahr + Schein`, `Preis + Stufe`, `Wohnung + Geber + Bestätigung`) and full coverage across dialogue, choices, signs, ticket machine, PA announcements, and DeutschPhone.
+- Upgraded `src/components/dialogue/InteractiveText.tsx` with `Esc`/outside-click popover dismiss, compound word-piece callouts, and `popoverPosition="inline" | "above"` so popovers never clip inside modals or push below the fold.
+- Upgraded `src/components/dialogue/DialogueBox.tsx` with:
+  - Distinct visual treatments for **Inner Thoughts** (`💭 Alex · Inner Thought`), **PA Announcements** (`🔊 VAG Lautsprecher`), and **NPC Formal `Sie` / Casual `du`**.
+  - One-click **Decode Choices** toggle right beside Freeze Shield so beginners can tap and decode every German word inside dialogue options without accidentally selecting one.
+- Added **Dialogue History (`Verlauf` / `Log`) drawer** (`src/components/overlays/HistoryDrawer.tsx` + HUD button) so learners can always re-read and tap any previous German line they clicked past.
+- Upgraded `src/components/mechanics/PropInspector.tsx` and `src/components/overlays/DeutschPhone.tsx` to **100% pure authentic German** (removed printed English footnotes on DB signboard & VAG kiosk) with **every German word tappable** and separate `Kaufen` action buttons on the ticket kiosk.
+- Added a **Word Meanings** toggle inside `SatzbauModal.tsx` so beginners can peek at word glosses while practicing German word order.
+- Rewrote `src/data/episodes/ep01.ink` around the *Real Germany vs. Textbook German* manifesto:
+  - Opening VAG/ICE PA announcement + Alex's relatable struggling Day-1 inner voice.
+  - Natural fast German from Frau Sommer (*„Kommen Sie allein klar, oder soll ich kurz mit anpacken?“*) with the real newcomer survival escape (**„Äh… wie bitte? Langsamer, bitte? Ich bin neu in Deutschland.“**) that makes her genuinely slow down and rephrase in clear A1 German.
+  - Pure-German DB Signboard + VAG Ticket Kiosk decoding moments, tram PA (`Zurückbleiben bitte!`), honest struggling beginner inspection apology, and earned Day-1 arrival payoff.
+- Verified all 5 Episode 1 branches end-to-end (`Slowdown+Single+Stamped`, `Polite+Single+Unstamped+Honest`, `Casual+Single+Unstamped+Fine`, `Polite+Day+Stamped`, `NoTicket+Fine`) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
+- Verified live in Chrome at `http://127.0.0.1:5180/` with zero console errors, zero 404s, and zero Chrome auto-translate interference across all 6 new features (PA Announcement, Inner Thought panel, floating `anpacken` popover, `Decode Choices` + `Langsamer, bitte?` slow-down loop, `Log` history drawer, pure-German DB signboard & VAG kiosk with `Word pieces` compound breakdowns, and Satzbau `Word Meanings`).
+- Applied 3 final micro-UX fixes spotted during live testing: prevented `Kaufen` button shift on first click while an inline popover is open (`click` dismiss + top-aligned CTA), forced crisp high-contrast white text on the red-orange VAG kiosk header while keeping every word tappable, and prevented Satzbau's `Word Meanings` toggle from wrapping + added `der`/`die`/`das` glosses on article tiles.
+
+### 9. Complete Visual Overhaul — 7/7 Cohesive Watercolor-and-Ink Artwork & Cinema FX
+- Generated all 5 previously missing Episode 1 illustrations one-by-one in a unified **Franco-Belgian ligne-claire ink & luminous watercolor** style matching `hbf_platform.jpg` and `frau_sommer.jpg`:
+  - `public/assets/scenes/hbf_tram_bridge.jpg` — Stühlingerbrücke elevated tram stop, red-and-white VAG tram, Black Forest hills & Freiburger Münster spire.
+  - `public/assets/scenes/tram_vag_interior.jpg` — Sunlit modern Freiburg VAG tram interior with the bright yellow *Entwerter* box mounted right beside the glass doors.
+  - `public/assets/scenes/stusie_exterior.jpg` — Golden-autumn Studentensiedlung (*StuSie*) dorm courtyard with parked student bicycles and warm cobblestone walkway.
+  - `public/assets/portraits/herr_richter.jpg` — VAG ticket inspector portrait in dark-navy silver-trimmed uniform holding a ticket scanner.
+  - `public/assets/portraits/jonas_weber.jpg` — Friendly biology student neighbor portrait in olive corduroy overshirt & backpack strap.
+- Upgraded `src/index.css` and `src/components/stage/SceneBackdrop.tsx` with living European-cinema presentation:
+  - Slow Ken Burns camera drift (`animate-ken-burns`) on stationary locations and subtle rhythmic tram-ride sway (`animate-tram-sway`) inside VAG Linie 4.
+  - Scene-specific ambient atmospheric effects: golden canopy sunbeams & floating dust motes (`hbf_platform`), crisp Freiburg sun flare (`hbf_tram_bridge`), passing cabin sunlight sweeps (`tram_vag_interior`), and drifting golden autumn leaves (`stusie_exterior`).
+  - Animated European-cinema **Location Stamp Title Card** on every scene change before settling cleanly into the top-left location badge.
+  - Active-speaker subtle vignette focus (`hasActiveSpeaker`) to make dialogue & portraits pop.
+- Upgraded `src/components/stage/CharacterStage.tsx` with a warm double-bordered **watercolor-editorial portrait card**, gentle idle breathing motion (`animate-portrait-breathe`), and mood-tinted studio glow.
+- Upgraded `src/components/TitleScreen.tsx` hero backdrop with slow Ken Burns motion and brighter luminous watercolor visibility.
+- Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+- Live browser visual walkthrough at `http://127.0.0.1:5180/` confirmed all **7/7 artwork assets** return `200 OK` with zero SVG fallbacks, zero 404s, and zero console errors across Title Screen, Freiburg Hbf, Stühlingerbrücke, VAG Tram Interior, and StuSie Courtyard.
+
+### 10. True Step-Back (`← Zurück`) & Undo Navigation
+- Added full state-snapshot undo stack in `src/App.tsx` + `restoreSnapshotState` in `src/store/useGameStore.ts` capturing exact `inkjs` story state (`saveStateJson` / `loadStateJson`), Euros, Kultur-Meter, DeutschPhone messages, upgrades, and dialogue history before every beat, choice, ticket purchase, and Satzbau submission (while preserving manually saved *Notizbuch* notes).
+- Added a crisp **`← Zurück`** button right in `src/components/dialogue/DialogueBox.tsx` plus `ArrowLeft` / `Backspace` keyboard shortcuts so accidentally clicking the dialogue box, pressing `Space`, or misclicking a choice can always be undone cleanly in one click.
+
+### 11. Complete "Baden Editorial Cinema" Premium UI Redesign (Eliminating Generic AI UI)
+- Replaced generic Tailwind dark-mode SaaS styling, harsh neon-amber badges, and UI emojis with a cohesive **European Indie Cinema / Editorial Print** visual identity tailored to our Franco-Belgian watercolor artwork:
+  - **Bespoke Typography (`index.html`, `src/index.css`):** Paired **`Fraunces`** (optical editorial serif) for titles, character names & inner thoughts + **`Plus Jakarta Sans`** for crisp German reading + **`JetBrains Mono`** for tabular prices, timestamps, PA displays & indices.
+  - **Refined Palette:** Warm Espresso Ink (`#110f0d`, `surface-cinema`), Cream Parchment (`#f5efe3` / `#f4ebd9`), Brushed Brass (`#d4a353`), and harmonious ceramic gender hues (`der` cobalt porcelain, `die` Baden terracotta, `das` Black Forest sage, `plural` muted wisteria).
+  - **Title Screen (`TitleScreen.tsx`):** Rebuilt as a full-bleed A24 cinema opening letting `hbf_platform.jpg` breathe edge-to-edge, minimalist underline protagonist field, featured widescreen Episode 01 still card, and clean architectural chapter index for Episodes 02–10.
+  - **Floating Cinema HUD (`HudBar.tsx`):** Removed heavy opaque header bar; replaced with two whisper-quiet floating glass clusters so the watercolor sky fills the entire viewport.
+  - **Portrait Stage (`CharacterStage.tsx`):** Mounted character portraits in museum-matte cream passe-partout lithograph frames (`#f4ebd9`) honoring their parchment watercolor backgrounds.
+  - **Dialogue Canvas & Pocket Dictionary (`DialogueBox.tsx`, `InteractiveText.tsx`):** Airy fine-press dialogue canvas, literary italic Inner Thoughts, authentic DB-blue monospace PA strip, whisper-quiet on-demand `Decode Choices` & `Freeze Shield` pills, and pocket-dictionary word popover.
+  - **Tactile Props & Overlays:** Authentic Bahnhofsblau DB enamel signboard & VAG crimson touchscreen kiosk (`PropInspector.tsx`), letterpress Satzbau atelier (`SatzbauModal.tsx`), beveled obsidian smartphone chassis (`DeutschPhone.tsx`), Moleskine-style ruled pocket notebook (`NotizbuchDrawer.tsx`), Drehbuch script log (`HistoryDrawer.tsx`), and Freiburg Episode Dossier (`EpisodeAutopsy.tsx`).
+- **Live Browser UI Audit & 9 Precision Fixes Applied:**
+  - Decoupled `CharacterStage` from vertical flex flow (`App.tsx`, `CharacterStage.tsx`, `DialogueBox.tsx`) so all 3 dialogue choices, Frau Sommer's full prompt, `← Zurück`, and portrait stay 100% visible above the fold on 720p laptop viewports.
+  - Added a dedicated full-width Pocket Dictionary Decode Tray inside `PropInspector.tsx` so tapping words in narrow 2-column DB signboard tiles never distorts card height or clips `×`.
+  - Grouped words with trailing punctuation (`?`, `!`, `.`, `,`) in `InteractiveText.tsx` to eliminate orphaned punctuation line-wraps, and left-constrained floating dialogue popovers (`max-w-lg`) so they never clip character portraits.
+  - Aligned the corner location capsule with the HUD grid on a smoked-glass pill for sky legibility, reset `NotizbuchDrawer` scroll on open/filter switch, equalized VAG Kiosk valid-fare button styling so players genuinely decode `Preisstufe 1` vs. `Gesamtnetz`, tightened `DeutschPhone` eyebrow wrapping, and added input `id`/`name` + stronger top hero contrast on `TitleScreen.tsx`.
+
+### 12. Adaptive Freiburg Soundtrack & Tactile Foley Engine (`soundEngine.ts`)
+- Built a $0-dependency Web Audio API acoustic film-score and foley engine (`src/engine/soundEngine.ts`) using procedural warm hall convolution reverb, felt-piano harmonic synthesis, breathing acoustic pad beds, and subtle filtered tram rail ambience.
+- Composed **5 adaptive musical themes** that transition smoothly across locations & screens:
+  - *Morgen am Gleis* (Title & Freiburg Hbf)
+  - *Freiburg im Licht* (Stühlingerbrücke)
+  - *Linie 4 · Richtung Messe* (Inside VAG Tram + subtle rail hum)
+  - *Ankunft in der StuSie* (StuSie Courtyard)
+  - *Abendlicht über Freiburg* (Episode Autopsy Dossier)
+- Added subtle tactile UI & world foley sounds: paper step clicks, gender-pitched kalimba word-tap notes, choice confirmations, *DeutschPhone* chime, mechanical *KLICK-KLACK* **Entwerter** ticket punch, Euro coin chime, Kultur feedback intervals, and Satzbau success chord.
+- Added persisted `audioMuted` and `musicVolume` controls to `useGameStore.ts` and embedded a sleek **`MusicControl`** widget (mute toggle, volume popover & now-playing Freiburg track title) in both `TitleScreen.tsx` and the floating `HudBar.tsx`.
+- Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
+### 13. Tap-to-Pronounce German Speech Engine (`pronouncer.ts` — 100% Free `de-DE`)
+- Built `src/engine/pronouncer.ts` using the browser-native **Web Speech API (`de-DE`)**, automatically ranking the highest-quality German neural/natural voices available on the user's device (*Microsoft Online Natural*, *Google Deutsch*, *Apple Anna/Helena*, *Hedda/Stefan*) with zero API cost and zero backend dependencies.
+- Added smooth **soundtrack ducking** (`soundEngine.duckMusic`) so the Freiburg piano score dips gently while German pronunciation plays and swells back up afterward.
+- Automatically pronounces nouns **with their grammatical article** (e.g., tapping *Fahrkarte* speaks *„die Fahrkarte“*) to train `der`/`die`/`das` instinctively on every tap.
+- Added interactive audio controls across the entire app:
+  - **Auto-pronounce on word tap** (respects Mute setting) + **`Hören` (normal)** and **`0.6×` (slow)** replay buttons inside every `PocketDictionaryCard` (`InteractiveText.tsx`).
+  - **`Vorlesen`** button on German dialogue & PA lines (`DialogueBox.tsx`) to hear the entire German sentence aloud.
+  - Individual **`🔊`** audio buttons on every saved entry in **`NotizbuchDrawer.tsx`**.
+  - Clean speech cancellation (`pronouncer.stop()`) when advancing or stepping back.
+
+### 14. Real Audio Track Files (`public/assets/audio/`) & Upgraded Pronunciation UX
+- Created an offline stereo acoustic film-score renderer (`scripts/generate-audio.mjs`) and rendered all **5 seamlessly looping 32 kHz 16-bit stereo `.wav` soundtrack files** directly into `public/assets/audio/` (+ `README.md`) so the user can preview or replace any track directly:
+  - `public/assets/audio/01_morgen_am_gleis.wav`
+  - `public/assets/audio/02_freiburg_im_licht.wav`
+  - `public/assets/audio/03_linie_4_tram.wav`
+  - `public/assets/audio/04_ankunft_stusie.wav`
+  - `public/assets/audio/05_abendlicht_dossier.wav`
+- Upgraded `src/engine/soundEngine.ts` to stream, cache, and smoothly crossfade the real `.wav` tracks from `public/assets/audio/` with sample-accurate zero-gap looping and speech ducking.
+- Added an interactive **5-track live preview list** inside `MusicControl.tsx` (plus animated brass equalizer bars).
+- Completely redesigned the word pronunciation controls (replacing the flat `Hören` / `0.6×` pills):
+  - Added reactive speaking-state subscriptions (`pronouncer.subscribe`) and toggle play/stop (`toggleSpeakGerman`) in `src/engine/pronouncer.ts`.
+  - Built a unified tactile **Pronunciation Bar** inside `PocketDictionaryCard` (`InteractiveText.tsx`) showing the exact spoken German phrase (e.g. `„die Fahrkarte“`), Play/Stop button with live animated 3-bar brass equalizer waveform while speaking, and a clean segmented speed toggle (`1× Normal` | `0.6× Langsam`).
+  - Added live equalizer waveform & Stop feedback on `DialogueBox` (`Vorlesen`) and `NotizbuchDrawer` audio buttons.
+- Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
+### 15. Removed Synthetic WAV Audio — Upgraded Engine for Real Studio `.mp3`/`.ogg`/`.wav` Tracks
+- Deleted the programmatically synthesized `.wav` files and `scripts/generate-audio.mjs` after user review caught comb-filter/synth artifacts (real recorded or AI-studio music is vastly better than procedural sine synthesis).
+- Updated `src/engine/soundEngine.ts` to auto-resolve `.mp3` → `.ogg` → `.wav` inside `public/assets/audio/` cleanly (silently skipping missing files until real studio tracks are dropped in, while keeping smooth crossfading, speech ducking, and crisp UI micro-SFX ready).
+
+### 16. Installed 5 Studio Lyria 3 Soundtrack MP3s & Upgraded to Dual-Deck Streaming Engine
+- Verified all 5 user-generated Lyria 3 `.mp3` tracks inside `public/assets/audio/`:
+  - `01_morgen_am_gleis.mp3` (4.22 MB) — Title & Freiburg Hbf
+  - `02_freiburg_im_licht.mp3` (4.28 MB) — Stühlingerbrücke
+  - `03_linie_4_tram.mp3` (4.31 MB) — Inside VAG Tram Linie 4
+  - `04_ankunft_stusie.mp3` (3.82 MB) — StuSie Courtyard
+  - `05_abendlicht_dossier.mp3` (4.24 MB) — Episode Autopsy Dossier
+- Upgraded `src/engine/soundEngine.ts` to a **dual-deck streaming `HTMLAudioElement` + Web Audio `GainNode`** engine for instant playback (<100ms startup, minimal RAM footprint vs. full PCM decoding), silky 1.4s crossfades between Freiburg scenes, balanced background mixing (`0.52`), and smooth speech ducking (`0.14`) whenever German pronunciation plays.
+- Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
+---
+
+## Next Up
+- User playtest & sign-off on Episode 1 (*„Endlich in Freiburg“*).
+- Begin **Episode 2 (*„Willkommen im Wohnheim“*)** with *Hausmeister* Herr Hoffmann & *StuSie* dorm check-in.

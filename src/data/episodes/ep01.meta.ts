@@ -1,0 +1,226 @@
+import type {
+  EpisodeSummaryMeta,
+  PhoneMessage,
+  PhrasingUpgrade,
+  SatzbauChallenge,
+} from '../../types/game';
+
+export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
+  {
+    number: 1,
+    titleDe: 'Endlich in Freiburg',
+    titleEn: 'Finally in Freiburg',
+    setting: 'Freiburg Hbf & VAG Linie 4',
+    day: 1,
+    playable: true,
+    grammarGoals: ['Sie vs. du', '„Langsamer, bitte!“ Survival', 'sein (bin/bist/ist/sind)', 'Ja/Nein-Fragen & Preise'],
+    a1Skills: [
+      'Survive fast real-world German with „Wie bitte? Langsamer, bitte?“',
+      'Decode pure-German DB signs & VAG ticket kiosks (Preisstufe 1)',
+      'Validate (entwerten) a paper transit ticket & handle an inspection in „Sie“',
+      'Switch naturally to student „du“ and introduce yourself to Jonas',
+    ],
+    description:
+      'Step off the ICE at Gleis 3 with two heavy suitcases, €450, and 8% battery. Navigate the VAG tram to StuSie without getting hit with a €60 fine.',
+  },
+  {
+    number: 2,
+    titleDe: 'Willkommen im Wohnheim',
+    titleEn: 'Welcome to the Dorm',
+    setting: 'StuSie Korridor',
+    day: 1,
+    playable: false,
+    grammarGoals: ['Präsens (wohnen, studieren)', 'Personalpronomen', 'Buchstabieren'],
+    a1Skills: ['Check in with strict Hausmeister Herr Hoffmann'],
+    description: 'Collect your dorm key, respect Ruhezeit rules, and survive your first German form.',
+  },
+  {
+    number: 3,
+    titleDe: 'Einmal Brötchen, bitte!',
+    titleEn: 'Bread Rolls, Please!',
+    setting: 'Bäckerei Becker',
+    day: 2,
+    playable: false,
+    grammarGoals: ['der / die / das & ein / eine', 'ich möchte / ich hätte gern', 'Zahlen 20–100'],
+    a1Skills: ['Order breakfast & handle „Nur Barzahlung!“'],
+    description: 'Face a growing bakery queue when your pastry sells out and the card reader breaks.',
+  },
+  {
+    number: 4,
+    titleDe: 'Kasse 2 öffnet!',
+    titleEn: 'Register 2 Now Open!',
+    setting: 'REWE Supermarkt',
+    day: 3,
+    playable: false,
+    grammarGoals: ['Akkusativ (den/einen/keinen)', 'nicht vs. kein', 'Plural'],
+    a1Skills: ['Use the Pfandautomat & survive fast checkout patter'],
+    description: 'Return bottles for Pfand and decode Kevin’s lightning-fast checkout questions.',
+  },
+  {
+    number: 5,
+    titleDe: 'Mülltrennung & Mitbewohner',
+    titleEn: 'Trash Sorting & Roommates',
+    setting: 'StuSie Gemeinschaftsküche',
+    day: 5,
+    playable: false,
+    grammarGoals: ['Possessivartikel', 'Trennbare Verben', 'Uhrzeit'],
+    a1Skills: ['Decode the Hausordnung & text about daily routines'],
+    description: 'Herr Hoffmann left a stern note on the kitchen bins. Time to master Mülltrennung.',
+  },
+  {
+    number: 6,
+    titleDe: 'Kaffee in der Mensa',
+    titleEn: 'Coffee at the Mensa',
+    setting: 'Uni-Mensa Rempartstraße',
+    day: 6,
+    playable: false,
+    grammarGoals: ['Modalverben (können/müssen/wollen)', 'Stammvokalwechsel', 'gern / lieber'],
+    a1Skills: ['Read the Mensa menu & talk about hobbies'],
+    description: 'Lunch with Jonas and Mina—decode the daily menu and make weekend plans.',
+  },
+  {
+    number: 7,
+    titleDe: 'Samstag auf dem Münstermarkt',
+    titleEn: 'Saturday at the Cathedral Market',
+    setting: 'Freiburger Münstermarkt',
+    day: 8,
+    playable: false,
+    grammarGoals: ['Imperativ (du/ihr/Sie)', 'Lokale Präpositionen', 'Wetter'],
+    a1Skills: ['Buy fresh produce by weight & avoid stepping in a Bächle'],
+    description: 'Haggle in grams and kilos at Freiburg’s iconic cathedral market before Sonntagsruhe.',
+  },
+  {
+    number: 8,
+    titleDe: 'Ich habe Fieber!',
+    titleEn: 'I Have a Fever!',
+    setting: 'Hausarztpraxis & Apotheke',
+    day: 10,
+    playable: false,
+    grammarGoals: ['sollen', 'Präteritum (war/hatte)', 'Temporale Präpositionen'],
+    a1Skills: ['Book a doctor Termin & describe symptoms'],
+    description: 'An autumn cold strikes. Cancel plans on DeutschPhone and understand pharmacy dosages.',
+  },
+  {
+    number: 9,
+    titleDe: 'Wo ist das Formular?',
+    titleEn: 'Where Is the Form?',
+    setting: 'StuSie & Copyshop',
+    day: 12,
+    playable: false,
+    grammarGoals: ['Perfekt (haben & sein)', 'Konnektoren (und/aber/oder/denn)', 'Datum'],
+    a1Skills: ['Recount yesterday in Perfekt & fill the Anmeldeformular'],
+    description: 'Three days left on your legal deadline—track down your Wohnungsgeberbestätigung!',
+  },
+  {
+    number: 10,
+    titleDe: 'Die Anmeldung (Finale)',
+    titleEn: 'The Registration (Season Finale)',
+    setting: 'Rathaus im Stühlinger & Hbf',
+    day: 14,
+    playable: false,
+    grammarGoals: ['Kompletter Goethe-A1-Mix', 'Formelles Sie', 'Durchsagen lesen'],
+    a1Skills: ['Survive Desk #4 with Frau Dr. Vogel & decode a Gleiswechsel'],
+    description: 'Season 1 Boss Fight: win your Meldebestätigung stamp and catch your celebration train.',
+  },
+];
+
+export const EP01_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> = {
+  jonas_welcome: {
+    id: 'jonas_welcome',
+    senderId: 'jonas',
+    senderName: 'Jonas Weber (StuSie)',
+    time: '09:50',
+    german:
+      'Hey! Ich bin Jonas, dein Nachbar in der StuSie 👋 Nimm oben auf der Brücke die Linie 4 Richtung Messe bis „Berliner Allee / StuSie“. Und vergiss nicht, dein Ticket im gelben Entwerter zu stempeln!!',
+    englishHint:
+      'Hey! I’m Jonas, your neighbor at StuSie. Take Line 4 toward Messe up on the bridge to "Berliner Allee / StuSie". And don’t forget to stamp your ticket in the yellow validator!!',
+  },
+  jonas_coffee_invite: {
+    id: 'jonas_coffee_invite',
+    senderId: 'jonas',
+    senderName: 'Jonas Weber (StuSie)',
+    time: '10:15',
+    german:
+      'Super, dass du da bist! Nach dem Termin bei Herr Hoffmann trinken wir einen Kaffee in der Küche ☕',
+    englishHint:
+      'Awesome that you’re here! After your check-in with Herr Hoffmann we’ll grab a coffee in the kitchen.',
+  },
+};
+
+export const EP01_SATZBAU: Record<string, SatzbauChallenge> = {
+  ep01_ask_tram: {
+    id: 'ep01_ask_tram',
+    promptEn: 'Ask politely: “Excuse me, does Line 4 go to the student dorms (Studentensiedlung)?”',
+    contextDe: 'Du fragst eine Freiburgerin an der Haltestelle Stadtbahnbrücke:',
+    targetTokens: ['Entschuldigung,', 'fährt', 'die', 'Linie 4', 'zur', 'Studentensiedlung?'],
+    distractorTokens: ['gehen', 'der'],
+    acceptedSolutions: [
+      ['Entschuldigung,', 'fährt', 'die', 'Linie 4', 'zur', 'Studentensiedlung?'],
+    ],
+    grammarTip:
+      'In a German Ja/Nein question, the conjugated verb („fährt“) moves straight to Position 1 right after „Entschuldigung,“!',
+    freezeHints: [
+      'Start with „Entschuldigung,“ then put the verb „fährt“ first (Ja/Nein question).',
+      'Entschuldigung, fährt die ___ zur ___?',
+      'Entschuldigung, fährt die Linie 4 zur Studentensiedlung?',
+    ],
+    kulturBonus: 5,
+  },
+  ep01_intro_jonas: {
+    id: 'ep01_intro_jonas',
+    promptEn: 'Introduce yourself to Jonas: “Hello Jonas! I am new here and I study in Freiburg.”',
+    contextDe: 'Jonas lächelt dich im Hof der StuSie an:',
+    targetTokens: ['Hallo Jonas!', 'Ich', 'bin', 'neu', 'hier', 'und', 'studiere', 'in Freiburg.'],
+    distractorTokens: ['sind', 'kommst'],
+    acceptedSolutions: [
+      ['Hallo Jonas!', 'Ich', 'bin', 'neu', 'hier', 'und', 'studiere', 'in Freiburg.'],
+      ['Hallo Jonas!', 'Ich', 'bin', 'hier', 'neu', 'und', 'studiere', 'in Freiburg.'],
+    ],
+    grammarTip:
+      'German V2 rule: The conjugated verb „bin“ always stands in Position 2 after the subject „Ich“.',
+    freezeHints: [
+      'Use „Ich bin“ (not „sind“) for „I am“, then connect with „und studiere“.',
+      'Hallo Jonas! Ich bin ___ ___ und ___ in Freiburg.',
+      'Hallo Jonas! Ich bin neu hier und studiere in Freiburg.',
+    ],
+    kulturBonus: 5,
+  },
+};
+
+export const EP01_UPGRADES: Record<string, PhrasingUpgrade> = {
+  sie_vs_du_stranger: {
+    id: 'sie_vs_du_stranger',
+    whatYouSaid: '„Hi! Kannst du mir helfen?“',
+    localWay: '„Entschuldigung, können Sie mir bitte helfen?“',
+    explanation:
+      'With strangers and older adults in Germany, always open with formal „Sie“. Save „du“ for students, peers, and friends.',
+  },
+  expensive_day_ticket: {
+    id: 'expensive_day_ticket',
+    whatYouSaid: 'Regio24 Tagesticket (€10.80)',
+    localWay: 'Einzelfahrschein Preisstufe 1 (€2.80)',
+    explanation:
+      'For a single ride within Freiburg city zone (Preisstufe 1), an Einzelfahrschein saves you €8.00.',
+  },
+  no_ticket_risk: {
+    id: 'no_ticket_risk',
+    whatYouSaid: 'Riding without a ticket (Schwarzfahren)',
+    localWay: 'Einzelfahrschein kaufen + entwerten (€2.80)',
+    explanation:
+      'German trams have no turnstiles—they run on random inspections with a €60 fine.',
+  },
+  always_entwerten: {
+    id: 'always_entwerten',
+    whatYouSaid: 'Keeping an unstamped paper ticket in your pocket',
+    localWay: 'Ticket sofort im gelben Entwerter stempeln!',
+    explanation:
+      'Paper tickets bought at Freiburg VAG machines must be stamped in the yellow box inside the tram to become valid.',
+  },
+  greet_inspector_politely: {
+    id: 'greet_inspector_politely',
+    whatYouSaid: '„Hier.“ (silent handoff)',
+    localWay: '„Guten Tag! Hier ist meine Fahrkarte, bitte.“',
+    explanation:
+      'A quick „Guten Tag“ and „bitte“ instantly makes German bureaucratic and transit encounters warmer.',
+  },
+};

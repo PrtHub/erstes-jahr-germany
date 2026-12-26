@@ -1,0 +1,63 @@
+import type { CharacterProfile } from '../types/game';
+
+export const CHARACTERS: Record<string, CharacterProfile> = {
+  narrator: {
+    id: 'narrator',
+    name: 'Freiburg · Szene',
+    role: 'Tag 1',
+    defaultRegister: 'narrator',
+    accentColor: '#f59e0b',
+    bio: 'Was um dich herum passiert.',
+  },
+  thought: {
+    id: 'thought',
+    name: 'Alex',
+    role: 'Inner Thought',
+    defaultRegister: 'thought',
+    accentColor: '#818cf8',
+    bio: 'Your honest, slightly overwhelmed Day-1 newcomer brain.',
+  },
+  pa: {
+    id: 'pa',
+    name: 'VAG Lautsprecher',
+    role: 'Durchsage (PA Announcement)',
+    defaultRegister: 'pa',
+    accentColor: '#ef4444',
+    bio: 'Automated German tram announcement.',
+  },
+  player: {
+    id: 'player',
+    name: 'Alex',
+    role: 'Neu in Freiburg',
+    defaultRegister: 'du',
+    accentColor: '#38bdf8',
+    bio: 'International student arriving at Albert-Ludwigs-Universität Freiburg.',
+  },
+  frau_sommer: {
+    id: 'frau_sommer',
+    name: 'Frau Sommer',
+    role: 'Freiburgerin am Gleis',
+    defaultRegister: 'Sie',
+    accentColor: '#f59e0b',
+    portraitUrl: '/assets/portraits/frau_sommer.jpg',
+    bio: 'Warm local commuter at Freiburg Hauptbahnhof.',
+  },
+  herr_richter: {
+    id: 'herr_richter',
+    name: 'Herr Richter',
+    role: 'VAG Fahrkartenkontrolleur',
+    defaultRegister: 'Sie',
+    accentColor: '#60a5fa',
+    portraitUrl: '/assets/portraits/herr_richter.jpg',
+    bio: 'Polite but strictly by-the-book VAG transit inspector.',
+  },
+  jonas: {
+    id: 'jonas',
+    name: 'Jonas Weber',
+    role: 'Wohnheim-Nachbar (Biologie, 3. Sem.)',
+    defaultRegister: 'du',
+    accentColor: '#4ade80',
+    portraitUrl: '/assets/portraits/jonas_weber.jpg',
+    bio: 'Friendly, slightly chaotic biology student living down the hall at StuSie.',
+  },
+};

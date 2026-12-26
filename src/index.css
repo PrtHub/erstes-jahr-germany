@@ -1,0 +1,203 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-ink: #110f0d;
+  --color-espresso: #1a1613;
+  --color-parchment: #f5efe3;
+  --color-parchment-muted: #c8bca8;
+  --color-brass: #d4a353;
+  --color-brass-soft: #e6c589;
+
+  --color-der: #7db4e8;
+  --color-die: #e88c7d;
+  --color-das: #7bc99f;
+  --color-plural: #c4a0e8;
+}
+
+@layer base {
+  body {
+    font-family: var(--font-sans);
+    background-color: #110f0d;
+    color: #f5efe3;
+  }
+
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-variation-settings: "opsz" 32;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Custom subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(232, 212, 176, 0.18);
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 163, 83, 0.4);
+}
+
+/* Cinema camera & ambient life keyframes */
+@keyframes kenBurnsSlow {
+  0% {
+    transform: scale(1.01) translate3d(0%, 0%, 0);
+  }
+  50% {
+    transform: scale(1.06) translate3d(-1.1%, -0.7%, 0);
+  }
+  100% {
+    transform: scale(1.02) translate3d(0.7%, -0.25%, 0);
+  }
+}
+
+@keyframes tramRideSway {
+  0%, 100% {
+    transform: scale(1.04) translate3d(0px, 0px, 0);
+  }
+  25% {
+    transform: scale(1.042) translate3d(-2px, 1.5px, 0);
+  }
+  50% {
+    transform: scale(1.04) translate3d(1px, -1px, 0);
+  }
+  75% {
+    transform: scale(1.042) translate3d(2px, 1px, 0);
+  }
+}
+
+@keyframes dustFloat {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.65;
+  }
+  75% {
+    opacity: 0.5;
+  }
+  100% {
+    transform: translate3d(42px, -54px, 0) scale(1.15);
+    opacity: 0;
+  }
+}
+
+@keyframes leafDrift {
+  0% {
+    transform: translate3d(-10vw, -8vh, 0) rotate(0deg);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.85;
+  }
+  85% {
+    opacity: 0.72;
+  }
+  100% {
+    transform: translate3d(38vw, 68vh, 0) rotate(260deg);
+    opacity: 0;
+  }
+}
+
+@keyframes tramSunSweep {
+  0% {
+    transform: translateX(-120%) skewX(-18deg);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.14;
+  }
+  65% {
+    opacity: 0.1;
+  }
+  100% {
+    transform: translateX(220%) skewX(-18deg);
+    opacity: 0;
+  }
+}
+
+@keyframes portraitBreathe {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3.5px);
+  }
+}
+
+@keyframes eqPulse {
+  0%, 100% {
+    transform: scaleY(0.32);
+  }
+  50% {
+    transform: scaleY(1);
+  }
+}
+
+.animate-eq-1 {
+  animation: eqPulse 0.65s ease-in-out infinite;
+  transform-origin: bottom;
+}
+.animate-eq-2 {
+  animation: eqPulse 0.52s ease-in-out 0.16s infinite;
+  transform-origin: bottom;
+}
+.animate-eq-3 {
+  animation: eqPulse 0.72s ease-in-out 0.3s infinite;
+  transform-origin: bottom;
+}
+
+.animate-ken-burns {
+  animation: kenBurnsSlow 30s ease-in-out infinite alternate;
+}
+
+.animate-tram-sway {
+  animation: tramRideSway 4.8s ease-in-out infinite;
+}
+
+.animate-dust-mote {
+  animation: dustFloat var(--dur, 9s) ease-in-out var(--delay, 0s) infinite;
+}
+
+.animate-autumn-leaf {
+  animation: leafDrift var(--dur, 12s) linear var(--delay, 0s) infinite;
+}
+
+.animate-tram-sweep {
+  animation: tramSunSweep 7.5s ease-in-out infinite;
+}
+
+.animate-portrait-breathe {
+  animation: portraitBreathe 5.8s ease-in-out infinite;
+}
+
+/* Editorial warm dark-espresso glass surfaces */
+.surface-cinema {
+  background: rgba(18, 15, 13, 0.84);
+  backdrop-filter: blur(22px) saturate(135%);
+  border: 1px solid rgba(235, 218, 188, 0.14);
+  box-shadow:
+    0 24px 64px -16px rgba(0, 0, 0, 0.72),
+    inset 0 1px 0 rgba(255, 248, 232, 0.08);
+}
+
+.surface-pill {
+  background: rgba(18, 15, 13, 0.72);
+  backdrop-filter: blur(18px) saturate(130%);
+  border: 1px solid rgba(235, 218, 188, 0.14);
+  box-shadow: 0 10px 30px -10px rgba(0, 0, 0, 0.55);
+}

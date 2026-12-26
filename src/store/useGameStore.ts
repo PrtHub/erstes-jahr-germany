@@ -1,0 +1,290 @@
+import { create } from 'zustand';
+import { persist } from 'zustand/middleware';
+import type {
+  BankTransaction,
+  NotebookEntry,
+  PhoneMessage,
+  PhrasingUpgrade,
+  StoryBeat,
+} from '../types/game';
+
+export interface HudToast {
+  id: string;
+  kind: 'kultur_up' | 'kultur_down' | 'euro' | 'vocab' | 'phone';
+  text: string;
+}
+
+export interface GameSettings {
+  showGenderColors: boolean;
+  showGrammarXray: boolean;
+  showEnglishSub: boolean;
+  audioMuted: boolean;
+  musicVolume: number;
+}
+
+interface GameStoreState {
+  screen: 'title' | 'playing' | 'autopsy';
+  playerName: string;
+  currentEpisode: number;
+  day: number;
+  euros: number;
+  kulturMeter: number;
+  transactions: BankTransaction[];
+  messages: PhoneMessage[];
+  notizbuch: NotebookEntry[];
+  upgrades: PhrasingUpgrade[];
+  completedEpisodes: number[];
+  settings: GameSettings;
+  toasts: HudToast[];
+  beatHistory: StoryBeat[];
+  activePhoneOpen: boolean;
+  activeNotizbuchOpen: boolean;
+  activeHistoryOpen: boolean;
+
+  setScreen: (screen: 'title' | 'playing' | 'autopsy') => void;
+  setPlayerName: (name: string) => void;
+  startEpisode: (episodeNumber: number) => void;
+  pushBeatHistory: (beat: StoryBeat) => void;
+  adjustEuros: (delta: number, label: string, time?: string) => void;
+  adjustKultur: (delta: number, reason?: string) => void;
+  pushPhoneMessage: (msg: Omit<PhoneMessage, 'unread'>) => void;
+  markAllMessagesRead: () => void;
+  addNotebookEntry: (entry: NotebookEntry) => void;
+  addPhrasingUpgrade: (upgrade: PhrasingUpgrade) => void;
+  markEpisodeCompleted: (episodeNumber: number) => void;
+  toggleSetting: (key: 'showGenderColors' | 'showGrammarXray' | 'showEnglishSub' | 'audioMuted') => void;
+  setMusicVolume: (volume: number) => void;
+  setPhoneOpen: (open: boolean) => void;
+  setNotizbuchOpen: (open: boolean) => void;
+  setHistoryOpen: (open: boolean) => void;
+  restoreSnapshotState: (data: {
+    euros: number;
+    kulturMeter: number;
+    transactions: BankTransaction[];
+    messages: PhoneMessage[];
+    upgrades: PhrasingUpgrade[];
+    beatHistory: StoryBeat[];
+  }) => void;
+  pushToast: (kind: HudToast['kind'], text: string) => void;
+  dismissToast: (id: string) => void;
+  resetSeasonProgress: () => void;
+}
+
+const INITIAL_TRANSACTIONS: BankTransaction[] = [
+  {
+    id: 'tx-init',
+    label: 'Startbudget (Reise-Bargeld & Karte)',
+    amount: 450.0,
+    day: 1,
+    time: '08:00',
+  },
+];
+
+const INITIAL_MESSAGES: PhoneMessage[] = [
+  {
+    id: 'msg-studentenwerk-init',
+    senderId: 'studentenwerk',
+    senderName: 'Studentenwerk Freiburg',
+    time: '08:15',
+    german: 'Willkommen in Freiburg! Ihr Zimmer in der StuSie (Sundgauallee) ist ab 10:00 Uhr frei.',
+    englishHint: 'Welcome to Freiburg! Your room at StuSie (Sundgauallee) is ready from 10:00.',
+    unread: false,
+  },
+];
+
+let toastSeq = 0;
+
+export const useGameStore = create<GameStoreState>()(
+  persist(
+    (set, get) => ({
+      screen: 'title',
+      playerName: 'Alex',
+      currentEpisode: 1,
+      day: 1,
+      euros: 450.0,
+      kulturMeter: 50,
+      transactions: INITIAL_TRANSACTIONS,
+      messages: INITIAL_MESSAGES,
+      notizbuch: [],
+      upgrades: [],
+      completedEpisodes: [],
+      settings: {
+        showGenderColors: true,
+        showGrammarXray: false,
+        showEnglishSub: false,
+        audioMuted: false,
+        musicVolume: 0.65,
+      },
+      toasts: [],
+      beatHistory: [],
+      activePhoneOpen: false,
+      activeNotizbuchOpen: false,
+      activeHistoryOpen: false,
+
+      setScreen: (screen) => set({ screen }),
+
+      setPlayerName: (name) => set({ playerName: name.trim() || 'Alex' }),
+
+      startEpisode: (episodeNumber) =>
+        set({
+          screen: 'playing',
+          currentEpisode: episodeNumber,
+          day: 1,
+          euros: 450.0,
+          kulturMeter: 50,
+          transactions: INITIAL_TRANSACTIONS,
+          messages: INITIAL_MESSAGES,
+          upgrades: [],
+          beatHistory: [],
+          activePhoneOpen: false,
+          activeNotizbuchOpen: false,
+          activeHistoryOpen: false,
+        }),
+
+      pushBeatHistory: (beat) =>
+        set((state) => ({
+          beatHistory: state.beatHistory.some((b) => b.id === beat.id)
+            ? state.beatHistory
+            : [...state.beatHistory, beat],
+        })),
+
+      adjustEuros: (delta, label, time = '09:54') => {
+        const nextEuros = Math.max(0, Number((get().euros + delta).toFixed(2)));
+        const tx: BankTransaction = {
+          id: `tx-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+          label,
+          amount: delta,
+          day: get().day,
+          time,
+        };
+        set((state) => ({
+          euros: nextEuros,
+          transactions: [tx, ...state.transactions],
+        }));
+        const sign = delta >= 0 ? '+' : '-';
+        get().pushToast('euro', `${sign}€${Math.abs(delta).toFixed(2)} · ${label}`);
+      },
+
+      adjustKultur: (delta, reason) => {
+        const nextKultur = Math.max(0, Math.min(100, get().kulturMeter + delta));
+        set({ kulturMeter: nextKultur });
+        const sign = delta >= 0 ? '+' : '';
+        get().pushToast(
+          delta >= 0 ? 'kultur_up' : 'kultur_down',
+          `${sign}${delta} Kultur${reason ? ` · ${reason}` : ''}`
+        );
+      },
+
+      pushPhoneMessage: (msg) => {
+        const exists = get().messages.some((m) => m.id === msg.id);
+        if (exists) return;
+        set((state) => ({
+          messages: [...state.messages, { ...msg, unread: true }],
+        }));
+        get().pushToast('phone', `Neue Nachricht von ${msg.senderName}`);
+      },
+
+      markAllMessagesRead: () =>
+        set((state) => ({
+          messages: state.messages.map((m) => ({ ...m, unread: false })),
+        })),
+
+      addNotebookEntry: (entry) => {
+        const exists = get().notizbuch.some((n) => n.id === entry.id);
+        if (exists) return;
+        set((state) => ({
+          notizbuch: [entry, ...state.notizbuch],
+        }));
+      },
+
+      addPhrasingUpgrade: (upgrade) => {
+        const exists = get().upgrades.some((u) => u.id === upgrade.id);
+        if (exists) return;
+        set((state) => ({
+          upgrades: [...state.upgrades, upgrade],
+        }));
+      },
+
+      markEpisodeCompleted: (episodeNumber) =>
+        set((state) => ({
+          completedEpisodes: state.completedEpisodes.includes(episodeNumber)
+            ? state.completedEpisodes
+            : [...state.completedEpisodes, episodeNumber],
+        })),
+
+      toggleSetting: (key) =>
+        set((state) => ({
+          settings: { ...state.settings, [key]: !state.settings[key] },
+        })),
+
+      setMusicVolume: (volume) =>
+        set((state) => ({
+          settings: {
+            ...state.settings,
+            musicVolume: Math.max(0, Math.min(1, volume)),
+            audioMuted: volume <= 0 ? true : false,
+          },
+        })),
+
+      setPhoneOpen: (open) => {
+        if (open) {
+          get().markAllMessagesRead();
+        }
+        set({ activePhoneOpen: open, activeNotizbuchOpen: false, activeHistoryOpen: false });
+      },
+
+      setNotizbuchOpen: (open) =>
+        set({ activeNotizbuchOpen: open, activePhoneOpen: false, activeHistoryOpen: false }),
+
+      setHistoryOpen: (open) =>
+        set({ activeHistoryOpen: open, activePhoneOpen: false, activeNotizbuchOpen: false }),
+
+      restoreSnapshotState: (data) =>
+        set({
+          euros: data.euros,
+          kulturMeter: data.kulturMeter,
+          transactions: data.transactions,
+          messages: data.messages,
+          upgrades: data.upgrades,
+          beatHistory: data.beatHistory,
+          activePhoneOpen: false,
+          activeNotizbuchOpen: false,
+          activeHistoryOpen: false,
+        }),
+
+      pushToast: (kind, text) => {
+        const id = `toast-${++toastSeq}`;
+        set((state) => ({ toasts: [...state.toasts.slice(-3), { id, kind, text }] }));
+        window.setTimeout(() => {
+          get().dismissToast(id);
+        }, 3800);
+      },
+
+      dismissToast: (id) =>
+        set((state) => ({ toasts: state.toasts.filter((t) => t.id !== id) })),
+
+      resetSeasonProgress: () =>
+        set({
+          screen: 'title',
+          currentEpisode: 1,
+          day: 1,
+          euros: 450.0,
+          kulturMeter: 50,
+          transactions: INITIAL_TRANSACTIONS,
+          messages: INITIAL_MESSAGES,
+          notizbuch: [],
+          upgrades: [],
+          completedEpisodes: [],
+        }),
+    }),
+    {
+      name: 'ankunft-freiburg-v1',
+      partialize: (state) => ({
+        playerName: state.playerName,
+        completedEpisodes: state.completedEpisodes,
+        notizbuch: state.notizbuch,
+        settings: state.settings,
+      }),
+    }
+  )
+);
