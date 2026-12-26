@@ -27,12 +27,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 2,
     titleDe: 'Willkommen im Wohnheim',
     titleEn: 'Welcome to the Dorm',
-    setting: 'StuSie Korridor',
+    setting: 'StuSie Korridor & Zimmer 204',
     day: 1,
-    playable: false,
-    grammarGoals: ['Präsens (wohnen, studieren)', 'Personalpronomen', 'Buchstabieren'],
-    a1Skills: ['Check in with strict Hausmeister Herr Hoffmann'],
-    description: 'Collect your dorm key, respect Ruhezeit rules, and survive your first German form.',
+    playable: true,
+    grammarGoals: ['Präsens (wohnen, studieren)', 'Strenges Sie vs. du', 'W-Fragen (Wo ist…?)', 'Hausordnung & Formular'],
+    a1Skills: [
+      'Handle a strict German Hausmeister in formal „Sie“ (avoid „per Du“!)',
+      'Decode a real German Hausordnung (Ruhezeit, Stoßlüften, Mülltrennung)',
+      'Ask polite W-questions (Wo ist bitte die Waschküche?) & buy Waschmarken',
+      'Inspect a German Übergabeprotokoll & report a broken lamp to protect your Kaution',
+    ],
+    description:
+      'Collect your Room 204 key from strict Hausmeister Herr Hoffmann, survive his Hausordnung quiz, and catch a hidden flaw on your Übergabeprotokoll.',
   },
   {
     number: 3,

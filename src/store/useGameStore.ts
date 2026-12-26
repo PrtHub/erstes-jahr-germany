@@ -18,6 +18,7 @@ export interface GameSettings {
   showGenderColors: boolean;
   showGrammarXray: boolean;
   showEnglishSub: boolean;
+  autoSpeakDialogue: boolean;
   audioMuted: boolean;
   musicVolume: number;
 }
@@ -43,7 +44,7 @@ interface GameStoreState {
 
   setScreen: (screen: 'title' | 'playing' | 'autopsy') => void;
   setPlayerName: (name: string) => void;
-  startEpisode: (episodeNumber: number) => void;
+  startEpisode: (episodeNumber: number, options?: { carryStats?: boolean; startEuros?: number; startKultur?: number }) => void;
   pushBeatHistory: (beat: StoryBeat) => void;
   adjustEuros: (delta: number, label: string, time?: string) => void;
   adjustKultur: (delta: number, reason?: string) => void;
@@ -52,7 +53,9 @@ interface GameStoreState {
   addNotebookEntry: (entry: NotebookEntry) => void;
   addPhrasingUpgrade: (upgrade: PhrasingUpgrade) => void;
   markEpisodeCompleted: (episodeNumber: number) => void;
-  toggleSetting: (key: 'showGenderColors' | 'showGrammarXray' | 'showEnglishSub' | 'audioMuted') => void;
+  toggleSetting: (
+    key: 'showGenderColors' | 'showGrammarXray' | 'showEnglishSub' | 'autoSpeakDialogue' | 'audioMuted'
+  ) => void;
   setMusicVolume: (volume: number) => void;
   setPhoneOpen: (open: boolean) => void;
   setNotizbuchOpen: (open: boolean) => void;
@@ -112,6 +115,7 @@ export const useGameStore = create<GameStoreState>()(
         showGenderColors: true,
         showGrammarXray: false,
         showEnglishSub: false,
+        autoSpeakDialogue: true,
         audioMuted: false,
         musicVolume: 0.65,
       },
@@ -125,20 +129,44 @@ export const useGameStore = create<GameStoreState>()(
 
       setPlayerName: (name) => set({ playerName: name.trim() || 'Alex' }),
 
-      startEpisode: (episodeNumber) =>
-        set({
-          screen: 'playing',
-          currentEpisode: episodeNumber,
-          day: 1,
-          euros: 450.0,
-          kulturMeter: 50,
-          transactions: INITIAL_TRANSACTIONS,
-          messages: INITIAL_MESSAGES,
-          upgrades: [],
-          beatHistory: [],
-          activePhoneOpen: false,
-          activeNotizbuchOpen: false,
-          activeHistoryOpen: false,
+      startEpisode: (episodeNumber, options) =>
+        set((state) => {
+          const nextEuros = options?.carryStats
+            ? state.euros
+            : (options?.startEuros ?? (episodeNumber === 1 ? 450.0 : 447.2));
+          const nextKultur = options?.carryStats
+            ? state.kulturMeter
+            : (options?.startKultur ?? (episodeNumber === 1 ? 50 : 60));
+
+          const startTx: BankTransaction[] = options?.carryStats
+            ? state.transactions
+            : [
+                {
+                  id: `tx-ep${episodeNumber}-init`,
+                  label:
+                    episodeNumber === 1
+                      ? 'Startbudget (Reise-Bargeld & Karte)'
+                      : 'Kontostand nach Ankunft (StuSie)',
+                  amount: nextEuros,
+                  day: 1,
+                  time: episodeNumber === 1 ? '08:00' : '10:20',
+                },
+              ];
+
+          return {
+            screen: 'playing',
+            currentEpisode: episodeNumber,
+            day: 1,
+            euros: nextEuros,
+            kulturMeter: nextKultur,
+            transactions: startTx,
+            messages: options?.carryStats ? state.messages : INITIAL_MESSAGES,
+            upgrades: [],
+            beatHistory: [],
+            activePhoneOpen: false,
+            activeNotizbuchOpen: false,
+            activeHistoryOpen: false,
+          };
         }),
 
       pushBeatHistory: (beat) =>

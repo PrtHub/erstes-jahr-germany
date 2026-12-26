@@ -2,6 +2,7 @@ import { useState } from 'react';
 import { motion } from 'framer-motion';
 import { ArrowRight, BookOpen, Check, Lock } from 'lucide-react';
 import { SEASON_1_EPISODES } from '../data/episodes/ep01.meta';
+import { EPISODE_REGISTRY } from '../data/episodes/registry';
 import { useGameStore } from '../store/useGameStore';
 import { MusicControl } from './stage/MusicControl';
 
@@ -13,20 +14,22 @@ export function TitleScreen({ onPlayEpisode }: TitleScreenProps) {
   const { playerName, setPlayerName, completedEpisodes, notizbuch } = useGameStore();
   const [draftName, setDraftName] = useState(playerName);
 
-  const handleStartEp1 = () => {
+  const handleLaunch = (episodeNumber: number) => {
     setPlayerName(draftName);
-    onPlayEpisode(1);
+    onPlayEpisode(episodeNumber);
   };
 
-  const ep1 = SEASON_1_EPISODES[0];
-  const ep1Done = completedEpisodes.includes(1);
-  const upcomingEpisodes = SEASON_1_EPISODES.slice(1);
+  const playableEpisodes = SEASON_1_EPISODES.filter((e) => e.playable);
+  const upcomingEpisodes = SEASON_1_EPISODES.filter((e) => !e.playable);
+
+  // Recommend next uncompleted playable episode for primary hero CTA
+  const recommendedEp =
+    playableEpisodes.find((e) => !completedEpisodes.includes(e.number)) ?? playableEpisodes[0];
 
   return (
     <div className="relative min-h-screen overflow-x-hidden bg-[#110f0d] text-[#f5efe3]">
       {/* Full-Bleed Cinema Hero Section */}
       <section className="relative min-h-[82vh] flex flex-col justify-between overflow-hidden">
-        {/* Living Watercolor Freiburg Hbf Backdrop */}
         <div className="pointer-events-none absolute inset-0 z-0 overflow-hidden">
           <img
             src="/assets/scenes/hbf_platform.jpg"
@@ -101,10 +104,13 @@ export function TitleScreen({ onPlayEpisode }: TitleScreenProps) {
 
               <button
                 type="button"
-                onClick={handleStartEp1}
+                onClick={() => handleLaunch(recommendedEp.number)}
                 className="group inline-flex items-center justify-center gap-3 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-7 py-3.5 text-sm font-semibold tracking-wide text-[#110f0d] shadow-[0_18px_45px_-10px_rgba(212,163,83,0.45)] transition cursor-pointer"
               >
-                <span>{ep1Done ? 'Episode 01 wiederholen' : 'Episode 01 starten'}</span>
+                <span>
+                  Episode {String(recommendedEp.number).padStart(2, '0')} starten: „
+                  {recommendedEp.titleDe}“
+                </span>
                 <ArrowRight
                   className="w-4 h-4 transition-transform group-hover:translate-x-1"
                   strokeWidth={2}
@@ -127,79 +133,90 @@ export function TitleScreen({ onPlayEpisode }: TitleScreenProps) {
             </h2>
           </div>
           <span className="font-mono text-xs text-[#9c907f]">
-            {completedEpisodes.length} / 10 Episodes completed
+            {completedEpisodes.length} / 10 Episodes completed · {playableEpisodes.length} playable
           </span>
         </div>
 
-        {/* Featured Playable Episode 01 Widescreen Cinema Card */}
-        <div
-          onClick={handleStartEp1}
-          role="button"
-          tabIndex={0}
-          onKeyDown={(e) => {
-            if (e.key === 'Enter' || e.key === ' ') handleStartEp1();
-          }}
-          className="group relative mb-10 grid overflow-hidden rounded-[22px] border border-[#f5efe3]/14 bg-[#171411] hover:border-[#d4a353]/55 transition md:grid-cols-12 cursor-pointer"
-        >
-          <div className="relative md:col-span-5 h-56 md:h-auto overflow-hidden">
-            <img
-              src="/assets/scenes/hbf_tram_bridge.jpg"
-              alt="Stühlingerbrücke Freiburg"
-              className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
-            />
-            <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#171411]/80 hidden md:block" />
-            <span className="absolute left-4 top-4 rounded-full bg-[#110f0d]/80 backdrop-blur-md border border-[#f5efe3]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#e6c589]">
-              {ep1Done ? 'Completed' : 'Now Playing'}
-            </span>
-          </div>
-
-          <div className="p-6 sm:p-8 md:col-span-7 flex flex-col justify-between">
-            <div>
-              <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9c907f]">
-                <span className="text-[#d4a353]">Episode 01</span>
-                <span>·</span>
-                <span>Tag {ep1.day}</span>
-                <span>·</span>
-                <span>{ep1.setting}</span>
-              </div>
-
-              <h3 className="mt-2 font-editorial text-2xl sm:text-3xl font-medium text-[#faf6ee]">
-                „{ep1.titleDe}“
-              </h3>
-              <p className="mt-2 text-sm text-[#c8bca8] leading-relaxed max-w-xl">
-                {ep1.description}
-              </p>
-            </div>
-
-            <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#f5efe3]/8 pt-4">
-              <div className="flex flex-wrap gap-2">
-                {ep1.grammarGoals.map((g) => (
-                  <span
-                    key={g}
-                    className="font-mono text-[10px] tracking-wide text-[#c8bca8] rounded-full border border-[#f5efe3]/10 px-2.5 py-0.5"
-                  >
-                    {g}
+        {/* Playable Widescreen Cinema Cards (Episode 01 & Episode 02) */}
+        <div className="space-y-5 mb-10">
+          {playableEpisodes.map((ep) => {
+            const isDone = completedEpisodes.includes(ep.number);
+            const bundle = EPISODE_REGISTRY[ep.number];
+            return (
+              <div
+                key={ep.number}
+                onClick={() => handleLaunch(ep.number)}
+                role="button"
+                tabIndex={0}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') handleLaunch(ep.number);
+                }}
+                className="group relative grid overflow-hidden rounded-[22px] border border-[#f5efe3]/14 bg-[#171411] hover:border-[#d4a353]/55 transition md:grid-cols-12 cursor-pointer"
+              >
+                <div className="relative md:col-span-5 h-56 md:h-auto overflow-hidden">
+                  <img
+                    src={bundle?.heroBackdropUrl ?? '/assets/scenes/hbf_tram_bridge.jpg'}
+                    alt={ep.titleDe}
+                    className="h-full w-full object-cover transition duration-700 group-hover:scale-105"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#171411]/80 hidden md:block" />
+                  <span className="absolute left-4 top-4 rounded-full bg-[#110f0d]/80 backdrop-blur-md border border-[#f5efe3]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#e6c589]">
+                    {isDone ? 'Completed' : ep.number === 2 ? 'New Episode' : 'Playable'}
                   </span>
-                ))}
+                </div>
+
+                <div className="p-6 sm:p-8 md:col-span-7 flex flex-col justify-between">
+                  <div>
+                    <div className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.16em] text-[#9c907f]">
+                      <span className="text-[#d4a353]">
+                        Episode {String(ep.number).padStart(2, '0')}
+                      </span>
+                      <span>·</span>
+                      <span>Tag {ep.day}</span>
+                      <span>·</span>
+                      <span>{ep.setting}</span>
+                    </div>
+
+                    <h3 className="mt-2 font-editorial text-2xl sm:text-3xl font-medium text-[#faf6ee]">
+                      „{ep.titleDe}“
+                    </h3>
+                    <p className="mt-2 text-sm text-[#c8bca8] leading-relaxed max-w-xl">
+                      {ep.description}
+                    </p>
+                  </div>
+
+                  <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-t border-[#f5efe3]/8 pt-4">
+                    <div className="flex flex-wrap gap-2">
+                      {ep.grammarGoals.map((g) => (
+                        <span
+                          key={g}
+                          className="font-mono text-[10px] tracking-wide text-[#c8bca8] rounded-full border border-[#f5efe3]/10 px-2.5 py-0.5"
+                        >
+                          {g}
+                        </span>
+                      ))}
+                    </div>
+                    <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e6c589] group-hover:text-[#f5efe3] transition">
+                      {isDone ? (
+                        <>
+                          <Check className="w-3.5 h-3.5 text-[#7bc99f]" />
+                          Replay Episode {String(ep.number).padStart(2, '0')}
+                        </>
+                      ) : (
+                        <>
+                          Play Episode {String(ep.number).padStart(2, '0')}
+                          <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
+                        </>
+                      )}
+                    </span>
+                  </div>
+                </div>
               </div>
-              <span className="inline-flex items-center gap-1.5 text-xs font-semibold text-[#e6c589] group-hover:text-[#f5efe3] transition">
-                {ep1Done ? (
-                  <>
-                    <Check className="w-3.5 h-3.5 text-[#7bc99f]" />
-                    Replay Episode
-                  </>
-                ) : (
-                  <>
-                    Play Episode 01
-                    <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
-                  </>
-                )}
-              </span>
-            </div>
-          </div>
+            );
+          })}
         </div>
 
-        {/* Clean Architectural Chapter Index for Episodes 02–10 */}
+        {/* Clean Architectural Chapter Index for Upcoming Episodes 03–10 */}
         <div className="divide-y divide-[#f5efe3]/8 border-t border-b border-[#f5efe3]/8">
           {upcomingEpisodes.map((ep) => (
             <div

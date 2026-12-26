@@ -99,6 +99,7 @@ export function HudBar({ themeId }: HudBarProps) {
               {[
                 { key: 'showGenderColors' as const, label: 'der·die·das', title: 'Noun gender colors' },
                 { key: 'showGrammarXray' as const, label: 'X-Ray', title: 'Grammar X-Ray (V2 & cases)' },
+                { key: 'autoSpeakDialogue' as const, label: 'Voice', title: 'Auto-speak German character voices' },
                 { key: 'showEnglishSub' as const, label: 'EN', title: 'Subtle English subtitle' },
               ].map((item) => {
                 const active = settings[item.key];

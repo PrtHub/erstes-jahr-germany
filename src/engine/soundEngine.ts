@@ -13,6 +13,8 @@ export type MusicThemeId =
   | 'hbf_tram_bridge'
   | 'tram_vag_interior'
   | 'stusie_exterior'
+  | 'stusie_corridor'
+  | 'stusie_room'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -51,6 +53,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     id: 'stusie_exterior',
     titleDe: 'Ankunft in der StuSie',
     subtitle: 'Studentensiedlung',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  stusie_corridor: {
+    id: 'stusie_corridor',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'StuSie · Hausmeisterbüro',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  stusie_room: {
+    id: 'stusie_room',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'Dein Zimmer · Nr. 204',
     audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
   },
   autopsy: {

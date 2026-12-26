@@ -179,8 +179,24 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Upgraded `src/engine/soundEngine.ts` to a **dual-deck streaming `HTMLAudioElement` + Web Audio `GainNode`** engine for instant playback (<100ms startup, minimal RAM footprint vs. full PCM decoding), silky 1.4s crossfades between Freiburg scenes, balanced background mixing (`0.52`), and smooth speech ducking (`0.14`) whenever German pronunciation plays.
 - Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 17. Built Episode 2 (*„Willkommen im Wohnheim“*) & Multi-Episode Engine Architecture
+- Created a clean episode-agnostic registry (`src/data/episodes/registry.ts`) and generalized `App.tsx`, `useGameStore.ts`, `TitleScreen.tsx`, and `EpisodeAutopsy.tsx` so Episodes 1–10 drop in cleanly with stat carry-over (`Weiter zu Episode 02 →` right from Episode 1's Autopsy Dossier).
+- Generated **3 new Franco-Belgian watercolor-and-ink illustrations** matching Episode 1's exact art direction:
+  - `public/assets/portraits/herr_hoffmann.jpg` — Stern-yet-fair *Hausmeister* Herr Manfred Hoffmann holding brass dorm keys & wooden clipboard.
+  - `public/assets/scenes/stusie_corridor.jpg` — Sunlit 2nd-floor StuSie dorm hallway with cork *Hausordnung* notice board.
+  - `public/assets/scenes/stusie_room.jpg` — Cozy Zimmer 204 with wooden desk, unlit desk lamp, German tilt-window, wardrobe, radiator, and your two suitcases.
+- Expanded `src/data/dictionary.ts` with 70+ Episode 2 Goethe A1 & real-world housing words and compound breakdowns (*Hausordnung*, *Ruhezeit*, *Übergabeprotokoll*, *Stoßlüften*, *Waschküche*, *Waschmarke*, *Mietvertrag*, *Kaution*, *Mülltrennung*, *Briefkastenschlüssel*, *WLAN*, *per Du*).
+- Authored the complete branching Episode 2 Ink screenplay (`src/data/episodes/ep02.ink` & `ep02.meta.ts`):
+  - Fast-talking *Hausmeister* gatekeeper moment with real survival escape (*„Langsamer, bitte?“*), polite *Sie* path, and iconic *„Wir sind hier nicht per Du!“* clash.
+  - Pure-German tappable **StuSie Hausordnung** board (`prop: stusie_hausordnung`) followed by Herr Hoffmann's live *Ruhezeit* quiz.
+  - **Satzbau #1** (`Entschuldigung, wo ist bitte die Waschküche?`) + optional **€5.00 Waschmarken** budget decision.
+  - Sunlit **Zimmer 204** reveal + interactive pure-German **Übergabeprotokoll** form (`prop: uebergabe_form`) where catching and flagging the broken desk lamp protects your *Kaution* and earns Herr Hoffmann's rare smile.
+  - Casual student *du* visit from Jonas (sharing the dorm *WLAN* password), **Satzbau #2** (*Präsens* `ich wohne / ich lerne`), and **Mina's** *DeutschPhone* message teasing Episode 3 at *Bäckerei Becker*.
+- Verified all 3 major Episode 2 Ink branches via Node + `inkjs/full` and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
+- Completed full end-to-end Chrome browser playtest of Episode 2 at `http://127.0.0.1:5180/` (7/7 checkpoints passed, zero 404s across all 129 requests, zero console errors) and polished 5 `# xray:` tags in `ep02.ink` + lifted `CharacterStage` clearance by 30px so portrait nameplates never tuck behind the dialogue box.
+
 ---
 
 ## Next Up
-- User playtest & sign-off on Episode 1 (*„Endlich in Freiburg“*).
-- Begin **Episode 2 (*„Willkommen im Wohnheim“*)** with *Hausmeister* Herr Hoffmann & *StuSie* dorm check-in.
+- User playtest, feedback & push Episode 2 to `PrtHub/erstes-jahr-germany`.
+- Begin **Episode 3 (*„Einmal Brötchen, bitte!“*)** at *Bäckerei Becker* with Frau Becker & Mina!

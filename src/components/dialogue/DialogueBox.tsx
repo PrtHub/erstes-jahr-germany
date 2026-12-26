@@ -248,35 +248,63 @@ export function DialogueBox({
           </div>
 
           <div className="flex items-center gap-2.5">
-            {!isThought && pronouncer.isSupported() && (() => {
-              const cleanedBeat = beat.text.replace(/[„“”«»()]/g, '').replace(/·/g, ', ').trim();
-              const speakingLine =
-                speechState.isSpeaking && speechState.activeText === cleanedBeat;
+            {!isThought && (() => {
+              const beatKey = pronouncer.makeBeatKey(beat.text, beat.speakerId, playerName);
+              const speakingThis =
+                speechState.isSpeaking && speechState.activeKey === beatKey;
+              const normalPlaying = speakingThis && !speechState.slow;
+              const slowPlaying = speakingThis && speechState.slow;
+
               return (
-                <button
-                  type="button"
-                  onClick={(e) => {
-                    e.stopPropagation();
-                    pronouncer.toggleSpeakGerman(beat.text);
-                  }}
-                  title="Ganzen Satz auf Deutsch anhören"
-                  className={`inline-flex items-center gap-1.5 rounded-full border px-2.5 py-0.5 text-[10px] font-medium transition cursor-pointer ${
-                    speakingLine
-                      ? 'border-[#d4a353]/60 bg-[#d4a353]/18 text-[#f5efe3]'
-                      : 'border-[#f5efe3]/14 bg-white/4 hover:border-[#d4a353]/50 hover:text-[#e6c589] text-[#c8bca8]'
-                  }`}
+                <div
+                  onClick={(e) => e.stopPropagation()}
+                  className="inline-flex items-center rounded-full border border-[#f5efe3]/14 bg-[#12100e]/80 p-0.5"
                 >
-                  {speakingLine ? (
-                    <span className="inline-flex items-end gap-[2px] h-2.5">
-                      <span className="animate-eq-1 w-[2px] h-full rounded-full bg-[#d4a353]" />
-                      <span className="animate-eq-2 w-[2px] h-full rounded-full bg-[#d4a353]" />
-                      <span className="animate-eq-3 w-[2px] h-full rounded-full bg-[#d4a353]" />
-                    </span>
-                  ) : (
-                    <Volume2 className="w-3 h-3" strokeWidth={1.8} />
-                  )}
-                  {speakingLine ? 'Stopp' : 'Vorlesen'}
-                </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      pronouncer.toggleSpeakBeat(beat.text, beat.speakerId, {
+                        slow: false,
+                        playerName,
+                      })
+                    }
+                    title="Ganzen Satz auf Deutsch anhören (1×)"
+                    className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-0.5 text-[10px] font-medium transition cursor-pointer ${
+                      normalPlaying
+                        ? 'bg-[#f5efe3] text-[#110f0d]'
+                        : 'text-[#c8bca8] hover:text-[#f5efe3]'
+                    }`}
+                  >
+                    {normalPlaying ? (
+                      <span className="inline-flex items-end gap-[1.5px] h-2.5">
+                        <span className="animate-eq-1 w-[2px] h-full rounded-full bg-[#110f0d]" />
+                        <span className="animate-eq-2 w-[2px] h-full rounded-full bg-[#110f0d]" />
+                        <span className="animate-eq-3 w-[2px] h-full rounded-full bg-[#110f0d]" />
+                      </span>
+                    ) : (
+                      <Volume2 className="w-3 h-3" strokeWidth={1.8} />
+                    )}
+                    {normalPlaying ? 'Stopp' : 'Vorlesen'}
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      pronouncer.toggleSpeakBeat(beat.text, beat.speakerId, {
+                        slow: true,
+                        playerName,
+                      })
+                    }
+                    title="Ganzen Satz langsam anhören (0.7×)"
+                    className={`rounded-full px-2 py-0.5 font-mono text-[10px] font-medium transition cursor-pointer ${
+                      slowPlaying
+                        ? 'bg-[#e6c589] text-[#110f0d]'
+                        : 'text-[#9c907f] hover:text-[#f5efe3]'
+                    }`}
+                  >
+                    0.7×
+                  </button>
+                </div>
               );
             })()}
             {beat.register === 'Sie' && (

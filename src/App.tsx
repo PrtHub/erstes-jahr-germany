@@ -1,11 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
-import ep01InkSource from './data/episodes/ep01.ink?raw';
 import { lookupById } from './data/dictionary';
-import {
-  EP01_PHONE_MESSAGES,
-  EP01_SATZBAU,
-  EP01_UPGRADES,
-} from './data/episodes/ep01.meta';
+import { getEpisodeBundle } from './data/episodes/registry';
 import { SCENES } from './data/scenes';
 import { EpisodeRunner, type InkSnapshot } from './engine/inkRunner';
 import { pronouncer } from './engine/pronouncer';
@@ -25,6 +20,7 @@ import { DialogueBox } from './components/dialogue/DialogueBox';
 import {
   PropInspector,
   type TicketPurchaseResult,
+  type UebergabeSubmitResult,
 } from './components/mechanics/PropInspector';
 import { SatzbauModal } from './components/mechanics/SatzbauModal';
 import { EpisodeAutopsy } from './components/mechanics/EpisodeAutopsy';
@@ -48,6 +44,7 @@ interface UndoFrame {
 export default function App() {
   const {
     screen,
+    currentEpisode,
     playerName,
     settings,
     startEpisode,
@@ -63,18 +60,21 @@ export default function App() {
   } = useGameStore();
 
   const runnerRef = useRef<EpisodeRunner | null>(null);
+  const activeEpisodeRef = useRef<number>(currentEpisode);
   const undoStackRef = useRef<UndoFrame[]>([]);
   const [undoDepth, setUndoDepth] = useState(0);
   const [snapshot, setSnapshot] = useState<InkSnapshot | null>(null);
   const [activePropId, setActivePropId] = useState<string | null>(null);
   const [activeSatzbauId, setActiveSatzbauId] = useState<string | null>(null);
 
+  const activeBundle = getEpisodeBundle(currentEpisode);
+
   const activeThemeId: MusicThemeId =
     screen === 'title'
       ? 'title'
       : screen === 'autopsy'
       ? 'autopsy'
-      : ((snapshot?.beat?.sceneId as MusicThemeId) ?? 'hbf_platform');
+      : ((snapshot?.beat?.sceneId as MusicThemeId) ?? (activeBundle.defaultScene as MusicThemeId));
 
   // Sync persisted audio preferences with soundEngine
   useEffect(() => {
@@ -123,11 +123,12 @@ export default function App() {
   }, [activePropId, activeSatzbauId, snapshot]);
 
   const applyBeatEffects = useCallback(
-    (next: InkSnapshot) => {
+    (next: InkSnapshot, episodeNum: number) => {
       const beat = next.beat;
       if (!beat) return;
       pushBeatHistory(beat);
       const { tags } = beat;
+      const bundle = getEpisodeBundle(episodeNum);
       const sceneTitle = SCENES[beat.sceneId]?.title ?? 'Freiburg';
 
       if (typeof tags.euro === 'number') {
@@ -147,7 +148,7 @@ export default function App() {
       }
 
       if (tags.phonePing) {
-        const msg = EP01_PHONE_MESSAGES[tags.phonePing];
+        const msg = bundle.phoneMessages[tags.phonePing];
         if (msg) {
           pushPhoneMessage(msg);
           soundEngine.playPhonePing();
@@ -163,8 +164,8 @@ export default function App() {
               german: entry.gender ? `${entry.gender} ${entry.lemma}` : entry.lemma,
               english: entry.english,
               gender: entry.gender,
-              note: entry.note,
-              episode: 1,
+              note: entry.note ?? entry.breakdown,
+              episode: episodeNum,
               sceneTitle,
             });
           }
@@ -172,7 +173,7 @@ export default function App() {
       }
 
       if (tags.upgrade) {
-        const upg = EP01_UPGRADES[tags.upgrade];
+        const upg = bundle.upgrades[tags.upgrade];
         if (upg) addPhrasingUpgrade(upg);
       }
 
@@ -180,12 +181,27 @@ export default function App() {
         setActivePropId(tags.prop);
       }
 
-      if (tags.satzbau && EP01_SATZBAU[tags.satzbau]) {
+      if (tags.satzbau && bundle.satzbau[tags.satzbau]) {
         setActiveSatzbauId(tags.satzbau);
       }
 
       if (tags.episodeComplete) {
-        markEpisodeCompleted(1);
+        markEpisodeCompleted(episodeNum);
+      }
+
+      // Auto-speak studio neural German voice for NPCs, PA speakers & German narration
+      const currentSettings = useGameStore.getState().settings;
+      const isGermanVoiceLine =
+        beat.speakerId !== 'thought' &&
+        beat.register !== 'thought' &&
+        !tags.prop &&
+        !tags.satzbau;
+
+      if (isGermanVoiceLine && currentSettings.autoSpeakDialogue && !currentSettings.audioMuted) {
+        pronouncer.speakBeat(beat.text, beat.speakerId, {
+          playerName: useGameStore.getState().playerName,
+          muted: false,
+        });
       }
     },
     [
@@ -200,20 +216,27 @@ export default function App() {
   );
 
   const launchEpisode = useCallback(
-    (episodeNumber: number) => {
-      startEpisode(episodeNumber);
+    (episodeNumber: number, carryStats = false) => {
+      const bundle = getEpisodeBundle(episodeNumber);
+      activeEpisodeRef.current = episodeNumber;
+      pronouncer.stop();
+      startEpisode(episodeNumber, {
+        carryStats,
+        startEuros: bundle.startingEuros,
+        startKultur: bundle.startingKultur,
+      });
       undoStackRef.current = [];
       setUndoDepth(0);
       setActivePropId(null);
       setActiveSatzbauId(null);
       const runner = new EpisodeRunner(
-        ep01InkSource,
+        bundle.inkSource,
         useGameStore.getState().playerName || playerName
       );
       runnerRef.current = runner;
       const first = runner.step();
       setSnapshot(first);
-      applyBeatEffects(first);
+      applyBeatEffects(first, episodeNumber);
     },
     [applyBeatEffects, playerName, startEpisode]
   );
@@ -223,6 +246,7 @@ export default function App() {
     if (!runner) return;
 
     if (snapshot?.beat?.tags.episodeComplete || snapshot?.isEnded) {
+      pronouncer.stop();
       setScreen('autopsy');
       return;
     }
@@ -232,7 +256,7 @@ export default function App() {
     soundEngine.playStep();
     const next = runner.step();
     setSnapshot(next);
-    applyBeatEffects(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
 
     if (next.isEnded && !next.beat) {
       setScreen('autopsy');
@@ -244,10 +268,11 @@ export default function App() {
       const runner = runnerRef.current;
       if (!runner) return;
       pushUndoFrame();
+      pronouncer.stop();
       soundEngine.playChoice();
       const next = runner.choose(choiceIndex);
       setSnapshot(next);
-      applyBeatEffects(next);
+      applyBeatEffects(next, activeEpisodeRef.current);
     },
     [applyBeatEffects, pushUndoFrame]
   );
@@ -293,14 +318,27 @@ export default function App() {
     setActivePropId(null);
     const next = runner.step();
     setSnapshot(next);
-    applyBeatEffects(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleUebergabeSubmit = (result: UebergabeSubmitResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('noted_lamp_defect', result.notedLampDefect);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
   };
 
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
     pushUndoFrame();
-    const challenge = activeSatzbauId ? EP01_SATZBAU[activeSatzbauId] : null;
+    const bundle = getEpisodeBundle(activeEpisodeRef.current);
+    const challenge = activeSatzbauId ? bundle.satzbau[activeSatzbauId] : null;
     if (challenge) {
       const bonus =
         usedFreezeTier === 0
@@ -311,26 +349,31 @@ export default function App() {
     setActiveSatzbauId(null);
     const next = runner.step();
     setSnapshot(next);
-    applyBeatEffects(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
   };
 
   if (screen === 'title') {
-    return <TitleScreen onPlayEpisode={launchEpisode} />;
+    return <TitleScreen onPlayEpisode={(ep) => launchEpisode(ep, false)} />;
   }
 
   if (screen === 'autopsy') {
-    return <EpisodeAutopsy onReplay={() => launchEpisode(1)} />;
+    return (
+      <EpisodeAutopsy
+        onReplay={() => launchEpisode(currentEpisode, false)}
+        onPlayNextEpisode={(nextEp) => launchEpisode(nextEp, true)}
+      />
+    );
   }
 
   const currentBeat = snapshot?.beat ?? null;
-  const activeSatzbau = activeSatzbauId ? EP01_SATZBAU[activeSatzbauId] : null;
+  const activeSatzbau = activeSatzbauId ? activeBundle.satzbau[activeSatzbauId] : null;
 
   return (
     <div className="relative flex h-screen flex-col justify-end overflow-hidden bg-[#110f0d]">
       <HudBar themeId={activeThemeId} />
 
       <SceneBackdrop
-        sceneId={currentBeat?.sceneId ?? 'hbf_platform'}
+        sceneId={currentBeat?.sceneId ?? activeBundle.defaultScene}
         lighting={currentBeat?.lighting ?? 'morning_gold'}
         hasActiveSpeaker={Boolean(
           currentBeat?.speakerId &&
@@ -358,9 +401,11 @@ export default function App() {
       {activePropId && (
         <PropInspector
           propId={activePropId}
+          playerName={playerName}
           onClose={handlePropClose}
           onBack={undoDepth > 0 ? handleBack : undefined}
           onTicketSelect={handleTicketSelect}
+          onUebergabeSubmit={handleUebergabeSubmit}
         />
       )}
 

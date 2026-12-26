@@ -60,4 +60,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/jonas_weber.jpg',
     bio: 'Friendly, slightly chaotic biology student living down the hall at StuSie.',
   },
+  herr_hoffmann: {
+    id: 'herr_hoffmann',
+    name: 'Herr Hoffmann',
+    role: 'StuSie Hausmeister',
+    defaultRegister: 'Sie',
+    accentColor: '#d4a353',
+    portraitUrl: '/assets/portraits/herr_hoffmann.jpg',
+    bio: 'Strict but secretly fair dorm caretaker who lives by the Hausordnung.',
+  },
 };

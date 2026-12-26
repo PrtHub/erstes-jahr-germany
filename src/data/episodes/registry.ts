@@ -1,0 +1,71 @@
+import ep01InkSource from './ep01.ink?raw';
+import ep02InkSource from './ep02.ink?raw';
+import {
+  EP01_PHONE_MESSAGES,
+  EP01_SATZBAU,
+  EP01_UPGRADES,
+  SEASON_1_EPISODES,
+} from './ep01.meta';
+import {
+  EP02_PHONE_MESSAGES,
+  EP02_SATZBAU,
+  EP02_UPGRADES,
+} from './ep02.meta';
+import type {
+  EpisodeSummaryMeta,
+  PhoneMessage,
+  PhrasingUpgrade,
+  SatzbauChallenge,
+} from '../../types/game';
+
+export interface EpisodeBundle {
+  number: number;
+  inkSource: string;
+  meta: EpisodeSummaryMeta;
+  phoneMessages: Record<string, Omit<PhoneMessage, 'unread'>>;
+  satzbau: Record<string, SatzbauChallenge>;
+  upgrades: Record<string, PhrasingUpgrade>;
+  defaultScene: string;
+  heroBackdropUrl: string;
+  autopsyBackdropUrl: string;
+  startingEuros: number;
+  startingKultur: number;
+  nextEpisodeTeaser: string;
+}
+
+export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
+  1: {
+    number: 1,
+    inkSource: ep01InkSource,
+    meta: SEASON_1_EPISODES[0],
+    phoneMessages: EP01_PHONE_MESSAGES,
+    satzbau: EP01_SATZBAU,
+    upgrades: EP01_UPGRADES,
+    defaultScene: 'hbf_platform',
+    heroBackdropUrl: '/assets/scenes/hbf_tram_bridge.jpg',
+    autopsyBackdropUrl: '/assets/scenes/stusie_exterior.jpg',
+    startingEuros: 450.0,
+    startingKultur: 50,
+    nextEpisodeTeaser:
+      'Day 1 in Freiburg survived. Next up in Episode 02: Hausmeister Herr Hoffmann, the Hausordnung, and your Zimmer 204 key.',
+  },
+  2: {
+    number: 2,
+    inkSource: ep02InkSource,
+    meta: SEASON_1_EPISODES[1],
+    phoneMessages: EP02_PHONE_MESSAGES,
+    satzbau: EP02_SATZBAU,
+    upgrades: EP02_UPGRADES,
+    defaultScene: 'stusie_corridor',
+    heroBackdropUrl: '/assets/scenes/stusie_room.jpg',
+    autopsyBackdropUrl: '/assets/scenes/stusie_room.jpg',
+    startingEuros: 447.2,
+    startingKultur: 60,
+    nextEpisodeTeaser:
+      'Zimmer 204 is yours! Next up in Episode 03: your first German morning at Bäckerei Becker („Nur Barzahlung!“).',
+  },
+};
+
+export function getEpisodeBundle(episodeNumber: number): EpisodeBundle {
+  return EPISODE_REGISTRY[episodeNumber] ?? EPISODE_REGISTRY[1];
+}

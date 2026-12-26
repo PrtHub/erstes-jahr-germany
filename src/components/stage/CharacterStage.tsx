@@ -40,7 +40,7 @@ export function CharacterStage({
       className={`pointer-events-none fixed inset-x-0 z-10 flex justify-end px-4 sm:px-8 max-w-5xl mx-auto transition-all duration-300 ${
         hasChoices
           ? 'top-20 items-start'
-          : 'bottom-[215px] sm:bottom-[230px] items-end'
+          : 'bottom-[246px] sm:bottom-[264px] items-end'
       }`}
     >
       <AnimatePresence mode="wait">

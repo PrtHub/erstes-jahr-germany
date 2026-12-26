@@ -32,7 +32,7 @@ const AUTUMN_LEAVES = [
 ];
 
 function SceneAtmosphereFX({ sceneId }: { sceneId: string }) {
-  if (sceneId === 'hbf_platform') {
+  if (sceneId === 'hbf_platform' || sceneId === 'stusie_corridor' || sceneId === 'stusie_room') {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-24 left-[18%] h-[78vh] w-56 rotate-[22deg] bg-gradient-to-b from-[#f5d594]/18 via-[#f5d594]/5 to-transparent blur-2xl" />
@@ -155,7 +155,7 @@ export function SceneBackdrop({
           <SceneAtmosphereFX sceneId={scene.id} />
           <div className={`absolute inset-0 ${lightingClass}`} />
 
-          {/* Soft cinematic edge vignette — leaves upper 60% luminous */}
+          {/* Soft cinematic edge vignette */}
           <div
             className="absolute inset-0 transition-opacity duration-700"
             style={{
@@ -194,7 +194,7 @@ export function SceneBackdrop({
         )}
       </AnimatePresence>
 
-      {/* Understated Corner Location Capsule (aligned cleanly with HUD grid + legible over bright sky) */}
+      {/* Understated Corner Location Capsule */}
       <AnimatePresence>
         {!showChapterStamp && (
           <motion.div

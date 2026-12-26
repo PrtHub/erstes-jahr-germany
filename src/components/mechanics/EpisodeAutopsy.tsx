@@ -1,31 +1,33 @@
 import { motion } from 'framer-motion';
-import { Award, Check, ChevronLeft, RotateCcw } from 'lucide-react';
-import { SEASON_1_EPISODES } from '../../data/episodes/ep01.meta';
+import { ArrowRight, Award, Check, ChevronLeft, RotateCcw } from 'lucide-react';
+import { EPISODE_REGISTRY, getEpisodeBundle } from '../../data/episodes/registry';
 import { useGameStore } from '../../store/useGameStore';
 
 interface EpisodeAutopsyProps {
   onReplay: () => void;
+  onPlayNextEpisode?: (nextEpisode: number) => void;
 }
 
-export function EpisodeAutopsy({ onReplay }: EpisodeAutopsyProps) {
-  const { euros, kulturMeter, notizbuch, upgrades, setScreen } = useGameStore();
-  const ep1 = SEASON_1_EPISODES[0];
-  const spent = Math.max(0, Number((450 - euros).toFixed(2)));
+export function EpisodeAutopsy({ onReplay, onPlayNextEpisode }: EpisodeAutopsyProps) {
+  const { currentEpisode, euros, kulturMeter, notizbuch, upgrades, setScreen } = useGameStore();
+  const bundle = getEpisodeBundle(currentEpisode);
+  const nextBundle = EPISODE_REGISTRY[currentEpisode + 1];
+  const spent = Math.max(0, Number((bundle.startingEuros - euros).toFixed(2)));
 
   const kulturRank =
-    kulturMeter >= 70
+    kulturMeter >= 75
       ? 'Freiburg-Profi'
-      : kulturMeter >= 55
+      : kulturMeter >= 58
       ? 'Höflicher Neustart'
       : 'Echter Überlebenskampf';
 
   return (
     <div className="relative min-h-screen overflow-hidden bg-[#110f0d] px-4 py-12 flex items-center justify-center">
-      {/* Subtle watercolor StuSie backdrop */}
+      {/* Episode Watercolor Backdrop */}
       <div className="pointer-events-none fixed inset-0 z-0">
         <img
-          src="/assets/scenes/stusie_exterior.jpg"
-          alt="StuSie Freiburg"
+          src={bundle.autopsyBackdropUrl}
+          alt={bundle.meta.titleDe}
           className="h-full w-full object-cover opacity-22"
         />
         <div className="absolute inset-0 bg-gradient-to-b from-[#110f0d]/70 via-[#110f0d]/88 to-[#110f0d]" />
@@ -41,14 +43,13 @@ export function EpisodeAutopsy({ onReplay }: EpisodeAutopsyProps) {
         <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[#f5efe3]/10 pb-6">
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d4a353]">
-              Episode 01 · Auswertung · Tag 1 / 14
+              Episode {String(bundle.number).padStart(2, '0')} · Auswertung · Tag {bundle.meta.day}{' '}
+              / 14
             </p>
             <h1 className="mt-2 font-editorial text-3xl sm:text-4xl font-medium tracking-tight text-[#f5efe3]">
-              „{ep1.titleDe}“
+              „{bundle.meta.titleDe}“
             </h1>
-            <p className="mt-1.5 text-sm text-[#c8bca8]">
-              Day 1 in Freiburg survived. Next up: Hausmeister Herr Hoffmann & your dorm room key.
-            </p>
+            <p className="mt-1.5 text-sm text-[#c8bca8]">{bundle.nextEpisodeTeaser}</p>
           </div>
           <div className="inline-flex items-center gap-2 rounded-full border border-[#d4a353]/40 bg-[#d4a353]/12 px-4 py-1.5">
             <Award className="w-4 h-4 text-[#d4a353]" strokeWidth={1.7} />
@@ -99,11 +100,11 @@ export function EpisodeAutopsy({ onReplay }: EpisodeAutopsyProps) {
           {upgrades.length === 0 ? (
             <div className="mt-3 rounded-xl border-l-2 border-l-[#7bc99f] bg-[#7bc99f]/8 p-4 text-sm text-[#e6dccb] leading-relaxed">
               <strong className="font-editorial text-base font-medium text-[#f5efe3] block mb-1">
-                Makellos — Flawless Day 1.
+                Makellos — Flawless Episode {String(bundle.number).padStart(2, '0')}!
               </strong>
-              You used formal <em>Sie</em> with locals, decoded the €2.80 Freiburg ticket,
-              validated it in the yellow <em>Entwerter</em>, and switched naturally to student{' '}
-              <em>du</em> with Jonas. Replay anytime to explore alternate branches.
+              You handled every German cultural rule, formal <em>Sie</em> / casual <em>du</em>{' '}
+              register, and real-world document like a local. Replay anytime to test alternate
+              branches!
             </div>
           ) : (
             <div className="mt-3 space-y-2.5">
@@ -130,7 +131,7 @@ export function EpisodeAutopsy({ onReplay }: EpisodeAutopsyProps) {
             Goethe A1 Skills Practiced
           </h2>
           <div className="mt-3 grid gap-2 sm:grid-cols-2">
-            {ep1.a1Skills.map((skill) => (
+            {bundle.meta.a1Skills.map((skill) => (
               <div
                 key={skill}
                 className="flex items-start gap-2.5 rounded-xl border border-[#f5efe3]/8 bg-[#14110f]/80 p-3 text-xs text-[#e6dccb]"
@@ -144,23 +145,37 @@ export function EpisodeAutopsy({ onReplay }: EpisodeAutopsyProps) {
 
         {/* Actions */}
         <div className="mt-8 flex flex-wrap items-center justify-between gap-3 border-t border-[#f5efe3]/10 pt-6">
-          <button
-            type="button"
-            onClick={() => setScreen('title')}
-            className="inline-flex items-center gap-2 rounded-full border border-[#f5efe3]/16 px-4 py-2 text-xs font-medium text-[#e6dccb] hover:border-[#f5efe3]/35 hover:text-white transition cursor-pointer"
-          >
-            <ChevronLeft className="w-4 h-4" />
-            Staffelübersicht
-          </button>
+          <div className="flex items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setScreen('title')}
+              className="inline-flex items-center gap-2 rounded-full border border-[#f5efe3]/16 px-4 py-2 text-xs font-medium text-[#e6dccb] hover:border-[#f5efe3]/35 hover:text-white transition cursor-pointer"
+            >
+              <ChevronLeft className="w-4 h-4" />
+              Staffelübersicht
+            </button>
 
-          <button
-            type="button"
-            onClick={onReplay}
-            className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer"
-          >
-            <RotateCcw className="w-3.5 h-3.5" />
-            Episode 01 wiederholen
-          </button>
+            <button
+              type="button"
+              onClick={onReplay}
+              className="inline-flex items-center gap-2 rounded-full border border-[#f5efe3]/16 px-4 py-2 text-xs font-medium text-[#e6dccb] hover:border-[#d4a353]/50 hover:text-[#e6c589] transition cursor-pointer"
+            >
+              <RotateCcw className="w-3.5 h-3.5" />
+              Wiederholen
+            </button>
+          </div>
+
+          {nextBundle && onPlayNextEpisode && (
+            <button
+              type="button"
+              onClick={() => onPlayNextEpisode(nextBundle.number)}
+              className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer"
+            >
+              Weiter zu Episode {String(nextBundle.number).padStart(2, '0')}: „
+              {nextBundle.meta.titleDe}“
+              <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
+            </button>
+          )}
         </div>
       </motion.div>
     </div>

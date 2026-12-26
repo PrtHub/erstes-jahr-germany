@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react';
 import { motion } from 'framer-motion';
 import {
+  AlertTriangle,
   ArrowDown,
   ArrowLeft,
   ArrowUp,
   Check,
+  ClipboardCheck,
   CreditCard,
+  FileText,
   TrainFront,
   X,
 } from 'lucide-react';
@@ -18,23 +21,33 @@ export interface TicketPurchaseResult {
   label: string;
 }
 
+export interface UebergabeSubmitResult {
+  notedLampDefect: boolean;
+}
+
 interface PropInspectorProps {
   propId: string;
+  playerName?: string;
   onClose: () => void;
   onBack?: () => void;
   onTicketSelect?: (result: TicketPurchaseResult) => void;
+  onUebergabeSubmit?: (result: UebergabeSubmitResult) => void;
 }
 
 export function PropInspector({
   propId,
+  playerName = 'Alex',
   onClose,
   onBack,
   onTicketSelect,
+  onUebergabeSubmit,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
+  const [lampDefectChecked, setLampDefectChecked] = useState(false);
 
   useEffect(() => {
     setDecodedWord(null);
+    setLampDefectChecked(false);
   }, [propId]);
 
   useEffect(() => {
@@ -50,8 +63,13 @@ export function PropInspector({
     setDecodedWord((prev) => (prev?.id === entry.id ? null : entry));
   };
 
-  const sceneLabel =
-    propId === 'hbf_signboard' ? 'Freiburg Hbf Schild' : 'VAG Fahrkartenautomat';
+  const sceneLabelMap: Record<string, string> = {
+    hbf_signboard: 'Freiburg Hbf Schild',
+    vag_ticket_kiosk: 'VAG Fahrkartenautomat',
+    stusie_hausordnung: 'StuSie Hausordnung',
+    uebergabe_form: 'Übergabeprotokoll · Zimmer 204',
+  };
+  const sceneLabel = sceneLabelMap[propId] ?? 'Freiburg';
 
   return (
     <div className="fixed inset-0 z-40 flex items-center justify-center bg-[#0c0a09]/82 p-4 backdrop-blur-md">
@@ -61,9 +79,11 @@ export function PropInspector({
         transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
         className="w-full max-w-2xl max-h-[92vh] overflow-y-auto rounded-[22px] border border-[#f5efe3]/16 bg-[#151210] shadow-[0_32px_90px_-12px_rgba(0,0,0,0.88)]"
       >
+        {/* ================================================================ */}
+        {/* EPISODE 1 PROP 1: DB Station Signboard                           */}
+        {/* ================================================================ */}
         {propId === 'hbf_signboard' && (
           <div>
-            {/* Authentic Deutsche Bahn Bahnhofsblau Enamel Signboard */}
             <div className="flex items-center justify-between bg-[#0a214b] px-6 py-5 text-white border-b-[3px] border-[#e8b931]">
               <div className="flex items-center gap-3.5">
                 <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/25 bg-white/8">
@@ -106,7 +126,6 @@ export function PropInspector({
               </div>
             </div>
 
-            {/* Quiet decoding note */}
             <div className="border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
               <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353] mr-2">
                 Real German Sign
@@ -114,7 +133,6 @@ export function PropInspector({
               Tap any underlined word below to decode it in the dictionary tray.
             </div>
 
-            {/* Dedicated Full-Width Decode Tray (never explodes 2-column grid tiles or clips X) */}
             {decodedWord && (
               <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
                 <PocketDictionaryCard
@@ -125,7 +143,6 @@ export function PropInspector({
               </div>
             )}
 
-            {/* DB Blue Directional Enamel Panels */}
             <div className="grid gap-3.5 p-6 sm:grid-cols-2 bg-[#14110f]">
               <div className="rounded-xl bg-[#0e2a5e] p-4.5 border border-white/12 shadow-inner">
                 <div className="flex items-center gap-2.5 text-[#f7d265]">
@@ -213,9 +230,11 @@ export function PropInspector({
           </div>
         )}
 
+        {/* ================================================================ */}
+        {/* EPISODE 1 PROP 2: VAG Freiburg Ticket Kiosk                      */}
+        {/* ================================================================ */}
         {propId === 'vag_ticket_kiosk' && (
           <div>
-            {/* Authentic Freiburg VAG / RVF Kiosk Touchscreen Bezel */}
             <div className="flex flex-wrap items-center justify-between gap-3 bg-[#a82320] px-6 py-5 text-white border-b border-white/15">
               <div>
                 <InteractiveText
@@ -266,7 +285,6 @@ export function PropInspector({
               Tap any German word to decode first — then select a fare on the right.
             </div>
 
-            {/* Full-Width Decode Tray for VAG Kiosk */}
             {decodedWord && (
               <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
                 <PocketDictionaryCard
@@ -288,7 +306,6 @@ export function PropInspector({
                 />
               </div>
 
-              {/* Fare 1: Einzelfahrschein — equal visual weight with Fare 2 so learners actually read! */}
               <div className="rounded-xl border border-[#f5efe3]/12 bg-[#1a1613] p-4.5 transition hover:border-[#f5efe3]/28">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex-1 space-y-1.5">
@@ -323,7 +340,6 @@ export function PropInspector({
                 </div>
               </div>
 
-              {/* Fare 2: Regio24 — equal visual weight */}
               <div className="rounded-xl border border-[#f5efe3]/12 bg-[#1a1613] p-4.5 transition hover:border-[#f5efe3]/28">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex-1 space-y-1.5">
@@ -358,7 +374,6 @@ export function PropInspector({
                 </div>
               </div>
 
-              {/* Option 3: Skip */}
               <div className="rounded-xl border border-[#f5efe3]/8 bg-[#12100e] p-4">
                 <div className="flex flex-col sm:flex-row sm:items-start justify-between gap-4">
                   <div className="flex-1 space-y-1">
@@ -402,6 +417,297 @@ export function PropInspector({
                   activeExternalWordId={decodedWord?.id}
                   className="text-[11px] text-[#9c907f]"
                 />
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 2 PROP 1: StuSie Hausordnung (Dorm Rules Notice Board)   */}
+        {/* ================================================================ */}
+        {propId === 'stusie_hausordnung' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#2b241d] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6c589]/30 bg-[#d4a353]/12">
+                  <FileText className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#d4a353]">
+                    Studentenwerk Freiburg · Wohnheim StuSie
+                  </p>
+                  <InteractiveText
+                    text="Hausordnung — Wichtige Regeln"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {onBack && (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Zurück
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close Hausordnung"
+                  className="rounded-full p-1.5 text-[#c8bca8] hover:bg-white/10 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353] mr-2">
+                Real Dorm Notice
+              </span>
+              Tap any German word to decode it — Herr Hoffmann will quiz you on these rules!
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            {/* Authentic Structured German Dorm Rules Sheet */}
+            <div className="p-6 space-y-3 bg-[#14110f]">
+              <div className="rounded-xl border border-[#f5efe3]/12 bg-[#1c1815] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#d4a353] mb-1">
+                  § 1 · Nacht- & Sonntagsruhe
+                </p>
+                <InteractiveText
+                  text="Ruhezeit: ab 22 Uhr bis 7 Uhr und ganztägig am Sonntag. Bitte leise sein — keine laute Musik!"
+                  sceneTitle={sceneLabel}
+                  onWordSelect={handleWordSelect}
+                  activeExternalWordId={decodedWord?.id}
+                  className="text-sm text-[#f5efe3]"
+                />
+              </div>
+
+              <div className="rounded-xl border border-[#f5efe3]/12 bg-[#1c1815] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8ec0f0] mb-1">
+                  § 2 · Waschküche
+                </p>
+                <InteractiveText
+                  text="Die Waschmaschinen stehen unten im Keller. Eine Waschmarke kostet 2,50 Euro im Hausmeisterbüro."
+                  sceneTitle={sceneLabel}
+                  onWordSelect={handleWordSelect}
+                  activeExternalWordId={decodedWord?.id}
+                  className="text-sm text-[#f5efe3]"
+                />
+              </div>
+
+              <div className="rounded-xl border border-[#f5efe3]/12 bg-[#1c1815] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8fd8b0] mb-1">
+                  § 3 · Fenster & Lüften
+                </p>
+                <InteractiveText
+                  text="Wichtig: Stoßlüften! Das Fenster zweimal täglich 10 Minuten ganz öffnen — nicht dauerhaft auf Kipp lassen."
+                  sceneTitle={sceneLabel}
+                  onWordSelect={handleWordSelect}
+                  activeExternalWordId={decodedWord?.id}
+                  className="text-sm text-[#f5efe3]"
+                />
+              </div>
+
+              <div className="rounded-xl border border-[#f5efe3]/12 bg-[#1c1815] p-4">
+                <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#e88c7d] mb-1">
+                  § 4 · Mülltrennung
+                </p>
+                <InteractiveText
+                  text="Müll immer sauber trennen: Restmüll (schwarz), Biomüll (braun), Papier (grün/blau) und Gelber Sack (Plastik)."
+                  sceneTitle={sceneLabel}
+                  onWordSelect={handleWordSelect}
+                  activeExternalWordId={decodedWord?.id}
+                  className="text-sm text-[#f5efe3]"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+              <p className="text-xs text-[#9c907f]">
+                Got the quiet hours & laundry room memorized?
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+              >
+                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                Gelesen · Weiter
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 2 PROP 2: Interactive Übergabeprotokoll Handover Form    */}
+        {/* ================================================================ */}
+        {propId === 'uebergabe_form' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#1f2937] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-white/20 bg-white/8">
+                  <ClipboardCheck className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#c8bca8]">
+                    Studentenwerk Freiburg · Einzug Tag 1
+                  </p>
+                  <InteractiveText
+                    text="Übergabeprotokoll · Zimmer 204"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-white"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-white/20 bg-white/8 hover:bg-white/15 px-3 py-1 text-xs font-medium text-white transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            <div className="border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353] mr-2">
+                Handover Form
+              </span>
+              Inspect every room item before signing — tap words to decode, and mark any defect!
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              {/* Pre-filled Tenant Metadata */}
+              <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 rounded-xl border border-[#f5efe3]/10 bg-[#1a1613] p-4 text-xs">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#9c907f] block">
+                    Vorname / Mieter
+                  </span>
+                  <span className="font-editorial text-sm text-[#f5efe3]">{playerName}</span>
+                </div>
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#9c907f] block">
+                    Zimmernummer
+                  </span>
+                  <span className="font-mono text-sm text-[#e6c589]">204 · 2. Stock</span>
+                </div>
+                <div className="col-span-2 sm:col-span-1">
+                  <span className="font-mono text-[10px] uppercase tracking-wider text-[#9c907f] block">
+                    Schlüssel erhalten
+                  </span>
+                  <span className="font-mono text-sm text-[#f5efe3]">2 Stück</span>
+                </div>
+              </div>
+
+              {/* Room Checklist */}
+              <div className="divide-y divide-[#f5efe3]/8 rounded-xl border border-[#f5efe3]/12 bg-[#1a1613]">
+                {[
+                  { item: 'Bett und Schrank — sauber, in Ordnung', ok: true },
+                  { item: 'Schreibtisch und Stuhl — in Ordnung', ok: true },
+                  { item: 'Heizung und Fenster — funktionieren', ok: true },
+                ].map((row) => (
+                  <div key={row.item} className="flex items-center justify-between gap-3 px-4 py-3">
+                    <InteractiveText
+                      text={row.item}
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs sm:text-sm text-[#e6dccb]"
+                    />
+                    <span className="inline-flex items-center gap-1 rounded-full bg-[#7bc99f]/15 px-2.5 py-0.5 font-mono text-[10px] text-[#8fd8b0] shrink-0">
+                      <Check className="w-3 h-3" /> OK
+                    </span>
+                  </div>
+                ))}
+
+                {/* Interactive Flaw Toggle: Broken Desk Lamp! */}
+                <div className="px-4 py-3.5 bg-[#201915]">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                    <div className="flex items-start gap-2.5 flex-1">
+                      <AlertTriangle className="w-4 h-4 text-[#e88c7d] shrink-0 mt-0.5" />
+                      <div>
+                        <InteractiveText
+                          text="Schreibtischlampe: Mangel melden — die Lampe ist kaputt und funktioniert nicht!"
+                          sceneTitle={sceneLabel}
+                          onWordSelect={handleWordSelect}
+                          activeExternalWordId={decodedWord?.id}
+                          className="text-xs sm:text-sm font-medium text-[#f5efe3]"
+                        />
+                      </div>
+                    </div>
+
+                    <button
+                      type="button"
+                      onClick={() => setLampDefectChecked((c) => !c)}
+                      className={`shrink-0 inline-flex items-center gap-1.5 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-semibold transition cursor-pointer ${
+                        lampDefectChecked
+                          ? 'border-[#e88c7d] bg-[#e88c7d] text-[#110f0d]'
+                          : 'border-[#f5efe3]/25 bg-white/5 text-[#e6dccb] hover:border-[#d4a353]'
+                      }`}
+                    >
+                      {lampDefectChecked ? (
+                        <>
+                          <Check className="w-3.5 h-3.5" strokeWidth={2.4} />
+                          Mangel notiert
+                        </>
+                      ) : (
+                        'Als Mangel markieren'
+                      )}
+                    </button>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#f5efe3]/8">
+                <span className="font-editorial italic text-xs text-[#9c907f]">
+                  Unterschrift: <strong className="text-[#e6dccb] not-italic">{playerName}</strong>
+                </span>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onUebergabeSubmit?.({ notedLampDefect: lampDefectChecked })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer"
+                >
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  Unterschreiben & abgeben
+                </button>
               </div>
             </div>
           </div>

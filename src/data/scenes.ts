@@ -33,4 +33,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/stusie_exterior.jpg',
     defaultLighting: 'morning_gold',
   },
+  stusie_corridor: {
+    id: 'stusie_corridor',
+    title: 'StuSie · Hausmeisterbüro & Flur',
+    subtitle: '2. Stock · 10:25 Uhr',
+    locationDe: 'Wohnheim Flur',
+    backdropUrl: '/assets/scenes/stusie_corridor.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
+  stusie_room: {
+    id: 'stusie_room',
+    title: 'Dein Zimmer · Nr. 204',
+    subtitle: 'StuSie 2. Stock · 10:42 Uhr',
+    locationDe: 'Zimmer 204',
+    backdropUrl: '/assets/scenes/stusie_room.jpg',
+    defaultLighting: 'morning_gold',
+  },
 };

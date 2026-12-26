@@ -1,0 +1,440 @@
+{
+  "pa::„Nächster Halt: Freiburg Hauptbahnhof, Gleis 3. Ausstieg rechts.“": {
+    "url": "/assets/voices/ep01/ep01_pa_20b1197759.mp3",
+    "speaker": "pa",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": true
+  },
+  "frau_sommer::Oh, zwei riesige Koffer! Na, kommen Sie allein klar, oder soll ich kurz mit anpacken?": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_400af1f160.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Na, soll ich kurz helfen?": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_409e4c5c13.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Oh, entschuldigen Sie! Ich spreche langsamer: Brauchen Sie Hilfe mit dem Koffer?": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_399b64c282.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Kein Problem — wohin müssen Sie?": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_0e67e0b843.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Aber natürlich! Ich zeige Ihnen gern den Weg.": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_3b674a8e1d.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Die Straßenbahn ist oben auf der Stadtbahnbrücke. Nehmen Sie dort links den Aufzug — mit zwei Koffern ist das viel leichter!": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_f17970464d.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Willkommen in Freiburg — einen guten Start und viel Erfolg beim Studium!": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_09d04dd07f.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Oh… natürlich! (Sie blinzelt kurz überrascht über das „du“, bleibt aber freundlich beim „Sie“.)": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_af14ba2f95.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Die Straßenbahn ist oben auf der Stadtbahnbrücke. Sie finden den Aufzug dort links.": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_bd4d7de3e9.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Willkommen in Freiburg — und viel Glück!": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_aed7b6cedc.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Du stehst vor der blauen Orientierungstafel am Gleis 3.": {
+    "url": "/assets/voices/ep01/ep01_narrator_41ddacea35.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Frische Luft auf der Stühlingerbrücke! Dein Handy vibriert: eine neue Nachricht von Jonas — und dein Akku zeigt nur noch 8 Prozent.": {
+    "url": "/assets/voices/ep01/ep01_narrator_db6bf1fd76.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Eine rot-weiße VAG-Straßenbahn fährt ein. Frag kurz eine Person an der Haltestelle, ob diese Linie wirklich zur StuSie fährt!": {
+    "url": "/assets/voices/ep01/ep01_narrator_12c8eb3427.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Ja, genau richtig! Die Linie 4 Richtung Messe hält direkt an der Haltestelle Berliner Allee / StuSie.": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_09084caa67.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Du stehst vor dem VAG-Fahrkartenautomaten auf der Brücke.": {
+    "url": "/assets/voices/ep01/ep01_narrator_e300ec73bb.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Der Einzelfahrschein (2,80 Euro) kommt aus dem Automaten — die Türen der Linie 4 öffnen sich.": {
+    "url": "/assets/voices/ep01/ep01_narrator_e55ca74d80.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Das Regio24-Tagesticket (10,80 Euro) kommt heraus — teuer, aber heute 24 Stunden gültig.": {
+    "url": "/assets/voices/ep01/ep01_narrator_815e3b9afa.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Die Türen schließen sich. Du fährst ohne Fahrkarte los…": {
+    "url": "/assets/voices/ep01/ep01_narrator_d7256d7854.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "pa::„Zurückbleiben bitte! Nächster Halt: Technisches Rathaus — Linie 4 Richtung Messe.“": {
+    "url": "/assets/voices/ep01/ep01_pa_768893a04c.mp3",
+    "speaker": "pa",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": true
+  },
+  "narrator::Du stellst deine beiden Koffer neben die Tür. Direkt an der Stange hängt ein kleiner gelber Kasten: „Hier entwerten!“": {
+    "url": "/assets/voices/ep01/ep01_narrator_e7f302ed26.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Die Straßenbahn fährt los. Was machst du mit deiner Fahrkarte?": {
+    "url": "/assets/voices/ep01/ep01_narrator_2ee26d64a9.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::KLICK-KLACK! Datum und Uhrzeit stehen jetzt auf deiner Fahrkarte. Sie ist offiziell gültig.": {
+    "url": "/assets/voices/ep01/ep01_narrator_c17f84da30.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Zwei Haltestellen später steigt ein Mann in dunkelblauer VAG-Uniform mit einem Scanner ein.": {
+    "url": "/assets/voices/ep01/ep01_narrator_6e612245e4.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_richter::Guten Tag! Die Fahrkarten, bitte.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_645350a864.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "narrator::Herr Richter hält seinen Scanner bereit und wartet auf deine entwertete Fahrkarte.": {
+    "url": "/assets/voices/ep01/ep01_narrator_c83aff76f7.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_richter::Vielen Dank! Ordentlich gekauft und entwertet — alles in Ordnung. Ich wünsche Ihnen noch einen schönen Tag!": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_d11d9cfa81.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Alles gültig, danke. Gute Weiterfahrt.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_106738f9dc.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Einen Moment, bitte. Ihre Fahrkarte ist leider nicht entwertet. Ohne Stempel ist sie ungültig.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_1d78b97362.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Das kostet normalerweise sechzig Euro. Warum haben Sie nicht gestempelt?": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_773ca00537.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Hm… ich sehe die zwei riesigen Koffer. Also gut: Weil heute Ihr erster Tag ist und Sie höflich sind, stemple ich die Karte ausnahmsweise jetzt für Sie.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_1ce0956f82.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Nächstes Mal bitte immer sofort beim Einsteigen entwerten! Willkommen in Freiburg.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_ea2c6274df.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Regeln sind Regeln: Ein ungestempeltes Ticket ist ungültig. Ihren Ausweis, bitte — das macht sechzig Euro.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_a4b1a7371e.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Keine Fahrkarte? Dann brauche ich leider Ihren Ausweis. Fahren ohne gültiges Ticket kostet sechzig Euro.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_3a468776e7.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "herr_richter::Eine teure Lektion am ersten Tag. Kaufen und entwerten Sie bitte immer ein Ticket vor der Fahrt.": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_0f023015a2.mp3",
+    "speaker": "herr_richter",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "pa::„Nächster Halt: Berliner Allee / Studentensiedlung. Ausstieg rechts.“": {
+    "url": "/assets/voices/ep01/ep01_pa_73980abf21.mp3",
+    "speaker": "pa",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": true
+  },
+  "narrator::Du ziehst deine beiden Koffer aus der Bahn und stehst endlich im sonnigen Hof der StuSie.": {
+    "url": "/assets/voices/ep01/ep01_narrator_e9fe9df162.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Hey! Bist du {player_name}? Mit den zwei riesigen Koffern — auf jeden Fall! Willkommen in der StuSie!": {
+    "url": "/assets/voices/ep01/ep01_jonas_64c59d2a2a.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Ich bin Jonas, ich wohne direkt neben deinem Zimmer und studiere Biologie. Unter Studierenden sagen wir immer „du“!": {
+    "url": "/assets/voices/ep01/ep01_jonas_47a56aaff0.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Stell dich Jonas auf Deutsch vor!": {
+    "url": "/assets/voices/ep01/ep01_narrator_009c38ae3e.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Freut mich total! Komm, ich nehme einen Koffer. Hausmeister Herr Hoffmann hat deinen Zimmerschlüssel — kleiner Tipp: Sag bei ihm unbedingt „Sie“!": {
+    "url": "/assets/voices/ep01/ep01_jonas_11d14857e1.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Später trinken wir zusammen einen Kaffee in der Küche. Erste Mission geschafft — willkommen in Freiburg!": {
+    "url": "/assets/voices/ep01/ep01_jonas_58edfbbd72.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::10:25 Uhr. Du rollst deine Koffer über den hellen Flur im 2. Stock bis zur Tür mit dem Schild „Hausmeisterbüro“.": {
+    "url": "/assets/voices/ep02/ep02_narrator_b5d641a9b2.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Du klopfst zweimal. Sofort öffnet sich die Tür — ein Mann mit silbergrauem Haar, Schlüsselbund und Klemmbrett schaut dich prüfend an.": {
+    "url": "/assets/voices/ep02/ep02_narrator_0a7ea120b1.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Morgen! Neu für Zimmer 204? Haben Sie den Mietvertrag und die Kautionsbestätigung dabei?": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_3aedde1c36.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Na? Haben Sie die Papiere?": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_1aa82e449e.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Ach so, heute erst angekommen! Gut, ich spreche langsamer: Haben Sie Ihren Mietvertrag und Ihren Ausweis?": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_212b6d71f2.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Sehr gut — ordentlich vorbereitet! Dann prüfe ich kurz Ihren Namen auf der Liste.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_762b0b8f70.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Moment mal — wir sind hier nicht per Du! Ich bin Herr Hoffmann. In diesem Haus sagen wir „Sie“.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_6f281df7e9.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Na gut, akzeptiert — Sie sind ja neu hier. Schauen wir uns Ihren Vertrag an.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_92ba49a6d5.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Alles da. Kurz für das Schild am Briefkasten: Sie heißen {player_name} — woher kommen Sie und was studieren Sie in Freiburg?": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_57fb649d0a.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Er hält seinen Stift über das Etikett für den Briefkasten.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_a0301da682.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Sehr gut! Gleich ab dem ersten Tag Deutsch sprechen — das gefällt mir.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_97834007da.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Notiert. Alles ist für Ihren Briefkasten eingetragen.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_bb8e00fabf.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Bevor Sie den Schlüssel bekommen: Lesen Sie zuerst die Hausordnung am Brett! Jeder Bewohner hier muss die Regeln kennen.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_cc3866678f.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::Du liest die laminierte Hausordnung neben der Bürotür.": {
+    "url": "/assets/voices/ep02/ep02_narrator_d9d2014df3.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Also gut — kurzer Test! Ab wann gilt hier im Wohnheim die Ruhezeit?": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_50d8594ae1.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Genau richtig! Und am Sonntag keine laute Musik und kein Staubsaugen. Sehr aufmerksam!": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_503cac2053.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Nein, nein! Nicht erst um Mitternacht! Die Ruhezeit gilt strikt ab 22 Uhr bis 7 Uhr — und ganztägig am Sonntag. Bitte merken Sie sich das!": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_deff858f22.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::Frag Herr Hoffmann höflich, wo die Waschküche ist!": {
+    "url": "/assets/voices/ep02/ep02_narrator_155f705f8c.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Die Waschküche ist unten im Keller. Eine Waschmarke kostet 2,50 Euro. Möchten Sie gleich zwei Waschmarken für 5 Euro kaufen?": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_d9f89da13e.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Klug gedacht — bitte schön, zwei Waschmarken! Jetzt kommen Sie mit zu Zimmer 204 für die Übergabe.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_d860ef1771.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Kein Problem, mein Büro ist jeden Morgen von 8 bis 11 Uhr offen. Kommen Sie mit zu Zimmer 204!": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_784b02b85e.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::Goldene Herbstsonne füllt Zimmer 204. Schreibtisch, Bett, Schrank und ein großes Fenster mit Blick auf bunte Bäume — dein allererstes eigenes Zimmer in Deutschland!": {
+    "url": "/assets/voices/ep02/ep02_narrator_2ef8806bc4.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Hier ist das Übergabeprotokoll. Bitte prüfen Sie die Zimmerliste genau und unterschreiben Sie unten — dann bekommen Sie beide Schlüssel!": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_e50a907e5c.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::Du prüfst das Übergabeprotokoll auf dem Klemmbrett.": {
+    "url": "/assets/voices/ep02/ep02_narrator_084dab628b.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Aha — die Schreibtischlampe funktioniert nicht! Sehr aufmerksam! Ich notiere den Mangel sofort und repariere sie morgen. Hier sind Ihr Zimmerschlüssel und Ihr Briefkastenschlüssel!": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_859548025a.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Alles als „in Ordnung“ unterschrieben? Gut, abgeheftet. Hier sind Ihr Zimmerschlüssel und Ihr Briefkastenschlüssel. Guten Einzug!": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_ae69f054e8.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Noch ein letzter Tipp: Immer schön Stoßlüften — zweimal täglich das Fenster zehn Minuten ganz öffnen, nicht dauerhaft auf Kipp! Schönen Tag noch, {player_name}.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_56fd3ad9f3.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::Fünf Minuten später klopft es fröhlich an deiner offenen Tür. Jonas schaut mit zwei Tassen Kaffee herein.": {
+    "url": "/assets/voices/ep02/ep02_narrator_6ae46c0807.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Du hast Herr Hoffmann überlebt! Hast du deinen Schlüssel? Und hier — ich habe dir auch gleich das WLAN-Passwort aufgeschrieben!": {
+    "url": "/assets/voices/ep02/ep02_jonas_d78d14f092.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Antworte Jonas auf Deutsch!": {
+    "url": "/assets/voices/ep02/ep02_narrator_a14c82311b.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Mega! Oh, Mina vom Flur hat dir gerade auch geschrieben — morgen früh nimmt sie dich mit zu Bäckerei Becker für dein erstes echtes deutsches Frühstück!": {
+    "url": "/assets/voices/ep02/ep02_jonas_eb3fc20c78.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  }
+}
