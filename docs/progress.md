@@ -195,6 +195,18 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Verified all 3 major Episode 2 Ink branches via Node + `inkjs/full` and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
 - Completed full end-to-end Chrome browser playtest of Episode 2 at `http://127.0.0.1:5180/` (7/7 checkpoints passed, zero 404s across all 129 requests, zero console errors) and polished 5 `# xray:` tags in `ep02.ink` + lifted `CharacterStage` clearance by 30px so portrait nameplates never tuck behind the dialogue box.
 
+### 18. Full German Neural Voice Cast (`edge-tts`) + Auto-Voice & `0.7×` Sentence Replay
+- Built reusable voice generation pipeline (`scripts/generate-voices.py`) using free Microsoft Edge Neural TTS (`edge-tts`) and generated **73 studio-quality native German character voice MP3s** across Episode 1 and Episode 2 (`public/assets/voices/ep01/`, `public/assets/voices/ep02/`, mapped cleanly in `src/data/voiceManifest.json`):
+  - **Frau Sommer:** `de-DE-KatjaNeural` (including real `-15%` slowed-down delivery when you ask *„Langsamer, bitte?“*!)
+  - **Herr Richter:** `de-DE-KillianNeural`
+  - **Jonas Weber:** `de-DE-FlorianMultilingualNeural`
+  - **Herr Hoffmann:** `de-DE-ConradNeural` (including real `-15%` slowed-down delivery!)
+  - **VAG / DB PA Announcer:** `de-DE-TanjaNeural` routed through a live Web Audio **station-speaker bandpass EQ** (`360–3200 Hz`)!
+  - **Narrator / Mina:** `de-DE-AmalaNeural`
+- Upgraded `src/engine/pronouncer.ts` to play the pre-generated studio cast MP3s with pitch-preserved `1.0×` normal and `0.72×` slow replay, smooth soundtrack ducking, dynamic `{player_name}` key matching, and seamless Web Speech API fallback for individual tapped words & *Notizbuch*.
+- Added an **`Auto-Voice` (`Voice`) toggle** in the floating HUD (`HudBar.tsx`, `useGameStore.ts`, `App.tsx`) — enabled by default so every German NPC, PA announcement, and narration line comes alive automatically — plus a sleek segmented **`Vorlesen | 0.7×`** studio playback control with live animated equalizer bars right in `DialogueBox.tsx`.
+- Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
