@@ -11,6 +11,8 @@ import {
   Coffee,
   CreditCard,
   FileText,
+  Receipt,
+  Recycle,
   TrainFront,
   X,
 } from 'lucide-react';
@@ -38,6 +40,7 @@ interface PropInspectorProps {
   playerName?: string;
   bakeryTotal?: number;
   bakeryBoughtBread?: boolean;
+  reweUsedPfandbon?: boolean;
   onClose: () => void;
   onBack?: () => void;
   onTicketSelect?: (result: TicketPurchaseResult) => void;
@@ -45,11 +48,43 @@ interface PropInspectorProps {
   onBakeryPay?: (result: BakeryCheckoutResult) => void;
 }
 
+const PFAND_ITEMS = [
+  {
+    id: 'pet',
+    label: 'Plastikflasche (Einweg · 1,5 L)',
+    accepted: true,
+    pfand: 0.25,
+    statusDe: 'Angenommen · +0,25 € Einweg-Pfand',
+  },
+  {
+    id: 'glass',
+    label: 'Bierflasche Glas (Mehrweg · 0,5 L)',
+    accepted: true,
+    pfand: 0.08,
+    statusDe: 'Angenommen · +0,08 € Mehrweg-Pfand',
+  },
+  {
+    id: 'can',
+    label: 'Aludose Cola (Einweg · 0,33 L)',
+    accepted: true,
+    pfand: 0.25,
+    statusDe: 'Angenommen · +0,25 € Einweg-Pfand',
+  },
+  {
+    id: 'milk',
+    label: 'Milchtüte / Tetrapak (1 L)',
+    accepted: false,
+    pfand: 0,
+    statusDe: 'Artikel nicht erkannt — kein Pfand! Bitte im Gelben Sack entsorgen.',
+  },
+] as const;
+
 export function PropInspector({
   propId,
   playerName = 'Alex',
   bakeryTotal = 4.2,
   bakeryBoughtBread = false,
+  reweUsedPfandbon = true,
   onClose,
   onBack,
   onTicketSelect,
@@ -59,11 +94,15 @@ export function PropInspector({
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
   const [cardRejected, setCardRejected] = useState(false);
+  const [processedPfandIds, setProcessedPfandIds] = useState<string[]>([]);
+  const [pfandRejectionMsg, setPfandRejectionMsg] = useState<string | null>(null);
 
   useEffect(() => {
     setDecodedWord(null);
     setLampDefectChecked(false);
     setCardRejected(false);
+    setProcessedPfandIds([]);
+    setPfandRejectionMsg(null);
   }, [propId]);
 
   useEffect(() => {
@@ -982,6 +1021,316 @@ export function PropInspector({
             </div>
           </div>
         )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 4 PROP 1: Interactive REWE Pfandautomat                  */}
+        {/* ================================================================ */}
+        {propId === 'rewe_pfandautomat' && (() => {
+          const acceptedCount = PFAND_ITEMS.filter(
+            (i) => i.accepted && processedPfandIds.includes(i.id)
+          ).length;
+          const totalPfand = PFAND_ITEMS.filter(
+            (i) => i.accepted && processedPfandIds.includes(i.id)
+          ).reduce((sum, i) => sum + i.pfand, 0);
+          const allAcceptedDone = acceptedCount === 3;
+
+          return (
+            <div>
+              <div className="flex items-center justify-between bg-[#162721] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7bc99f]">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7bc99f]/35 bg-[#7bc99f]/14">
+                    <Recycle className="w-5 h-5 text-[#8fd8b0]" strokeWidth={1.7} />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8fd8b0]">
+                      REWE Freiburg · Leergutrücknahme
+                    </p>
+                    <InteractiveText
+                      text="Pfandautomat · Flaschen & Dosen einwerfen"
+                      sceneTitle={sceneLabel}
+                      disableGenderColors
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                    />
+                  </div>
+                </div>
+
+                {onBack && (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Zurück
+                  </button>
+                )}
+              </div>
+
+              <div className="border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8fd8b0] mr-2">
+                  Pfandautomat
+                </span>
+                Tap any German word to decode, then feed your empty containers into the machine!
+              </div>
+
+              {decodedWord && (
+                <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                  <PocketDictionaryCard
+                    entry={decodedWord}
+                    sceneTitle={sceneLabel}
+                    onClose={() => setDecodedWord(null)}
+                  />
+                </div>
+              )}
+
+              <div className="p-6 space-y-4 bg-[#14110f]">
+                {/* Live Green Machine Screen */}
+                <div className="flex items-center justify-between rounded-xl border border-[#7bc99f]/30 bg-[#101c17] px-4 py-3">
+                  <div>
+                    <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8fd8b0] block">
+                      Guthaben · Pfandbon
+                    </span>
+                    <span className="font-mono text-xs text-[#c8bca8]">
+                      {acceptedCount} / 3 Pfandflaschen erkannt
+                    </span>
+                  </div>
+                  <span className="font-mono text-2xl font-bold text-[#8fd8b0]">
+                    {totalPfand.toFixed(2).replace('.', ',')} €
+                  </span>
+                </div>
+
+                {/* Authentic Red Machine Rejection Banner (Milchtüte!) */}
+                {pfandRejectionMsg && (
+                  <div className="flex items-start gap-2.5 rounded-xl border-l-2 border-l-[#e88c7d] bg-[#e88c7d]/12 p-3.5">
+                    <AlertTriangle className="w-4 h-4 text-[#e88c7d] shrink-0 mt-0.5" />
+                    <InteractiveText
+                      text={pfandRejectionMsg}
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs sm:text-sm font-medium text-[#f7cbc3]"
+                    />
+                  </div>
+                )}
+
+                {/* 4 Empty Containers to Test */}
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {PFAND_ITEMS.map((item) => {
+                    const done = processedPfandIds.includes(item.id);
+                    return (
+                      <div
+                        key={item.id}
+                        className={`rounded-xl border p-3.5 transition ${
+                          done
+                            ? item.accepted
+                              ? 'border-[#7bc99f]/45 bg-[#121d18]'
+                              : 'border-[#e88c7d]/45 bg-[#201614]'
+                            : 'border-[#f5efe3]/12 bg-[#1a1613]'
+                        }`}
+                      >
+                        <InteractiveText
+                          text={item.label}
+                          sceneTitle={sceneLabel}
+                          onWordSelect={handleWordSelect}
+                          activeExternalWordId={decodedWord?.id}
+                          className="text-xs sm:text-sm font-medium text-[#f5efe3]"
+                        />
+
+                        <div className="mt-2.5 flex items-center justify-between gap-2">
+                          {done ? (
+                            <span
+                              className={`font-mono text-[11px] font-medium ${
+                                item.accepted ? 'text-[#8fd8b0]' : 'text-[#f0a092]'
+                              }`}
+                            >
+                              {item.accepted
+                                ? `+${item.pfand.toFixed(2).replace('.', ',')} € ✓`
+                                : 'Kein Pfand ✕'}
+                            </span>
+                          ) : (
+                            <span className="font-mono text-[10px] text-[#9c907f]">
+                              Bereit zum Einwurf
+                            </span>
+                          )}
+
+                          <button
+                            type="button"
+                            disabled={done}
+                            onClick={() => {
+                              setProcessedPfandIds((prev) => [...prev, item.id]);
+                              if (!item.accepted) {
+                                setPfandRejectionMsg(item.statusDe);
+                              } else {
+                                setPfandRejectionMsg(null);
+                              }
+                            }}
+                            className={`rounded-full px-3 py-1 text-[11px] font-semibold transition ${
+                              done
+                                ? 'bg-white/8 text-[#7d7263] cursor-default'
+                                : 'bg-[#f5efe3] hover:bg-[#e6c589] text-[#110f0d] cursor-pointer'
+                            }`}
+                          >
+                            {done ? 'Geprüft' : 'Einwerfen'}
+                          </button>
+                        </div>
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+                <p className="text-xs text-[#9c907f]">
+                  {allAcceptedDone
+                    ? 'Alle Pfandflaschen drin — jetzt grünen Knopf drücken!'
+                    : 'Wirf alle 3 Pfandflaschen ein (und teste gern die Milchtüte!).'}
+                </p>
+                <button
+                  type="button"
+                  disabled={!allAcceptedDone}
+                  onClick={onClose}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition shrink-0 ${
+                    allAcceptedDone
+                      ? 'bg-[#7bc99f] hover:bg-[#95dfb7] text-[#110f0d] cursor-pointer'
+                      : 'bg-white/10 text-[#7d7263] cursor-not-allowed'
+                  }`}
+                >
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  Pfandbon drucken ({totalPfand.toFixed(2).replace('.', ',')} €)
+                </button>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* ================================================================ */}
+        {/* EPISODE 4 PROP 2: Pure-German REWE Kassenbon Receipt             */}
+        {/* ================================================================ */}
+        {propId === 'rewe_kassenbon' && (() => {
+          const finalTotal = reweUsedPfandbon ? 7.67 : 8.25;
+          return (
+            <div>
+              <div className="flex items-center justify-between bg-[#251917] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#e88c7d]">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e88c7d]/35 bg-[#e88c7d]/14">
+                    <Receipt className="w-5 h-5 text-[#f0a092]" strokeWidth={1.7} />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f0a092]">
+                      REWE Markt Freiburg · Kasse 02
+                    </p>
+                    <InteractiveText
+                      text="Kassenbon · Dein Einkauf im Überblick"
+                      sceneTitle={sceneLabel}
+                      disableGenderColors
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                    />
+                  </div>
+                </div>
+
+                {onBack && (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Zurück
+                  </button>
+                )}
+              </div>
+
+              {decodedWord && (
+                <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                  <PocketDictionaryCard
+                    entry={decodedWord}
+                    sceneTitle={sceneLabel}
+                    onClose={() => setDecodedWord(null)}
+                  />
+                </div>
+              )}
+
+              <div className="p-6 bg-[#14110f]">
+                {/* Crisp Thermal-Paper Styled Receipt Card */}
+                <div className="mx-auto max-w-md rounded-xl border border-[#f5efe3]/14 bg-[#1c1916] p-5 font-mono text-xs space-y-2.5">
+                  <div className="text-center border-b border-dashed border-[#f5efe3]/15 pb-3">
+                    <p className="text-[#f5efe3] font-semibold tracking-wider">
+                      REWE MARKT FREIBURG
+                    </p>
+                    <p className="text-[10px] text-[#9c907f] mt-0.5">
+                      Kasse 02 · Bediener: Kevin B. · Tag 3 · 16:31
+                    </p>
+                  </div>
+
+                  {[
+                    { item: 'Vollmilch (1 L)', price: '1,19 €' },
+                    { item: 'Nudeln (500 g)', price: '1,49 €' },
+                    { item: 'Tomatensoße', price: '1,29 €' },
+                    { item: 'Äpfel (4 Stück)', price: '1,99 €' },
+                    { item: 'Eier (6 Stück)', price: '2,29 €' },
+                  ].map((row) => (
+                    <div key={row.item} className="flex items-baseline justify-between gap-3">
+                      <InteractiveText
+                        text={row.item}
+                        sceneTitle={sceneLabel}
+                        onWordSelect={handleWordSelect}
+                        activeExternalWordId={decodedWord?.id}
+                        className="font-sans text-sm text-[#f5efe3]"
+                      />
+                      <span className="text-[#e6dccb] shrink-0">{row.price}</span>
+                    </div>
+                  ))}
+
+                  {reweUsedPfandbon && (
+                    <div className="flex items-baseline justify-between gap-3 border-t border-dashed border-[#f5efe3]/15 pt-2.5 text-[#8fd8b0]">
+                      <InteractiveText
+                        text="Pfandbon (Leergut abgezogen)"
+                        sceneTitle={sceneLabel}
+                        disableGenderColors
+                        onWordSelect={handleWordSelect}
+                        activeExternalWordId={decodedWord?.id}
+                        className="font-sans text-sm font-medium text-[#8fd8b0]"
+                      />
+                      <span className="shrink-0">-0,58 €</span>
+                    </div>
+                  )}
+
+                  <div className="flex items-baseline justify-between border-t border-[#f5efe3]/20 pt-3 text-sm font-bold text-[#f5efe3]">
+                    <InteractiveText
+                      text="Summe (Kartenzahlung erfolgt)"
+                      sceneTitle={sceneLabel}
+                      disableGenderColors
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="font-sans text-sm font-semibold text-[#f5efe3]"
+                    />
+                    <span className="text-[#e6c589]">
+                      {finalTotal.toFixed(2).replace('.', ',')} €
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+                <p className="text-xs text-[#9c907f]">
+                  Alles korrekt abgerechnet — ab zum Packtisch!
+                </p>
+                <button
+                  type="button"
+                  onClick={onClose}
+                  className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+                >
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  Bon einstecken · Weiter
+                </button>
+              </div>
+            </div>
+          );
+        })()}
       </motion.div>
     </div>
   );

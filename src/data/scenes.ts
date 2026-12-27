@@ -65,4 +65,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/baeckerei_becker.jpg',
     defaultLighting: 'morning_gold',
   },
+  rewe_pfand: {
+    id: 'rewe_pfand',
+    title: 'REWE Supermarkt · Eingang',
+    subtitle: 'Tag 3 · 16:10 Uhr',
+    locationDe: 'Pfandautomat & Obstabteilung',
+    backdropUrl: '/assets/scenes/rewe_pfand.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
+  rewe_checkout: {
+    id: 'rewe_checkout',
+    title: 'REWE · Kasse 2',
+    subtitle: 'Tag 3 · 16:28 Uhr',
+    locationDe: 'Am Kassenband',
+    backdropUrl: '/assets/scenes/rewe_checkout.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
 };

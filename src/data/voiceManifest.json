@@ -586,5 +586,173 @@
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
+  },
+  "narrator::Tag 3, 16:10 Uhr. Im vollen REWE-Supermarkt winkt Jonas neben dem summenden Pfandautomat mit einer klirrenden Tasche.": {
+    "url": "/assets/voices/ep04/ep04_narrator_fa07d212b2.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Hey! Regel Nummer eins im deutschen Supermarkt: Erst geben wir die leeren Flaschen ab, sonst vergessen wir den Pfandbon! Hier — schieb sie mal in den Automaten.": {
+    "url": "/assets/voices/ep04/ep04_jonas_3d9b3642e1.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Du stehst mit vier leeren Verpackungen vor dem REWE-Pfandautomat.": {
+    "url": "/assets/voices/ep04/ep04_narrator_d81cbe1782.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Haha — genau, Milchtüten haben kein Pfand! Die kommen in den Gelben Sack. Pass jetzt gut auf den Pfandbon auf — und holen wir unsere Einkäufe!": {
+    "url": "/assets/voices/ep04/ep04_jonas_651936eef7.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Zehn Minuten später liegen Milch, Nudeln, Tomatensoße, vier Äpfel und sechs Eier im Korb. Die Schlange an Kasse 1 reicht bis zu den Nudeln…": {
+    "url": "/assets/voices/ep04/ep04_narrator_d4e25e6455.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "pa::Liebe Kundinnen und Kunden: Kasse 2 öffnet für Sie!": {
+    "url": "/assets/voices/ep04/ep04_pa_015e5379d7.mp3",
+    "speaker": "pa",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": true
+  },
+  "narrator::Du legst Milch, Nudeln, Soße, Äpfel und Eier auf das schwarze Kassenband. Hinter deinen Eiern starrt eine Kundin schweigend auf die Lücke auf dem Band.": {
+    "url": "/assets/voices/ep04/ep04_narrator_bffac04340.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Psst — pass auf! Hinter dir wartet sie auf den roten Warentrenner!": {
+    "url": "/assets/voices/ep04/ep04_jonas_4f1c65f857.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Wie ein echter Profi! Schau — sie nickt sofort und legt ihren Käse dahinter.": {
+    "url": "/assets/voices/ep04/ep04_jonas_5709304c97.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Das ist der heilige Warentrenner! Den legst du immer hinter deine Sachen, damit der Kassierer die Einkäufe trennt.": {
+    "url": "/assets/voices/ep04/ep04_jonas_91d1708e5f.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Oha, schnell! Sie knallt den roten Warentrenner gerade selbst aufs Band — in Deutschland legst du den immer hinter deine Einkäufe!": {
+    "url": "/assets/voices/ep04/ep04_jonas_f856c531c5.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "kevin::Hallo! Sammeln Sie Payback-Punkte?": {
+    "url": "/assets/voices/ep04/ep04_kevin_5ffe5db461.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "narrator::Antworte Kevin höflich mit „keine“!": {
+    "url": "/assets/voices/ep04/ep04_narrator_46409f5b18.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kevin::Alles klar, kein Problem! Haben Sie noch etwas — vielleicht einen Pfandbon?": {
+    "url": "/assets/voices/ep04/ep04_kevin_e2ce9b0aa7.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "kevin::Super, die achtundfünfzig Cent ziehe ich sofort ab!": {
+    "url": "/assets/voices/ep04/ep04_kevin_786918392f.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "jonas::Psst — dein Pfandbon steckt noch in deiner Jackentasche! Heb ihn fürs nächste Mal auf, der bleibt hier gültig.": {
+    "url": "/assets/voices/ep04/ep04_jonas_8099ecf461.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "kevin::Brauchen Sie eine Tüte? Und zahlen Sie bar oder mit Karte?": {
+    "url": "/assets/voices/ep04/ep04_kevin_e3b4d5ffb8.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "narrator::Sag Kevin, dass du keine Tüte brauchst und mit Karte zahlst!": {
+    "url": "/assets/voices/ep04/ep04_narrator_f299c814e8.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kevin::Perfekt, direkt in den Rucksack! Das Gerät ist bereit — einfach Karte auflegen! Ach, und brauchen Sie den Kassenbon?": {
+    "url": "/assets/voices/ep04/ep04_kevin_eab4d423f4.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "kevin::Hier ist Ihr Kassenbon — alles ordentlich drauf!": {
+    "url": "/assets/voices/ep04/ep04_kevin_d8ffb4af67.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "kevin::Mit Ihrem Pfandbon macht das zusammen 7,67 Euro — Zahlung erfolgt!": {
+    "url": "/assets/voices/ep04/ep04_kevin_2db9a2a155.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "kevin::Das macht zusammen 8,25 Euro — Zahlung erfolgt!": {
+    "url": "/assets/voices/ep04/ep04_kevin_9bd357907a.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "narrator::Du prüfst deinen REWE-Kassenbon am Packtisch.": {
+    "url": "/assets/voices/ep04/ep04_narrator_8c5104dfde.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kevin::Spart Papier — und super Deutsch!": {
+    "url": "/assets/voices/ep04/ep04_kevin_db05fa47cc.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "kevin::Mit Ihrem Pfandbon macht das zusammen 7,67 Euro — Zahlung erfolgt! Schönen Abend noch!": {
+    "url": "/assets/voices/ep04/ep04_kevin_adfe44176b.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "kevin::Das macht zusammen 8,25 Euro — Zahlung erfolgt! Schönen Abend noch!": {
+    "url": "/assets/voices/ep04/ep04_kevin_972cf0c022.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "kevin::Haha, fast! Bei „den Bon“ sagt man „ich brauche den Bon nicht“ — kein Problem, dann ohne Bon!": {
+    "url": "/assets/voices/ep04/ep04_kevin_27914eeaf4.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "jonas::Legende! Pfandautomat, Warentrenner, Payback und Kevins Turbo-Kasse — dein Rucksack ist voll und unser Kühlschrank ist gerettet! Moment… hat Herr Hoffmann gerade unserem Flur geschrieben?!": {
+    "url": "/assets/voices/ep04/ep04_jonas_c3af7ae176.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
   }
 }

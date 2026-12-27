@@ -245,9 +245,24 @@ A chronological log of everything built, decided, fixed, and verified as we brin
     - **Active Recall Flashcard** — Reveal-and-self-grade (`Noch üben` / `Sitzt!`) with end-of-sprint accuracy scorecard and missed-word audio recap.
 - Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 21. Built Episode 4 (*„Kasse 2 öffnet!“*) — REWE Supermarkt, *Pfandautomat* & Turbo Checkout
+- Added new cast & location data (`src/data/characters.ts`, `src/data/scenes.ts`, `src/engine/soundEngine.ts`, `src/data/episodes/registry.ts`, `src/data/episodes/ep01.meta.ts`, `src/components/TitleScreen.tsx`) for **Kevin Brandt** (olympic-speed Freiburg student cashier at REWE, Tag 3 / 14) and REWE entrance/checkout scenes.
+- Generated **3 new Franco-Belgian watercolor-and-ink illustrations** matching Season 1's cohesive art direction:
+  - `public/assets/portraits/kevin_rewe.jpg` — Kevin Brandt in dark-charcoal vest, muted crimson polo, and subtle single-ear checkout earpiece.
+  - `public/assets/scenes/rewe_pfand.jpg` — Modern Freiburg supermarket entrance & brushed-steel *Pfandautomat* alcove with blue/green beverage crates and autumn produce tables.
+  - `public/assets/scenes/rewe_checkout.jpg` — Gleaming black *Kassenband* conveyor belt featuring milk, pasta, red apples, eggs, and the iconic chunky red triangular *Warentrenner* divider bar.
+- Expanded `src/data/dictionary.ts` with 65+ Episode 4 Goethe A1 grocery, *Pfand*, plural, and checkout entries (`Pfandautomat`, `Pfandbon`, `Einweg`, `Mehrweg`, `Flasche/Flaschen`, `Dose/Dosen`, `Milchtüte`, `Warentrenner`, `Kassenband`, `Kassenbon`, `Vollmilch`, `Nudeln`, `Tomatensoße`, `Apfel/Äpfel`, `Ei/Eier`, `Käse`, `Rucksack`, `Kühlschrank`, `Packtisch`, `Payback-Punkte`, `legen`, `sammeln`, `abziehen`, `auflegen`, `entsorgen`, `achtundfünfzig`) with zero missing `# vocab:` IDs.
+- Authored the complete branching Episode 4 Ink screenplay (`src/data/episodes/ep04.ink` & `src/data/episodes/ep04.meta.ts`) and 2 pure-German interactive props in `src/components/mechanics/PropInspector.tsx`:
+  - **`rewe_pfandautomat`:** Interactive 4-item German bottle-return machine (*Plastikflasche 0,25 €*, *Bierflasche Glas 0,08 €*, *Aludose 0,25 €*, plus authentic red rejection on *Milchtüte / Tetrapak* → *„Artikel nicht erkannt — kein Pfand! Bitte im Gelben Sack entsorgen.“*) printing a live `0,58 €` *Pfandbon*.
+  - Ceiling PA announcement (`de-DE-TanjaNeural` + bandpass EQ): *„Liebe Kundinnen und Kunden: Kasse 2 öffnet für Sie!“*
+  - Sacred German **`Warentrenner`** conveyor-belt etiquette choice (polite placement, survival escape asking Jonas, or ignoring the shopper behind you).
+  - Kevin's rapid-fire checkout: **Satzbau #1** (`Nein, danke — ich habe keine Payback-Karte.` contrasting `keine` vs. `nicht`), handing in your `0,58 €` *Pfandbon* (Accusative masculine `einen Pfandbon`), **Satzbau #2** (`Ich brauche keine Tüte, und ich zahle mit Karte, bitte.`), and **`Brauchen Sie den Kassenbon?`** contrasting definite-article negation (`ich brauche den Bon nicht`) vs. inspecting **`rewe_kassenbon`** (pure-German thermal receipt showing live `7,67 €` vs. `8,25 €` total).
+  - Wrap-up celebration with Jonas + **Herr Hoffmann's** *DeutschPhone* warning about plastic in the dorm kitchen *Biomüll* teasing **Episode 5 („Mülltrennung & Mitbewohner“)**.
+- Generated **28 new studio German neural voice clips** via `scripts/generate-voices.py` (including Kevin's brisk `+7%` `de-DE-ChristophNeural` delivery — now **126 total cached neural MP3s** across Episodes 1–4 in `src/data/voiceManifest.json`).
+- Smoke-tested all 4 major Episode 4 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats, exact Euro deductions `-7.67` vs. `-8.25`, all props/Satzbaus/upgrades verified) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- User playtest of Episode 3 + both new learning upgrades (`Hören` mode & `Notizbuch → Üben`) at `http://127.0.0.1:5180/`.
-- Optional GitHub push of Episodes 2–3, neural voice cast, and learning engine upgrades to `PrtHub/erstes-jahr-germany`.
-- Begin **Episode 4 (*„Kasse 2 öffnet!“*)** at *REWE Supermarkt* (*Pfandautomat*, *Kassenband* speed rush, *Bar oder mit Karte?*, *Tüte / Kassenbon* with Jonas).
+- User playtest of Episode 4 + Learning Upgrades (spin up Vite dev server on request) & optional GitHub push of Episodes 2–4 + neural voice cast to `PrtHub/erstes-jahr-germany`.
+- Begin **Episode 5 (*„Mülltrennung & Mitbewohner“*)** in the *StuSie Gemeinschaftsküche* (possessive articles *mein/dein/Ihr*, separable verbs, 24h vs. casual clock time, and the 4-bin *Mülltrennung* showdown with Herr Hoffmann, Jonas & Mina).

@@ -61,12 +61,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 4,
     titleDe: 'Kasse 2 öffnet!',
     titleEn: 'Register 2 Now Open!',
-    setting: 'REWE Supermarkt',
+    setting: 'REWE Supermarkt · Pfand & Kasse',
     day: 3,
-    playable: false,
-    grammarGoals: ['Akkusativ (den/einen/keinen)', 'nicht vs. kein', 'Plural'],
-    a1Skills: ['Use the Pfandautomat & survive fast checkout patter'],
-    description: 'Return bottles for Pfand and decode Kevin’s lightning-fast checkout questions.',
+    playable: true,
+    grammarGoals: ['Akkusativ (den/einen/keinen)', 'Negation (nicht vs. kein)', 'Plural (Äpfel, Eier, Flaschen)', 'Pfand & Kassenband'],
+    a1Skills: [
+      'Return bottles at a pure-German Pfandautomat (Einweg vs. Mehrweg vs. kein Pfand)',
+      'Master German negation: „keine Payback-Karte / keine Tüte“ vs. „brauche den Bon nicht“',
+      'Use Accusative masculine („einen Pfandbon“, „den Kassenbon“) under real checkout speed',
+      'Survive „Kasse 2 öffnet!“, Warentrenner divider etiquette & Olympic-speed bagging',
+    ],
+    description:
+      'Stock your dorm fridge with Jonas: feed bottles into the Pfandautomat, place the sacred Warentrenner bar, and survive Kevin’s lightning-fast checkout.',
   },
   {
     number: 5,

@@ -423,6 +423,7 @@ export default function App() {
           playerName={playerName}
           bakeryBoughtBread={Boolean(runnerRef.current?.getVariable<boolean>('bought_bread'))}
           bakeryTotal={runnerRef.current?.getVariable<boolean>('bought_bread') ? 7.8 : 4.2}
+          reweUsedPfandbon={Boolean(runnerRef.current?.getVariable<boolean>('used_pfandbon'))}
           onClose={handlePropClose}
           onBack={undoDepth > 0 ? handleBack : undefined}
           onTicketSelect={handleTicketSelect}

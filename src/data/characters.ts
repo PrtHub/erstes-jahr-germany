@@ -87,4 +87,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/frau_becker.jpg',
     bio: 'Warm, brisk corner baker in Freiburg who expects polite „Sie“ and cash under €10.',
   },
+  kevin: {
+    id: 'kevin',
+    name: 'Kevin Brandt',
+    role: 'Kassierer · REWE Supermarkt',
+    defaultRegister: 'Sie',
+    accentColor: '#e88c7d',
+    portraitUrl: '/assets/portraits/kevin_rewe.jpg',
+    bio: 'Olympic-speed Freiburg student cashier who scans 40 items per minute with deadpan charm.',
+  },
 };

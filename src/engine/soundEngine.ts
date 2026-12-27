@@ -17,6 +17,8 @@ export type MusicThemeId =
   | 'stusie_room'
   | 'sedanstrasse_morning'
   | 'baeckerei_becker'
+  | 'rewe_pfand'
+  | 'rewe_checkout'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -80,6 +82,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Morgen am Gleis',
     subtitle: 'Bäckerei Becker',
     audioUrl: '/assets/audio/01_morgen_am_gleis.mp3',
+  },
+  rewe_pfand: {
+    id: 'rewe_pfand',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'REWE · Pfandautomat',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  rewe_checkout: {
+    id: 'rewe_checkout',
+    titleDe: 'Linie 4 · Richtung Messe',
+    subtitle: 'REWE · Kasse 2 Rush',
+    audioUrl: '/assets/audio/03_linie_4_tram.mp3',
   },
   autopsy: {
     id: 'autopsy',
