@@ -4,7 +4,9 @@ import {
   ArrowLeft,
   ArrowRight,
   Compass,
+  Eye,
   Feather,
+  Headphones,
   Radio,
   Search,
   Volume2,
@@ -40,6 +42,7 @@ export function DialogueBox({
   const { settings, playerName, day } = useGameStore();
   const [freezeTier, setFreezeTier] = useState<number>(0);
   const [decodeChoices, setDecodeChoices] = useState<boolean>(false);
+  const [revealedListeningBeatId, setRevealedListeningBeatId] = useState<string | null>(null);
   const [speechState, setSpeechState] = useState<SpeechState>(() => pronouncer.getState());
 
   useEffect(() => {
@@ -49,7 +52,17 @@ export function DialogueBox({
   useEffect(() => {
     setFreezeTier(0);
     setDecodeChoices(false);
+    setRevealedListeningBeatId(null);
   }, [beat?.id]);
+
+  const isBeatListeningVeiled = Boolean(
+    beat &&
+      settings.listeningFirst &&
+      beat.speakerId !== 'thought' &&
+      beat.register !== 'thought' &&
+      beat.speakerId !== 'narrator' &&
+      revealedListeningBeatId !== beat.id
+  );
 
   useEffect(() => {
     if (keyboardDisabled) return;
@@ -63,6 +76,24 @@ export function DialogueBox({
         return;
       }
 
+      if (beat && isBeatListeningVeiled) {
+        if (e.code === 'KeyR') {
+          e.preventDefault();
+          pronouncer.speakBeat(beat.text, beat.speakerId, { slow: false, playerName });
+          return;
+        }
+        if (e.code === 'KeyS') {
+          e.preventDefault();
+          pronouncer.speakBeat(beat.text, beat.speakerId, { slow: true, playerName });
+          return;
+        }
+        if (e.code === 'Space' || e.code === 'Enter') {
+          e.preventDefault();
+          setRevealedListeningBeatId(beat.id);
+          return;
+        }
+      }
+
       if (choices.length > 0 || !canContinue) return;
       if (e.code === 'Space' || e.code === 'Enter') {
         e.preventDefault();
@@ -71,7 +102,17 @@ export function DialogueBox({
     };
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
-  }, [choices.length, canContinue, canGoBack, keyboardDisabled, onContinue, onBack]);
+  }, [
+    beat,
+    isBeatListeningVeiled,
+    playerName,
+    choices.length,
+    canContinue,
+    canGoBack,
+    keyboardDisabled,
+    onContinue,
+    onBack,
+  ]);
 
   if (!beat) return null;
 
@@ -218,6 +259,10 @@ export function DialogueBox({
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
         onClick={() => {
+          if (isBeatListeningVeiled) {
+            setRevealedListeningBeatId(beat.id);
+            return;
+          }
           if (choices.length === 0 && canContinue) {
             onContinue();
           }
@@ -332,28 +377,111 @@ export function DialogueBox({
 
         {/* German Dialogue / Literary Thought Body */}
         <div className="px-6 py-4">
-          <InteractiveText
-            text={beat.text}
-            xrayRules={beat.tags.xray}
-            sceneTitle={scene?.title ?? 'Freiburg'}
-            popoverPosition="above"
-            enableLookup={!isThought}
-            className={`text-lg sm:text-[21px] ${
-              isThought
-                ? 'font-editorial italic text-[#e8dfd0] font-normal leading-[1.65]'
-                : isPA
-                ? 'font-mono text-base sm:text-lg text-[#e3effc] tracking-tight'
-                : isNarrator
-                ? 'font-editorial italic text-[#e6dccb] font-normal'
-                : 'font-normal text-[#faf6ee] tracking-[-0.005em]'
-            }`}
-          />
+          {isBeatListeningVeiled ? (() => {
+            const beatKey = pronouncer.makeBeatKey(beat.text, beat.speakerId, playerName);
+            const speakingThis =
+              speechState.isSpeaking && speechState.activeKey === beatKey;
 
-          {/* Subtle English Assist Subtitle */}
-          {!isThought && settings.showEnglishSub && beat.tags.englishSub && (
-            <p className="mt-3 border-t border-[#f5efe3]/8 pt-2.5 text-xs sm:text-sm text-[#9c907f]">
-              {beat.tags.englishSub}
-            </p>
+            return (
+              <div
+                onClick={(e) => e.stopPropagation()}
+                className="rounded-xl border border-[#d4a353]/28 bg-[#12100e]/85 px-4 py-4"
+              >
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div className="flex items-center gap-3">
+                    <div
+                      className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-full border transition ${
+                        speakingThis
+                          ? 'border-[#d4a353]/65 bg-[#d4a353]/18 text-[#e6c589]'
+                          : 'border-[#f5efe3]/15 bg-[#f5efe3]/6 text-[#c8bca8]'
+                      }`}
+                    >
+                      {speakingThis ? (
+                        <span className="inline-flex items-end gap-[2px] h-3.5">
+                          <span className="animate-eq-1 w-[2.5px] h-full rounded-full bg-[#e6c589]" />
+                          <span className="animate-eq-2 w-[2.5px] h-full rounded-full bg-[#e6c589]" />
+                          <span className="animate-eq-3 w-[2.5px] h-full rounded-full bg-[#e6c589]" />
+                        </span>
+                      ) : (
+                        <Headphones className="w-4 h-4" strokeWidth={1.8} />
+                      )}
+                    </div>
+                    <div>
+                      <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#d4a353]">
+                        Hörverstehen · Erst zuhören
+                      </p>
+                      <p className="font-editorial text-sm sm:text-[15px] text-[#e6dccb] mt-0.5">
+                        {speakingThis
+                          ? `${displayName} spricht gerade…`
+                          : `Konntest du verstehen, was ${displayName} gesagt hat?`}
+                      </p>
+                    </div>
+                  </div>
+
+                  <div className="flex flex-wrap items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        pronouncer.toggleSpeakBeat(beat.text, beat.speakerId, {
+                          slow: false,
+                          playerName,
+                        })
+                      }
+                      className="inline-flex items-center gap-1.5 rounded-full border border-[#f5efe3]/16 bg-white/6 hover:bg-white/12 px-3 py-1.5 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                    >
+                      <Volume2 className="w-3.5 h-3.5 text-[#e6c589]" strokeWidth={1.8} />
+                      Nochmal
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() =>
+                        pronouncer.toggleSpeakBeat(beat.text, beat.speakerId, {
+                          slow: true,
+                          playerName,
+                        })
+                      }
+                      className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/16 bg-white/6 hover:bg-white/12 px-3 py-1.5 font-mono text-[11px] font-medium text-[#c8bca8] hover:text-[#f5efe3] transition cursor-pointer"
+                    >
+                      0.7×
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setRevealedListeningBeatId(beat.id)}
+                      className="inline-flex items-center gap-1.5 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-3.5 py-1.5 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                    >
+                      <Eye className="w-3.5 h-3.5" strokeWidth={2} />
+                      Text zeigen
+                    </button>
+                  </div>
+                </div>
+              </div>
+            );
+          })() : (
+            <>
+              <InteractiveText
+                text={beat.text}
+                xrayRules={beat.tags.xray}
+                sceneTitle={scene?.title ?? 'Freiburg'}
+                popoverPosition="above"
+                enableLookup={!isThought}
+                className={`text-lg sm:text-[21px] ${
+                  isThought
+                    ? 'font-editorial italic text-[#e8dfd0] font-normal leading-[1.65]'
+                    : isPA
+                    ? 'font-mono text-base sm:text-lg text-[#e3effc] tracking-tight'
+                    : isNarrator
+                    ? 'font-editorial italic text-[#e6dccb] font-normal'
+                    : 'font-normal text-[#faf6ee] tracking-[-0.005em]'
+                }`}
+              />
+
+              {/* Subtle English Assist Subtitle */}
+              {!isThought && settings.showEnglishSub && beat.tags.englishSub && (
+                <p className="mt-3 border-t border-[#f5efe3]/8 pt-2.5 text-xs sm:text-sm text-[#9c907f]">
+                  {beat.tags.englishSub}
+                </p>
+              )}
+            </>
           )}
 
           {/* Clean Navigation Footer */}
@@ -376,12 +504,14 @@ export function DialogueBox({
 
               {!isThought && (
                 <span className="text-[11px] text-[#7d7263] hidden md:inline">
-                  Tap any German word to decode
+                  {isBeatListeningVeiled
+                    ? 'Tasten: R (1×) · S (0.7×) · Leertaste (Text zeigen)'
+                    : 'Tap any German word to decode'}
                 </span>
               )}
             </div>
 
-            {choices.length === 0 && canContinue && (
+            {choices.length === 0 && canContinue && !isBeatListeningVeiled && (
               <button
                 type="button"
                 onClick={(e) => {

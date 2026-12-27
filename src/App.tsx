@@ -191,6 +191,7 @@ export default function App() {
       }
 
       // Auto-speak studio neural German voice for NPCs, PA speakers & German narration
+      // Independent of background music mute so muting BGM never silences German voices
       const currentSettings = useGameStore.getState().settings;
       const isGermanVoiceLine =
         beat.speakerId !== 'thought' &&
@@ -198,7 +199,10 @@ export default function App() {
         !tags.prop &&
         !tags.satzbau;
 
-      if (isGermanVoiceLine && currentSettings.autoSpeakDialogue && !currentSettings.audioMuted) {
+      if (
+        isGermanVoiceLine &&
+        (currentSettings.autoSpeakDialogue || currentSettings.listeningFirst)
+      ) {
         pronouncer.speakBeat(beat.text, beat.speakerId, {
           playerName: useGameStore.getState().playerName,
           muted: false,

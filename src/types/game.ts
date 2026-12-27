@@ -82,6 +82,13 @@ export interface NotebookEntry {
   sceneTitle: string;
 }
 
+export interface WordMastery {
+  correct: number;
+  wrong: number;
+  streak: number;
+  lastReviewed: number;
+}
+
 export interface PhrasingUpgrade {
   id: string;
   whatYouSaid: string;

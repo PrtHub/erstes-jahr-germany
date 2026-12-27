@@ -6,6 +6,7 @@ import type {
   PhoneMessage,
   PhrasingUpgrade,
   StoryBeat,
+  WordMastery,
 } from '../types/game';
 
 export interface HudToast {
@@ -19,6 +20,7 @@ export interface GameSettings {
   showGrammarXray: boolean;
   showEnglishSub: boolean;
   autoSpeakDialogue: boolean;
+  listeningFirst: boolean;
   audioMuted: boolean;
   musicVolume: number;
 }
@@ -33,6 +35,7 @@ interface GameStoreState {
   transactions: BankTransaction[];
   messages: PhoneMessage[];
   notizbuch: NotebookEntry[];
+  wordMastery: Record<string, WordMastery>;
   upgrades: PhrasingUpgrade[];
   completedEpisodes: number[];
   settings: GameSettings;
@@ -54,10 +57,17 @@ interface GameStoreState {
   pushPhoneMessage: (msg: Omit<PhoneMessage, 'unread'>) => void;
   markAllMessagesRead: () => void;
   addNotebookEntry: (entry: NotebookEntry) => void;
+  recordWordReview: (wordId: string, correct: boolean) => void;
   addPhrasingUpgrade: (upgrade: PhrasingUpgrade) => void;
   markEpisodeCompleted: (episodeNumber: number) => void;
   toggleSetting: (
-    key: 'showGenderColors' | 'showGrammarXray' | 'showEnglishSub' | 'autoSpeakDialogue' | 'audioMuted'
+    key:
+      | 'showGenderColors'
+      | 'showGrammarXray'
+      | 'showEnglishSub'
+      | 'autoSpeakDialogue'
+      | 'listeningFirst'
+      | 'audioMuted'
   ) => void;
   setMusicVolume: (volume: number) => void;
   setPhoneOpen: (open: boolean) => void;
@@ -112,6 +122,7 @@ export const useGameStore = create<GameStoreState>()(
       transactions: INITIAL_TRANSACTIONS,
       messages: INITIAL_MESSAGES,
       notizbuch: [],
+      wordMastery: {},
       upgrades: [],
       completedEpisodes: [],
       settings: {
@@ -119,6 +130,7 @@ export const useGameStore = create<GameStoreState>()(
         showGrammarXray: false,
         showEnglishSub: false,
         autoSpeakDialogue: true,
+        listeningFirst: false,
         audioMuted: false,
         musicVolume: 0.65,
       },
@@ -229,6 +241,27 @@ export const useGameStore = create<GameStoreState>()(
         }));
       },
 
+      recordWordReview: (wordId, correct) =>
+        set((state) => {
+          const prev = state.wordMastery[wordId] ?? {
+            correct: 0,
+            wrong: 0,
+            streak: 0,
+            lastReviewed: 0,
+          };
+          return {
+            wordMastery: {
+              ...state.wordMastery,
+              [wordId]: {
+                correct: prev.correct + (correct ? 1 : 0),
+                wrong: prev.wrong + (correct ? 0 : 1),
+                streak: correct ? prev.streak + 1 : 0,
+                lastReviewed: Date.now(),
+              },
+            },
+          };
+        }),
+
       addPhrasingUpgrade: (upgrade) => {
         const exists = get().upgrades.some((u) => u.id === upgrade.id);
         if (exists) return;
@@ -245,9 +278,19 @@ export const useGameStore = create<GameStoreState>()(
         })),
 
       toggleSetting: (key) =>
-        set((state) => ({
-          settings: { ...state.settings, [key]: !state.settings[key] },
-        })),
+        set((state) => {
+          const nextValue = !state.settings[key];
+          return {
+            settings: {
+              ...state.settings,
+              [key]: nextValue,
+              // Turning Listening-First ON automatically guarantees spoken voices are active
+              ...(key === 'listeningFirst' && nextValue
+                ? { autoSpeakDialogue: true }
+                : {}),
+            },
+          };
+        }),
 
       setMusicVolume: (volume) =>
         set((state) => ({
@@ -305,6 +348,7 @@ export const useGameStore = create<GameStoreState>()(
           transactions: INITIAL_TRANSACTIONS,
           messages: INITIAL_MESSAGES,
           notizbuch: [],
+          wordMastery: {},
           upgrades: [],
           completedEpisodes: [],
         }),
@@ -315,6 +359,7 @@ export const useGameStore = create<GameStoreState>()(
         playerName: state.playerName,
         completedEpisodes: state.completedEpisodes,
         notizbuch: state.notizbuch,
+        wordMastery: state.wordMastery,
         settings: state.settings,
       }),
     }

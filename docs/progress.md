@@ -230,8 +230,24 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Moved the portrait mood pill to the top-right corner of the matte frame in `CharacterStage.tsx` so full character names (`Mina Al-Mansoor`, `Frau Helga Becker`) never truncate.
   - Refined Episode 3 `# xray:` tags (`sep=auf`, `v1=Haben`, `v2=darf's`) and verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 20. Learning Engine Upgrades — Listening-First Mode (*Hörverstehen*) & *Notizbuch* Active Recall (`Üben`)
+- **Listening-First Mode (`Hören`)** (`src/store/useGameStore.ts`, `src/components/stage/HudBar.tsx`, `src/components/dialogue/DialogueBox.tsx`, `src/App.tsx`):
+  - Added a persistent `listeningFirst` setting and **`Hören`** toggle right inside the floating HUD study pill (`der·die·das` · `X-Ray` · `Voice` · `Hören` · `EN`). Turning `Hören` ON automatically ensures spoken character voices are enabled.
+  - Decoupled German character voice auto-play from background music mute (`audioMuted`) in `App.tsx`, so muting BGM (`Stumm`) never silences German NPC voices.
+  - When `Hören` is enabled, every spoken German NPC & PA beat plays its native studio neural voice first behind a warm editorial **„Hörverstehen · Erst zuhören“** veil with live animated equalizer bars, **`Nochmal` (1×)**, **`0.7×`**, and **`Text zeigen`** controls (plus `R`, `S`, and `Space` keyboard shortcuts that lift the veil before advancing so you never accidentally skip a line).
+- ***Notizbuch* Active Recall Quiz (`Üben` Mode) & Spaced Mastery Tracking** (`src/types/game.ts`, `src/store/useGameStore.ts`, `src/components/overlays/NotizbuchQuiz.tsx`, `src/components/overlays/NotizbuchDrawer.tsx`):
+  - Added persisted per-word mastery state (`wordMastery: Record<string, WordMastery>`) and `recordWordReview` action in `useGameStore` (`ankunft-freiburg-v1`), marking words as **`Sitzt` (Gemeistert)** once answered correctly twice in a row.
+  - Added a segmented **`Einträge | Üben (Active Recall)`** header switch and **`60-Sekunden-Training starten`** quick-launch footer inside `NotizbuchDrawer.tsx`, alongside inline mastery counts and `Sitzt` badges on collected words.
+  - Built `NotizbuchQuiz.tsx` with smart spaced-priority 6-card sprints (reviewing missed and unmastered words first, with a curated Freiburg A1 Starter Deck fallback for fresh sessions) across 3 selectable drill modes:
+    - **`Gemischt`** — Balanced mix of all 3 recall formats.
+    - **`der · die · das` (Artikel-Blitz)** — Ceramic color-coded noun gender blitz that immediately speaks the full gendered noun (`der/die/das + Nomen`) on answer to lock article + noun together.
+    - **`Hör-Quiz`** — Audio-first multiple choice that auto-plays the German word while hiding its spelling until answered, then reveals spelling, gender, and cultural *Hinweis*.
+    - **Active Recall Flashcard** — Reveal-and-self-grade (`Noch üben` / `Sitzt!`) with end-of-sprint accuracy scorecard and missed-word audio recap.
+- Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- User playtest of Episode 3 at `http://127.0.0.1:5180/` & optional GitHub push of Episodes 2–3 + neural voice cast to `PrtHub/erstes-jahr-germany`.
+- User playtest of Episode 3 + both new learning upgrades (`Hören` mode & `Notizbuch → Üben`) at `http://127.0.0.1:5180/`.
+- Optional GitHub push of Episodes 2–3, neural voice cast, and learning engine upgrades to `PrtHub/erstes-jahr-germany`.
 - Begin **Episode 4 (*„Kasse 2 öffnet!“*)** at *REWE Supermarkt* (*Pfandautomat*, *Kassenband* speed rush, *Bar oder mit Karte?*, *Tüte / Kassenbon* with Jonas).
