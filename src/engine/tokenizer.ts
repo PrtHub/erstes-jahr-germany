@@ -14,7 +14,8 @@ export interface TextToken {
  * enriching words with A1 dictionary entries and optional Grammar X-Ray roles.
  */
 export function tokenizeGermanText(text: string, xrayRules: XrayRule[] = []): TextToken[] {
-  const regex = /([\p{L}ÄÖÜäöüß]+)|([^\p{L}ÄÖÜäöüß]+)/gu;
+  // Keep German apostrophe contractions (e.g., „darf's“, „geht's“, „gibt's“) as a single word token
+  const regex = /([\p{L}ÄÖÜäöüß]+(?:['’][\p{L}ÄÖÜäöüß]+)*)|([^\p{L}ÄÖÜäöüß]+)/gu;
   const tokens: TextToken[] = [];
   let match: RegExpExecArray | null;
   let index = 0;
@@ -30,13 +31,14 @@ export function tokenizeGermanText(text: string, xrayRules: XrayRule[] = []): Te
 
     const lexicon = lookupWord(raw);
     const lowerRaw = raw.toLowerCase();
+    const baseLower = lowerRaw.replace(/['’]s$/, '');
 
     const matchedXray = xrayRules.find((rule) => {
       const ruleWords = rule.match
         .split(/\s+/)
         .map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').toLowerCase())
         .filter(Boolean);
-      return ruleWords.includes(lowerRaw);
+      return ruleWords.includes(lowerRaw) || ruleWords.includes(baseLower);
     });
 
     tokens.push({

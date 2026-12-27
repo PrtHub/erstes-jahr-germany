@@ -44,12 +44,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 3,
     titleDe: 'Einmal Brötchen, bitte!',
     titleEn: 'Bread Rolls, Please!',
-    setting: 'Bäckerei Becker',
+    setting: 'Sedanstraße & Bäckerei Becker',
     day: 2,
-    playable: false,
-    grammarGoals: ['der / die / das & ein / eine', 'ich möchte / ich hätte gern', 'Zahlen 20–100'],
-    a1Skills: ['Order breakfast & handle „Nur Barzahlung!“'],
-    description: 'Face a growing bakery queue when your pastry sells out and the card reader breaks.',
+    playable: true,
+    grammarGoals: ['der / die / das & ein / eine / einen', 'ich hätte gern / ich möchte', 'Preise & Barzahlung', 'Geschnitten oder am Stück?'],
+    a1Skills: [
+      'Decode „Was darf’s sein?“ & order politely with „Ich hätte gern…“ + Accusative „einen Kaffee“',
+      'Read a pure-German bakery Preistafel (including local Freiburg „Weckle“)',
+      'Pivot smoothly when pastries are „leider gerade aus“ (Inversion: „Dann nehme ich…“)',
+      'Handle „Geschnitten oder am Stück?“, „Nur Barzahlung!“ under €10 & polite shop goodbyes',
+    ],
+    description:
+      'Step into Bäckerei Becker with Mina as a morning queue builds—handle sold-out croissants, „Geschnitten oder am Stück?“, and a strict cash-only counter.',
   },
   {
     number: 4,

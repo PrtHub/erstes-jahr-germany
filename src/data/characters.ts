@@ -69,4 +69,22 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/herr_hoffmann.jpg',
     bio: 'Strict but secretly fair dorm caretaker who lives by the Hausordnung.',
   },
+  mina: {
+    id: 'mina',
+    name: 'Mina Al-Mansoor',
+    role: 'Studentin (2. Jahr · Nachbarin)',
+    defaultRegister: 'du',
+    accentColor: '#e88c7d',
+    portraitUrl: '/assets/portraits/mina_al_mansoor.jpg',
+    bio: 'Sharp, witty 2nd-year international student who survived Day 1 a year ago.',
+  },
+  frau_becker: {
+    id: 'frau_becker',
+    name: 'Frau Helga Becker',
+    role: 'Inhaberin · Bäckerei Becker',
+    defaultRegister: 'Sie',
+    accentColor: '#d4a353',
+    portraitUrl: '/assets/portraits/frau_becker.jpg',
+    bio: 'Warm, brisk corner baker in Freiburg who expects polite „Sie“ and cash under €10.',
+  },
 };

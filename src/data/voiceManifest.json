@@ -436,5 +436,155 @@
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
+  },
+  "narrator::Tag 2, 08:15 Uhr. Morgensonne liegt auf der Sedanstraße, und der Duft von frischem Brot weht aus der Bäckerei Becker.": {
+    "url": "/assets/voices/ep03/ep03_narrator_562f786e4a.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Guten Morgen! Pass auf das Bächle neben deinem Schuh auf — wer reintritt, muss hier in Freiburg heiraten!": {
+    "url": "/assets/voices/ep03/ep03_mina_23f75a3a44.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Drinnen spricht Frau Becker schnell — sie fragt immer „Was darf's sein?“ Merk dir: Bestell mit „Ich hätte gern…“, niemals „Ich will…“! Schauen wir zuerst auf die Preistafel.": {
+    "url": "/assets/voices/ep03/ep03_mina_53b5910af2.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Eine kleine Glocke klingelt. Goldene Brezeln, Körnerbrötchen und dunkle Brote liegen hinter der Theke — und drei Freiburger stellen sich hinter dir in die Schlange.": {
+    "url": "/assets/voices/ep03/ep03_narrator_1cf8cecc21.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Du liest die Preistafel der Bäckerei Becker.": {
+    "url": "/assets/voices/ep03/ep03_narrator_a6353b47a7.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_becker::Guten Morgen! Was darf's sein?": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_1ff956f948.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Und? Haben Sie schon gewählt? Was darf's heute sein?": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_4e8c74db68.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Sehr gern — einen Kaffee zum Mitnehmen mache ich sofort! Einen kleinen Moment…": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_067af29b2c.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Haha, das heißt einfach: „Was möchten Sie?“ Schön, dass Sie fragen! Ein Kaffee sofort — und einen Moment…": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_e260ae334b.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Oh — „Ich hätte gern“ klingt aber viel freundlicher! Ich schaue kurz nach den Croissants…": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_3b8757d00c.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Oh, die Buttercroissants sind leider gerade aus! Darf es auch eine frische Laugenbrezel oder ein Körnerbrötchen sein?": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_5f7acf92b5.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Bestell stattdessen höflich eine Brezel und einen Kaffee!": {
+    "url": "/assets/voices/ep03/ep03_narrator_47caf8e26c.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_becker::Wunderbar! Die Brezeln kommen gerade warm aus dem Ofen — super lecker!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_4d86ef482e.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Sonst noch etwas? Vielleicht noch ein frisches Vollkornbrot für die Woche?": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_505866f739.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Geschnitten oder am Stück?": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_87221b5863.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Kommt sofort! (Die Brotschneidemaschine surrt — dein frisches Vollkornbrot landet ordentlich geschnitten in der Papiertüte.)": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_d7ecdb563a.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Am Stück, bitte schön! Ich hoffe, Sie haben im Wohnheim schon ein gutes Brotmesser!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_5b466d2b43.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::So — Brezel, Kaffee und Vollkornbrot: Das macht zusammen 7,80 Euro, bitte!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_a9337f3a07.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::So — Brezel und Kaffee: Das macht zusammen 4,20 Euro, bitte!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_1b1ad6d025.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Du stehst an der Kasse der Bäckerei Becker.": {
+    "url": "/assets/voices/ep03/ep03_narrator_52f206d0b2.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_becker::Tut mir leid — Kartenzahlung erst ab zehn Euro! Zum Glück haben Sie Bargeld dabei. Hier ist Ihr Wechselgeld!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_596993a18b.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_becker::Direkt bar bezahlt — wie ein echter Freiburger! Hier ist Ihr Wechselgeld und Ihre warme Tüte!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_dda05ec19d.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Verabschiede dich höflich von Frau Becker!": {
+    "url": "/assets/voices/ep03/ep03_narrator_db536fb342.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_becker::Ihnen auch vielen Dank — guten Appetit und bis bald!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_619eca057c.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "mina::Boom! Ausverkaufte Croissants, „Nur Barzahlung“ — und du hast alles auf Deutsch geschafft! Probier mal: Nichts schmeckt besser als eine warme Freiburger Laugenbrezel.": {
+    "url": "/assets/voices/ep03/ep03_mina_129e6146b3.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
   }
 }

@@ -24,6 +24,7 @@ MANIFEST_PATH = ROOT / "src" / "data" / "voiceManifest.json"
 
 SPEAKER_VOICES = {
     "frau_sommer": ("de-DE-KatjaNeural", "+2%"),
+    "frau_becker": ("de-DE-KatjaNeural", "+3%"),
     "herr_richter": ("de-DE-KillianNeural", "+0%"),
     "jonas": ("de-DE-FlorianMultilingualNeural", "+4%"),
     "herr_hoffmann": ("de-DE-ConradNeural", "+3%"),
@@ -42,6 +43,12 @@ PLAYER_NAME_SPEECH_OVERRIDES = {
     ),
     "Noch ein letzter Tipp: Immer schön Stoßlüften — zweimal täglich das Fenster zehn Minuten ganz öffnen, nicht dauerhaft auf Kipp! Schönen Tag noch, {player_name}.": (
         "Noch ein letzter Tipp: Immer schön Stoßlüften — zweimal täglich das Fenster zehn Minuten ganz öffnen, nicht dauerhaft auf Kipp! Schönen Tag noch!"
+    ),
+    "So — das macht dann zusammen {total_price} Euro, bitte!": (
+        "So — das macht dann zusammen vier Euro zwanzig, bitte!"
+    ),
+    "Du bezahlst {total_price} Euro an der Kasse.": (
+        "Du bezahlst an der Kasse."
     ),
 }
 

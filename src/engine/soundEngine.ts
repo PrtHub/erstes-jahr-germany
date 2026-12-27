@@ -15,6 +15,8 @@ export type MusicThemeId =
   | 'stusie_exterior'
   | 'stusie_corridor'
   | 'stusie_room'
+  | 'sedanstrasse_morning'
+  | 'baeckerei_becker'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -66,6 +68,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Ankunft in der StuSie',
     subtitle: 'Dein Zimmer · Nr. 204',
     audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  sedanstrasse_morning: {
+    id: 'sedanstrasse_morning',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Sedanstraße · Morgen',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  baeckerei_becker: {
+    id: 'baeckerei_becker',
+    titleDe: 'Morgen am Gleis',
+    subtitle: 'Bäckerei Becker',
+    audioUrl: '/assets/audio/01_morgen_am_gleis.mp3',
   },
   autopsy: {
     id: 'autopsy',

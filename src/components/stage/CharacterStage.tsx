@@ -70,16 +70,16 @@ export function CharacterStage({
                   />
                 )}
 
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161310]/92 via-[#161310]/45 to-transparent px-3 pb-2.5 pt-10">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="font-editorial text-xs sm:text-sm font-medium text-[#f5efe3] truncate">
-                      {character.name}
-                    </span>
-                    <span className="inline-flex items-center gap-1.5 rounded-full bg-[#161310]/80 border border-[#f5efe3]/15 px-2 py-0.5 text-[10px] font-medium tracking-wide text-[#e6dccb] shrink-0">
-                      <span className={`h-1.5 w-1.5 rounded-full ${moodInfo.dot}`} />
-                      {moodInfo.labelDe}
-                    </span>
-                  </div>
+                {/* Quiet Mood Pill in Top-Right so Full Character Names Never Truncate */}
+                <span className="absolute top-2 right-2 inline-flex items-center gap-1.5 rounded-full bg-[#161310]/82 border border-[#f5efe3]/18 px-2 py-0.5 text-[10px] font-medium tracking-wide text-[#e6dccb] backdrop-blur-sm">
+                  <span className={`h-1.5 w-1.5 rounded-full ${moodInfo.dot}`} />
+                  {moodInfo.labelDe}
+                </span>
+
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#161310]/94 via-[#161310]/55 to-transparent px-3 pb-2.5 pt-9">
+                  <span className="block font-editorial text-xs sm:text-sm font-medium leading-tight text-[#f5efe3]">
+                    {character.name}
+                  </span>
                 </div>
               </div>
             </div>

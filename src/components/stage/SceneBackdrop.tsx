@@ -32,7 +32,12 @@ const AUTUMN_LEAVES = [
 ];
 
 function SceneAtmosphereFX({ sceneId }: { sceneId: string }) {
-  if (sceneId === 'hbf_platform' || sceneId === 'stusie_corridor' || sceneId === 'stusie_room') {
+  if (
+    sceneId === 'hbf_platform' ||
+    sceneId === 'stusie_corridor' ||
+    sceneId === 'stusie_room' ||
+    sceneId === 'baeckerei_becker'
+  ) {
     return (
       <div className="pointer-events-none absolute inset-0 overflow-hidden">
         <div className="absolute -top-24 left-[18%] h-[78vh] w-56 rotate-[22deg] bg-gradient-to-b from-[#f5d594]/18 via-[#f5d594]/5 to-transparent blur-2xl" />

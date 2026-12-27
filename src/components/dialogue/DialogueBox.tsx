@@ -37,7 +37,7 @@ export function DialogueBox({
   onBack,
   onChoose,
 }: DialogueBoxProps) {
-  const { settings, playerName } = useGameStore();
+  const { settings, playerName, day } = useGameStore();
   const [freezeTier, setFreezeTier] = useState<number>(0);
   const [decodeChoices, setDecodeChoices] = useState<boolean>(false);
   const [speechState, setSpeechState] = useState<SpeechState>(() => pronouncer.getState());
@@ -243,7 +243,7 @@ export function DialogueBox({
               {displayName}
             </span>
             <span className="text-xs text-[#9c907f] hidden sm:inline">
-              {speaker.role}
+              {isNarrator ? `Tag ${day}` : speaker.role}
             </span>
           </div>
 

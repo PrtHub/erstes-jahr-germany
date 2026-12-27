@@ -207,8 +207,31 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Added an **`Auto-Voice` (`Voice`) toggle** in the floating HUD (`HudBar.tsx`, `useGameStore.ts`, `App.tsx`) — enabled by default so every German NPC, PA announcement, and narration line comes alive automatically — plus a sleek segmented **`Vorlesen | 0.7×`** studio playback control with live animated equalizer bars right in `DialogueBox.tsx`.
 - Verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 19. Built Episode 3 (*„Einmal Brötchen, bitte!“*) — Real Freiburg Bakery & Cash-Only Culture
+- Added new cast & location data (`src/data/characters.ts`, `src/data/scenes.ts`, `src/engine/soundEngine.ts`, `src/data/episodes/registry.ts`) for **Mina Al-Mansoor** (2nd-year international student mentor) and **Frau Helga Becker** (warm, brisk corner bakery owner on *Sedanstraße*, Tag 2 / 14).
+- Generated **4 new Franco-Belgian watercolor-and-ink illustrations** matching Season 1's cohesive art direction:
+  - `public/assets/portraits/mina_al_mansoor.jpg` — Mina Al-Mansoor in camel coat and burgundy herringbone scarf.
+  - `public/assets/portraits/frau_becker.jpg` — Frau Helga Becker in white linen bakery apron holding a wooden bread peel.
+  - `public/assets/scenes/sedanstrasse_morning.jpg` — Sunlit golden-autumn Freiburg *Sedanstraße* with sparkling *Bächle* street stream, cobblestone sidewalk, and corner bakery display windows.
+  - `public/assets/scenes/baeckerei_becker.jpg` — Warm sunlit *Bäckerei Becker* interior with curved glass counter of *Laugenbrezeln*, *Körnerbrötchen*, croissants, crusty sourdough loaves, brass espresso machine, and slate chalkboard wall.
+- Expanded `src/data/dictionary.ts` with 80+ Episode 3 Goethe A1 & real-world bakery/money words (`Weckle / Brötchen`, `Laugenbrezel`, `Buttercroissant`, `Vollkornbrot`, `Preistafel / Tagesangebot`, `Theke`, `Schlange`, `Bächle`, `Barzahlung / Kartenzahlung`, `Wechselgeld`, `ich hätte gern`, `Was darf's sein?`, `geschnitten / am Stück`, `Sonst noch etwas?`, `leider gerade aus`, `einen Kaffee`, `Brotschneidemaschine`, `Brotmesser`, `Auf Wiedersehen`).
+- Authored the complete branching Episode 3 Ink screenplay (`src/data/episodes/ep03.ink` & `src/data/episodes/ep03.meta.ts`):
+  - Day 2 morning walk down *Sedanstraße* with Mina's iconic *Bächle* legend warning and pre-counter coaching (*„Ich hätte gern…“* vs. blunt *„Ich will…“*).
+  - Pure-German tappable **Bäckerei Becker Chalkboard Menu** (`prop: baeckerei_speisekarte`) with realistic `Kartenzahlung erst ab 10,00 Euro — darunter nur Barzahlung!` notice.
+  - Brisk *„Was darf's sein?“* counter exchange with three branches (polite Accusative `einen Kaffee`, authentic survival escape asking what *„Was darf's sein?“* means, or blunt *„Ich will…“* correction).
+  - Real-world sold-out croissants curveball (*„leider gerade aus“*) → **Satzbau #1** (`Kein Problem! Dann nehme ich eine Brezel und einen Kaffee, bitte.`).
+  - Optional *Vollkornbrot* (+3,60 €) triggering the quintessential German bakery question **„Geschnitten oder am Stück?“** (with hilarious unsliced-loaf consequence if you accidentally pick *am Stück*!).
+  - Interactive **Cash-Only Bakery Checkout** (`prop: baeckerei_kasse`) showing exact itemized receipt (`7,80 €` or `4,20 €`), authentic under-€10 card rejection alert if you try tapping card, and `10 € Schein` cash payment with live `Wechselgeld` & Konto deduction.
+  - **Satzbau #2** polite small-shop goodbye (`Vielen Dank! Auf Wiedersehen und einen schönen Tag noch!`) → outside celebration on *Sedanstraße* + Jonas's *DeutschPhone* teaser for Episode 4 (*REWE & Pfandautomat*).
+- Generated **25 new studio German neural voice clips** for Episode 3 via `scripts/generate-voices.py` (now **98 total cached neural MP3s** across Episodes 1–3 in `src/data/voiceManifest.json`).
+- Smoke-tested all 3 major Episode 3 Ink branches via Node + `inkjs/full`, ran full end-to-end live Chrome playtest at `http://127.0.0.1:5180/` (zero console errors, zero failed network requests across scenes, portraits, voices, and soundtrack), and polished 4 subtle UX details caught in playtesting:
+  - Dynamic `Tag ${day}` on narrator dialogue headers in `DialogueBox.tsx` (replacing hardcoded `Tag 1`).
+  - German apostrophe contraction tokenization (`darf's`, `geht's`, `gibt's`) kept as one single clickable word & X-Ray target in `src/engine/tokenizer.ts`.
+  - Moved the portrait mood pill to the top-right corner of the matte frame in `CharacterStage.tsx` so full character names (`Mina Al-Mansoor`, `Frau Helga Becker`) never truncate.
+  - Refined Episode 3 `# xray:` tags (`sep=auf`, `v1=Haben`, `v2=darf's`) and verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- User playtest, feedback & push Episode 2 to `PrtHub/erstes-jahr-germany`.
-- Begin **Episode 3 (*„Einmal Brötchen, bitte!“*)** at *Bäckerei Becker* with Frau Becker & Mina!
+- User playtest of Episode 3 at `http://127.0.0.1:5180/` & optional GitHub push of Episodes 2–3 + neural voice cast to `PrtHub/erstes-jahr-germany`.
+- Begin **Episode 4 (*„Kasse 2 öffnet!“*)** at *REWE Supermarkt* (*Pfandautomat*, *Kassenband* speed rush, *Bar oder mit Karte?*, *Tüte / Kassenbon* with Jonas).

@@ -49,4 +49,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/stusie_room.jpg',
     defaultLighting: 'morning_gold',
   },
+  sedanstrasse_morning: {
+    id: 'sedanstrasse_morning',
+    title: 'Sedanstraße · Freiburg',
+    subtitle: 'Tag 2 · 08:15 Uhr',
+    locationDe: 'Vor der Bäckerei Becker',
+    backdropUrl: '/assets/scenes/sedanstrasse_morning.jpg',
+    defaultLighting: 'morning_gold',
+  },
+  baeckerei_becker: {
+    id: 'baeckerei_becker',
+    title: 'Bäckerei Becker',
+    subtitle: 'Sedanstraße · 08:22 Uhr',
+    locationDe: 'An der Theke',
+    backdropUrl: '/assets/scenes/baeckerei_becker.jpg',
+    defaultLighting: 'morning_gold',
+  },
 };

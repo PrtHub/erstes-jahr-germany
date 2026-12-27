@@ -1,5 +1,6 @@
 import ep01InkSource from './ep01.ink?raw';
 import ep02InkSource from './ep02.ink?raw';
+import ep03InkSource from './ep03.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -11,6 +12,11 @@ import {
   EP02_SATZBAU,
   EP02_UPGRADES,
 } from './ep02.meta';
+import {
+  EP03_PHONE_MESSAGES,
+  EP03_SATZBAU,
+  EP03_UPGRADES,
+} from './ep03.meta';
 import type {
   EpisodeSummaryMeta,
   PhoneMessage,
@@ -63,6 +69,21 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 60,
     nextEpisodeTeaser:
       'Zimmer 204 is yours! Next up in Episode 03: your first German morning at Bäckerei Becker („Nur Barzahlung!“).',
+  },
+  3: {
+    number: 3,
+    inkSource: ep03InkSource,
+    meta: SEASON_1_EPISODES[2],
+    phoneMessages: EP03_PHONE_MESSAGES,
+    satzbau: EP03_SATZBAU,
+    upgrades: EP03_UPGRADES,
+    defaultScene: 'sedanstrasse_morning',
+    heroBackdropUrl: '/assets/scenes/baeckerei_becker.jpg',
+    autopsyBackdropUrl: '/assets/scenes/sedanstrasse_morning.jpg',
+    startingEuros: 442.2,
+    startingKultur: 68,
+    nextEpisodeTeaser:
+      'Bäckerei Becker survived! Next up in Episode 04: REWE Supermarkt, Pfandautomat bottles, and Kevin’s lightning-fast checkout.',
   },
 };
 

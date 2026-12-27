@@ -44,7 +44,10 @@ interface GameStoreState {
 
   setScreen: (screen: 'title' | 'playing' | 'autopsy') => void;
   setPlayerName: (name: string) => void;
-  startEpisode: (episodeNumber: number, options?: { carryStats?: boolean; startEuros?: number; startKultur?: number }) => void;
+  startEpisode: (
+    episodeNumber: number,
+    options?: { carryStats?: boolean; startEuros?: number; startKultur?: number; day?: number }
+  ) => void;
   pushBeatHistory: (beat: StoryBeat) => void;
   adjustEuros: (delta: number, label: string, time?: string) => void;
   adjustKultur: (delta: number, reason?: string) => void;
@@ -138,6 +141,7 @@ export const useGameStore = create<GameStoreState>()(
             ? state.kulturMeter
             : (options?.startKultur ?? (episodeNumber === 1 ? 50 : 60));
 
+          const nextDay = options?.day ?? 1;
           const startTx: BankTransaction[] = options?.carryStats
             ? state.transactions
             : [
@@ -146,17 +150,17 @@ export const useGameStore = create<GameStoreState>()(
                   label:
                     episodeNumber === 1
                       ? 'Startbudget (Reise-Bargeld & Karte)'
-                      : 'Kontostand nach Ankunft (StuSie)',
+                      : `Kontostand zu Beginn von Episode 0${episodeNumber}`,
                   amount: nextEuros,
-                  day: 1,
-                  time: episodeNumber === 1 ? '08:00' : '10:20',
+                  day: nextDay,
+                  time: episodeNumber === 1 ? '08:00' : episodeNumber === 2 ? '10:20' : '08:10',
                 },
               ];
 
           return {
             screen: 'playing',
             currentEpisode: episodeNumber,
-            day: 1,
+            day: nextDay,
             euros: nextEuros,
             kulturMeter: nextKultur,
             transactions: startTx,

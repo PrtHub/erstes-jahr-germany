@@ -19,6 +19,7 @@ import { HudBar } from './components/stage/HudBar';
 import { DialogueBox } from './components/dialogue/DialogueBox';
 import {
   PropInspector,
+  type BakeryCheckoutResult,
   type TicketPurchaseResult,
   type UebergabeSubmitResult,
 } from './components/mechanics/PropInspector';
@@ -224,6 +225,7 @@ export default function App() {
         carryStats,
         startEuros: bundle.startingEuros,
         startKultur: bundle.startingKultur,
+        day: bundle.meta.day,
       });
       undoStackRef.current = [];
       setUndoDepth(0);
@@ -333,6 +335,19 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleBakeryPay = (result: BakeryCheckoutResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('tried_card', result.triedCard);
+    adjustEuros(-result.totalCost, result.label, '08:28');
+    soundEngine.playEuro();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -402,10 +417,13 @@ export default function App() {
         <PropInspector
           propId={activePropId}
           playerName={playerName}
+          bakeryBoughtBread={Boolean(runnerRef.current?.getVariable<boolean>('bought_bread'))}
+          bakeryTotal={runnerRef.current?.getVariable<boolean>('bought_bread') ? 7.8 : 4.2}
           onClose={handlePropClose}
           onBack={undoDepth > 0 ? handleBack : undefined}
           onTicketSelect={handleTicketSelect}
           onUebergabeSubmit={handleUebergabeSubmit}
+          onBakeryPay={handleBakeryPay}
         />
       )}
 

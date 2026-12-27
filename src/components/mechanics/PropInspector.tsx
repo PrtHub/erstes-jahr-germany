@@ -5,8 +5,10 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
+  Banknote,
   Check,
   ClipboardCheck,
+  Coffee,
   CreditCard,
   FileText,
   TrainFront,
@@ -25,29 +27,43 @@ export interface UebergabeSubmitResult {
   notedLampDefect: boolean;
 }
 
+export interface BakeryCheckoutResult {
+  triedCard: boolean;
+  totalCost: number;
+  label: string;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
+  bakeryTotal?: number;
+  bakeryBoughtBread?: boolean;
   onClose: () => void;
   onBack?: () => void;
   onTicketSelect?: (result: TicketPurchaseResult) => void;
   onUebergabeSubmit?: (result: UebergabeSubmitResult) => void;
+  onBakeryPay?: (result: BakeryCheckoutResult) => void;
 }
 
 export function PropInspector({
   propId,
   playerName = 'Alex',
+  bakeryTotal = 4.2,
+  bakeryBoughtBread = false,
   onClose,
   onBack,
   onTicketSelect,
   onUebergabeSubmit,
+  onBakeryPay,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
+  const [cardRejected, setCardRejected] = useState(false);
 
   useEffect(() => {
     setDecodedWord(null);
     setLampDefectChecked(false);
+    setCardRejected(false);
   }, [propId]);
 
   useEffect(() => {
@@ -68,6 +84,8 @@ export function PropInspector({
     vag_ticket_kiosk: 'VAG Fahrkartenautomat',
     stusie_hausordnung: 'StuSie Hausordnung',
     uebergabe_form: 'Übergabeprotokoll · Zimmer 204',
+    baeckerei_speisekarte: 'Bäckerei Becker · Preistafel',
+    baeckerei_kasse: 'Bäckerei Becker · Kasse',
   };
   const sceneLabel = sceneLabelMap[propId] ?? 'Freiburg';
 
@@ -707,6 +725,258 @@ export function PropInspector({
                 >
                   <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                   Unterschreiben & abgeben
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 3 PROP 1: Bäckerei Becker Chalkboard Speisekarte         */}
+        {/* ================================================================ */}
+        {propId === 'baeckerei_speisekarte' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#2a2119] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6c589]/30 bg-[#d4a353]/12">
+                  <Coffee className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4a353]">
+                    Bäckerei Becker · Sedanstraße
+                  </p>
+                  <InteractiveText
+                    text="Tagesangebot & Preistafel"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                {onBack && (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Zurück
+                  </button>
+                )}
+                <button
+                  type="button"
+                  onClick={onClose}
+                  aria-label="Close bakery menu"
+                  className="rounded-full p-1.5 text-[#c8bca8] hover:bg-white/10 cursor-pointer"
+                >
+                  <X className="w-4 h-4" />
+                </button>
+              </div>
+            </div>
+
+            <div className="border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353] mr-2">
+                Chalkboard Menu
+              </span>
+              Tap any German word to decode — pay close attention to the payment note at the bottom!
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 bg-[#181614] space-y-2.5">
+              {[
+                { name: 'Weckle / Brötchen (frisch)', price: '0,55 €' },
+                { name: 'Körnerbrötchen', price: '0,95 €' },
+                { name: 'Laugenbrezel (warm)', price: '1,30 €' },
+                { name: 'Buttercroissant', price: '1,90 €' },
+                { name: 'Vollkornbrot (500 g · geschnitten oder am Stück)', price: '3,60 €' },
+                { name: 'Kaffee zum Mitnehmen (Becher · Milch & Zucker frei)', price: '2,90 €' },
+              ].map((item) => (
+                <div
+                  key={item.name}
+                  className="flex items-baseline justify-between gap-4 border-b border-dashed border-[#f5efe3]/12 pb-2.5 last:border-b-0"
+                >
+                  <InteractiveText
+                    text={item.name}
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-sm text-[#f5efe3]"
+                  />
+                  <span className="font-mono text-sm font-medium text-[#e6c589] shrink-0">
+                    {item.price}
+                  </span>
+                </div>
+              ))}
+
+              {/* Authentic German cash-only chalkboard notice */}
+              <div className="mt-4 rounded-xl border border-[#e88c7d]/35 bg-[#e88c7d]/10 px-4 py-3">
+                <InteractiveText
+                  text="Wichtig: Kartenzahlung erst ab 10,00 Euro — darunter nur Barzahlung!"
+                  sceneTitle={sceneLabel}
+                  onWordSelect={handleWordSelect}
+                  activeExternalWordId={decodedWord?.id}
+                  className="text-xs font-medium text-[#f5efe3]"
+                />
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+              <p className="text-xs text-[#9c907f]">
+                Ready to step up to Frau Becker’s counter?
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+              >
+                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                An die Theke · Weiter
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 3 PROP 2: Bäckerei Becker Cash-Only Checkout & Wallet    */}
+        {/* ================================================================ */}
+        {propId === 'baeckerei_kasse' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#2a2119] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6c589]/30 bg-[#d4a353]/12">
+                  <Banknote className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4a353]">
+                    Bäckerei Becker · Kasse
+                  </p>
+                  <InteractiveText
+                    text="Bezahlen · Barzahlung oder Karte?"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              {/* Itemized Bakery Receipt */}
+              <div className="rounded-xl border border-[#f5efe3]/12 bg-[#1a1613] p-4 space-y-2 text-xs">
+                <div className="flex justify-between text-[#e6dccb]">
+                  <span>1× Laugenbrezel (warm)</span>
+                  <span className="font-mono">1,30 €</span>
+                </div>
+                <div className="flex justify-between text-[#e6dccb]">
+                  <span>1× Kaffee zum Mitnehmen</span>
+                  <span className="font-mono">2,90 €</span>
+                </div>
+                {bakeryBoughtBread && (
+                  <div className="flex justify-between text-[#e6dccb]">
+                    <span>1× Vollkornbrot (500 g)</span>
+                    <span className="font-mono">3,60 €</span>
+                  </div>
+                )}
+                <div className="flex justify-between border-t border-[#f5efe3]/12 pt-2.5 text-sm font-bold text-[#f5efe3]">
+                  <span>Gesamtbetrag</span>
+                  <span className="font-mono text-[#e6c589]">
+                    {bakeryTotal.toFixed(2).replace('.', ',')} €
+                  </span>
+                </div>
+              </div>
+
+              {/* Authentic Card Rejection Alert */}
+              {cardRejected && (
+                <div className="rounded-xl border-l-2 border-l-[#e88c7d] bg-[#e88c7d]/12 p-4">
+                  <InteractiveText
+                    text="Tut mir leid! Kartenzahlung erst ab 10,00 Euro — darunter nur Barzahlung, bitte!"
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-sm font-medium text-[#f7cbc3]"
+                  />
+                </div>
+              )}
+
+              {/* Payment Methods */}
+              <div className="grid gap-3 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => setCardRejected(true)}
+                  className={`flex flex-col items-start gap-2 rounded-xl border p-4 text-left transition cursor-pointer ${
+                    cardRejected
+                      ? 'border-[#e88c7d]/40 bg-[#1a1412] opacity-65'
+                      : 'border-[#f5efe3]/14 bg-[#1a1613] hover:border-[#f5efe3]/30'
+                  }`}
+                >
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#f5efe3]">
+                    <CreditCard className="w-4 h-4 text-[#8ec0f0]" />
+                    Mit Karte zahlen
+                  </div>
+                  <p className="text-xs text-[#9c907f]">
+                    EC-Karte / Visa an das Gerät halten
+                  </p>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() =>
+                    onBakeryPay?.({
+                      triedCard: cardRejected,
+                      totalCost: bakeryTotal,
+                      label: bakeryBoughtBread
+                        ? 'Bäckerei Becker (Brezel, Kaffee & Vollkornbrot)'
+                        : 'Bäckerei Becker (Brezel & Kaffee)',
+                    })
+                  }
+                  className="flex flex-col items-start gap-2 rounded-xl border border-[#d4a353]/50 bg-[#1e1914] hover:border-[#e6c589] hover:bg-[#261f18] p-4 text-left transition cursor-pointer"
+                >
+                  <div className="flex items-center gap-2 text-sm font-semibold text-[#f5efe3]">
+                    <Banknote className="w-4 h-4 text-[#8fd8b0]" />
+                    Bar bezahlen (10 € Schein)
+                  </div>
+                  <p className="text-xs text-[#c8bca8]">
+                    Wechselgeld:{' '}
+                    <span className="font-mono text-[#e6c589]">
+                      {(10 - bakeryTotal).toFixed(2).replace('.', ',')} €
+                    </span>
+                  </p>
                 </button>
               </div>
             </div>
