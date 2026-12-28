@@ -261,8 +261,22 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Generated **28 new studio German neural voice clips** via `scripts/generate-voices.py` (including Kevin's brisk `+7%` `de-DE-ChristophNeural` delivery — now **126 total cached neural MP3s** across Episodes 1–4 in `src/data/voiceManifest.json`).
 - Smoke-tested all 4 major Episode 4 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats, exact Euro deductions `-7.67` vs. `-8.25`, all props/Satzbaus/upgrades verified) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 22. Built Episode 5 (*„Mülltrennung & Abendlicht“*) + Added "Survival + Wonder Balance" Manifesto
+- Added **Rule 6 (*Survival + Wonder Balance*)** to `docs/idea.md`: real life in Germany is not only errands, queues, and forms — from Episode 5 onward, episodes pair practical German survival with roaming Freiburg's beauty, architecture, and warm spontaneous local conversations.
+- Added new cast & location data (`src/data/characters.ts`, `src/data/scenes.ts`, `src/engine/soundEngine.ts`, `src/data/episodes/registry.ts`, `src/data/episodes/ep01.meta.ts`, `src/components/TitleScreen.tsx`) for **Herr Otto Bergmann** (warm retired Freiburg clockmaker & Black Forest hiker met at golden hour in the Old Town, Tag 5 / 14).
+- Generated **3 new Franco-Belgian watercolor-and-ink illustrations**:
+  - `public/assets/scenes/stusie_kitchen.jpg` — Sunlit StuSie shared kitchen (*Gemeinschaftsküche*) with oak table, French press, tilt-window, and all 4 color-coded German waste-sorting bins (black, yellow, brown, green/blue).
+  - `public/assets/scenes/freiburg_altstadt_sunset.jpg` — Golden-hour sunset panorama of Freiburg's *Augustinerplatz* with the towering red-sandstone *Freiburger Münster* spire, sparkling *Bächle*, warm stone steps, and misty *Schlossberg* / Black Forest hills.
+  - `public/assets/portraits/herr_bergmann.jpg` — Silver-haired, tortoiseshell-glasses portrait of Herr Otto Bergmann in olive knit cardigan and autumn scarf.
+- Expanded `src/data/dictionary.ts` with 55+ Episode 5 Goethe A1 entries covering possessive articles (`mein/dein/unser`), separable verbs (`aufräumen`, `mitkommen`, `untergehen`), German clock time (`halb sieben`, `pünktlich`), 4-bin *Mülltrennung*, and Freiburg sightseeing (`Freiburger Münster`, `Schlossberg`, `Dreisam-Ufer`, `Sonnenuntergang`, `Abendlicht`, `Kopfsteinpflaster`, `plaudern`, `wunderschön`, `Zuhause`) — verified 0 missing `# vocab:` IDs.
+- Authored the complete two-act Episode 5 screenplay (`src/data/episodes/ep05.ink` & `src/data/episodes/ep05.meta.ts`) and 2 pure-German interactive props in `src/components/mechanics/PropInspector.tsx`:
+  - **Act 1 (StuSie Kitchen):** Possessive roommate banter with Mina & Jonas → interactive 4-bin **`stusie_muelltrennung`** sorter (5 dorm items across *Biomüll*, *Gelber Sack*, *Altpapier*, *Restmüll* with instant German feedback) → **Satzbau #1** (`Wir räumen jetzt unsere Küche ordentlich auf.`) → Herr Hoffmann's rare 18:00 sharp praise!
+  - **Act 2 (Freiburg Altstadt Sunset Roaming):** Classic German clock-time trap (`halb sieben` = `18:30`, NOT `19:30`!) → **Satzbau #2** (`Jonas, kommst du um halb sieben mit in die Altstadt?`) → pure-German **`freiburg_altstadt_karte`** historic signpost (*Münster*, *Schlossberg*, *Dreisam-Ufer*, *Uni-Mensa*) → warm spontaneous sunset conversation with **Herr Otto Bergmann** (3 branching wonder topics!) → Jonas's *DeutschPhone* invite teasing **Episode 6 („Kaffee in der Mensa“)**.
+- Generated **22 new studio German neural voice clips** via `scripts/generate-voices.py` (including Herr Bergmann's warm southern `de-CH-JanNeural` voice — now **148 total cached neural MP3s** across Episodes 1–5 in `src/data/voiceManifest.json`).
+- Smoke-tested all 3 major Episode 5 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats) and verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- User playtest of Episode 4 + Learning Upgrades (spin up Vite dev server on request) & optional GitHub push of Episodes 2–4 + neural voice cast to `PrtHub/erstes-jahr-germany`.
-- Begin **Episode 5 (*„Mülltrennung & Mitbewohner“*)** in the *StuSie Gemeinschaftsküche* (possessive articles *mein/dein/Ihr*, separable verbs, 24h vs. casual clock time, and the 4-bin *Mülltrennung* showdown with Herr Hoffmann, Jonas & Mina).
+- Playtest Episodes 3–5 + Learning Upgrades or push Episodes 2–5 to `PrtHub/erstes-jahr-germany`.
+- Continue Season 1 with **Episode 6 (*„Kaffee in der Mensa“*)** — campus lunch, hobbies, modal verbs (`können/müssen/wollen/dürfen`), stem-changing verbs (`essen → isst`, `nehmen → nimmt`), and planning a Black Forest weekend!

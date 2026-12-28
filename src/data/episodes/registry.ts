@@ -2,6 +2,7 @@ import ep01InkSource from './ep01.ink?raw';
 import ep02InkSource from './ep02.ink?raw';
 import ep03InkSource from './ep03.ink?raw';
 import ep04InkSource from './ep04.ink?raw';
+import ep05InkSource from './ep05.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -23,6 +24,11 @@ import {
   EP04_SATZBAU,
   EP04_UPGRADES,
 } from './ep04.meta';
+import {
+  EP05_PHONE_MESSAGES,
+  EP05_SATZBAU,
+  EP05_UPGRADES,
+} from './ep05.meta';
 import type {
   EpisodeSummaryMeta,
   PhoneMessage,
@@ -105,6 +111,21 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 75,
     nextEpisodeTeaser:
       'REWE turbo checkout conquered! Next up in Episode 05: Herr Hoffmann’s dorm kitchen warning — Mülltrennung & Mitbewohner.',
+  },
+  5: {
+    number: 5,
+    inkSource: ep05InkSource,
+    meta: SEASON_1_EPISODES[4],
+    phoneMessages: EP05_PHONE_MESSAGES,
+    satzbau: EP05_SATZBAU,
+    upgrades: EP05_UPGRADES,
+    defaultScene: 'stusie_kitchen',
+    heroBackdropUrl: '/assets/scenes/freiburg_altstadt_sunset.jpg',
+    autopsyBackdropUrl: '/assets/scenes/freiburg_altstadt_sunset.jpg',
+    startingEuros: 426.73,
+    startingKultur: 80,
+    nextEpisodeTeaser:
+      'Mülltrennung mastered & Freiburg’s sunset Altstadt discovered! Next up in Episode 06: lunch with Jonas & Mina at the Uni-Mensa.',
   },
 };
 

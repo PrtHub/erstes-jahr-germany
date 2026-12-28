@@ -19,6 +19,8 @@ export type MusicThemeId =
   | 'baeckerei_becker'
   | 'rewe_pfand'
   | 'rewe_checkout'
+  | 'stusie_kitchen'
+  | 'freiburg_altstadt_sunset'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -94,6 +96,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Linie 4 · Richtung Messe',
     subtitle: 'REWE · Kasse 2 Rush',
     audioUrl: '/assets/audio/03_linie_4_tram.mp3',
+  },
+  stusie_kitchen: {
+    id: 'stusie_kitchen',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'StuSie · Gemeinschaftsküche',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  freiburg_altstadt_sunset: {
+    id: 'freiburg_altstadt_sunset',
+    titleDe: 'Abendlicht über Freiburg',
+    subtitle: 'Freiburger Altstadt · Sonnenuntergang',
+    audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
   },
   autopsy: {
     id: 'autopsy',

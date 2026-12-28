@@ -96,4 +96,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/kevin_rewe.jpg',
     bio: 'Olympic-speed Freiburg student cashier who scans 40 items per minute with deadpan charm.',
   },
+  herr_bergmann: {
+    id: 'herr_bergmann',
+    name: 'Herr Otto Bergmann',
+    role: 'Freiburger Urgestein · Altstadt',
+    defaultRegister: 'Sie',
+    accentColor: '#7bc99f',
+    portraitUrl: '/assets/portraits/herr_bergmann.jpg',
+    bio: 'Warm retired Freiburg clockmaker & Black Forest hiker who loves sharing Freiburg stories with newcomers.',
+  },
 };

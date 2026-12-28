@@ -33,6 +33,8 @@ Every single episode of *Erstes Jahr* obeys five non-negotiable realism rules:
    - *Bäckerei:* `Was darf's sein?`, `Geschnitten oder am Stück?`, `Sonst noch was?`, `Nur Barzahlung!`.
    - *REWE Checkout:* `Warentrenner`, `Payback?`, `Brauchen Sie 'nen Bon?`, `Pfandbon`, high-speed bagging.
    - *Daily Life & Bureaucracy:* `Mülltrennung`, `Stoßlüften`, `Sonntagsruhe`, `Termin`, `Wohnungsgeberbestätigung`, `Gleiswechsel`.
+6. **Survival + Wonder Balance (Why People Move to Germany!):**
+   Real life abroad is NOT only errands, queues, and forms. Newcomers move to Germany because they are fascinated by the cities, architecture, nature, cafés, and people! From Episode 5 onward, episodes balance practical survival friction with **roaming, beauty, and spontaneous warmth**—wandering Freiburg's glowing *Altstadt* at sunset, admiring the 700-year-old *Freiburger Münster*, walking up the *Schlossberg*, and striking up friendly German small talk with locals simply because living here is magical.
 
 ---
 

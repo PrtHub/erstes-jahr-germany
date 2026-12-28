@@ -76,14 +76,20 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
   },
   {
     number: 5,
-    titleDe: 'Mülltrennung & Mitbewohner',
-    titleEn: 'Trash Sorting & Roommates',
-    setting: 'StuSie Gemeinschaftsküche',
+    titleDe: 'Mülltrennung & Abendlicht',
+    titleEn: 'Trash Sorting & Golden Hour',
+    setting: 'StuSie Küche & Freiburger Altstadt',
     day: 5,
-    playable: false,
-    grammarGoals: ['Possessivartikel', 'Trennbare Verben', 'Uhrzeit'],
-    a1Skills: ['Decode the Hausordnung & text about daily routines'],
-    description: 'Herr Hoffmann left a stern note on the kitchen bins. Time to master Mülltrennung.',
+    playable: true,
+    grammarGoals: ['Possessivartikel (mein/dein/unser/Ihr)', 'Trennbare Verben (aufräumen, mitkommen)', 'Uhrzeit (halb sieben!)', 'Spontaner Smalltalk'],
+    a1Skills: [
+      'Master Germany’s 4-bin Mülltrennung (Biomüll, Gelber Sack, Papier, Restmüll)',
+      'Build German separable-verb sentence brackets („Wir räumen unsere Küche auf“)',
+      'Decode casual German clock time („halb sieben“ = 18:30, NOT 19:30!)',
+      'Roam Freiburg’s sunset Altstadt, read local landmarks & chat warmly with a local',
+    ],
+    description:
+      'Team up with Jonas & Mina to fix Herr Hoffmann’s kitchen trash crisis — then step outside to roam Freiburg’s glowing Altstadt at sunset and chat with a friendly local.',
   },
   {
     number: 6,

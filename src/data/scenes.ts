@@ -81,4 +81,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/rewe_checkout.jpg',
     defaultLighting: 'daylight_crisp',
   },
+  stusie_kitchen: {
+    id: 'stusie_kitchen',
+    title: 'StuSie · Gemeinschaftsküche',
+    subtitle: 'Tag 5 · 17:55 Uhr',
+    locationDe: 'Flur 2 · Küche',
+    backdropUrl: '/assets/scenes/stusie_kitchen.jpg',
+    defaultLighting: 'morning_gold',
+  },
+  freiburg_altstadt_sunset: {
+    id: 'freiburg_altstadt_sunset',
+    title: 'Freiburger Altstadt · Augustinerplatz',
+    subtitle: 'Tag 5 · 18:35 Uhr',
+    locationDe: 'Abendlicht am Münster',
+    backdropUrl: '/assets/scenes/freiburg_altstadt_sunset.jpg',
+    defaultLighting: 'dusk_warm',
+  },
 };

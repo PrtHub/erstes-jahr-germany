@@ -9,11 +9,13 @@ import {
   Check,
   ClipboardCheck,
   Coffee,
+  Compass,
   CreditCard,
   FileText,
   Receipt,
   Recycle,
   TrainFront,
+  Trash2,
   X,
 } from 'lucide-react';
 import type { LexiconEntry } from '../../types/game';
@@ -79,6 +81,73 @@ const PFAND_ITEMS = [
   },
 ] as const;
 
+type TrashBinId = 'bio' | 'gelb' | 'papier' | 'rest';
+
+const TRASH_BINS: Array<{
+  id: TrashBinId;
+  label: string;
+  colorClass: string;
+}> = [
+  {
+    id: 'bio',
+    label: 'Biomüll (Braun)',
+    colorClass: 'border-[#c48d56]/45 bg-[#c48d56]/14 text-[#e8bf90] hover:bg-[#c48d56]/24',
+  },
+  {
+    id: 'gelb',
+    label: 'Gelber Sack (Gelb)',
+    colorClass: 'border-[#e6c563]/45 bg-[#e6c563]/14 text-[#f5de8a] hover:bg-[#e6c563]/24',
+  },
+  {
+    id: 'papier',
+    label: 'Altpapier (Grün)',
+    colorClass: 'border-[#7bc99f]/45 bg-[#7bc99f]/14 text-[#8fd8b0] hover:bg-[#7bc99f]/24',
+  },
+  {
+    id: 'rest',
+    label: 'Restmüll (Schwarz)',
+    colorClass: 'border-[#c8bca8]/35 bg-white/8 text-[#e6dccb] hover:bg-white/14',
+  },
+];
+
+const TRASH_ITEMS: Array<{
+  id: string;
+  label: string;
+  correctBin: TrashBinId;
+  hintDe: string;
+}> = [
+  {
+    id: 'banana',
+    label: 'Bananenschale (Obstrest)',
+    correctBin: 'bio',
+    hintDe: 'Bananenschalen sind organisch — sie gehören in den Biomüll (Braun)!',
+  },
+  {
+    id: 'tetrapak',
+    label: 'Leere Milchtüte (Tetrapak)',
+    correctBin: 'gelb',
+    hintDe: 'Milchtüten sind Verpackungen — immer in den Gelben Sack (Gelb)!',
+  },
+  {
+    id: 'paperbox',
+    label: 'Sauberer Karton (Nudelpackung)',
+    correctBin: 'papier',
+    hintDe: 'Sauberes Papier und Pappe gehören ins Altpapier (Grün)!',
+  },
+  {
+    id: 'mug',
+    label: 'Kaputter Keramikbecher',
+    correctBin: 'rest',
+    hintDe: 'Kaputte Keramik ist kein Recycling — sie gehört in den Restmüll (Schwarz)!',
+  },
+  {
+    id: 'coffee',
+    label: 'Kaffeefilter mit Kaffeesatz',
+    correctBin: 'bio',
+    hintDe: 'Papier-Kaffeefilter und Kaffeesatz sind kompostierbar — Biomüll (Braun)!',
+  },
+];
+
 export function PropInspector({
   propId,
   playerName = 'Alex',
@@ -96,6 +165,8 @@ export function PropInspector({
   const [cardRejected, setCardRejected] = useState(false);
   const [processedPfandIds, setProcessedPfandIds] = useState<string[]>([]);
   const [pfandRejectionMsg, setPfandRejectionMsg] = useState<string | null>(null);
+  const [sortedTrashIds, setSortedTrashIds] = useState<string[]>([]);
+  const [trashErrorMsg, setTrashErrorMsg] = useState<string | null>(null);
 
   useEffect(() => {
     setDecodedWord(null);
@@ -103,6 +174,8 @@ export function PropInspector({
     setCardRejected(false);
     setProcessedPfandIds([]);
     setPfandRejectionMsg(null);
+    setSortedTrashIds([]);
+    setTrashErrorMsg(null);
   }, [propId]);
 
   useEffect(() => {
@@ -1331,6 +1404,283 @@ export function PropInspector({
             </div>
           );
         })()}
+
+        {/* ================================================================ */}
+        {/* EPISODE 5 PROP 1: Interactive 4-Bin German Mülltrennung Sorter   */}
+        {/* ================================================================ */}
+        {propId === 'stusie_muelltrennung' && (() => {
+          const remaining = TRASH_ITEMS.filter((i) => !sortedTrashIds.includes(i.id));
+          const currentTrash = remaining[0];
+          const allSorted = remaining.length === 0;
+
+          return (
+            <div>
+              <div className="flex items-center justify-between bg-[#1d221c] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4a353]/35 bg-[#d4a353]/12">
+                    <Trash2 className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#d4a353]">
+                      StuSie Flur 2 · Gemeinschaftsküche
+                    </p>
+                    <InteractiveText
+                      text="Mülltrennung · Vier Tonnen richtig sortieren"
+                      sceneTitle={sceneLabel}
+                      disableGenderColors
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                    />
+                  </div>
+                </div>
+
+                {onBack && (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Zurück
+                  </button>
+                )}
+              </div>
+
+              <div className="border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353] mr-2">
+                  4-Bin Challenge
+                </span>
+                Tap any German item word to decode it, then click the right German bin!
+              </div>
+
+              {decodedWord && (
+                <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                  <PocketDictionaryCard
+                    entry={decodedWord}
+                    sceneTitle={sceneLabel}
+                    onClose={() => setDecodedWord(null)}
+                  />
+                </div>
+              )}
+
+              <div className="p-6 space-y-4 bg-[#14110f]">
+                {/* Progress Strip */}
+                <div className="flex items-center justify-between text-xs">
+                  <span className="font-mono text-[11px] text-[#c8bca8]">
+                    Sortiert: {sortedTrashIds.length} / {TRASH_ITEMS.length}
+                  </span>
+                  <div className="flex gap-1.5">
+                    {TRASH_ITEMS.map((item) => (
+                      <span
+                        key={item.id}
+                        className={`h-2 w-6 rounded-full transition ${
+                          sortedTrashIds.includes(item.id) ? 'bg-[#7bc99f]' : 'bg-white/12'
+                        }`}
+                      />
+                    ))}
+                  </div>
+                </div>
+
+                {trashErrorMsg && (
+                  <div className="flex items-start gap-2.5 rounded-xl border-l-2 border-l-[#e88c7d] bg-[#e88c7d]/12 p-3.5">
+                    <AlertTriangle className="w-4 h-4 text-[#e88c7d] shrink-0 mt-0.5" />
+                    <InteractiveText
+                      text={trashErrorMsg}
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs sm:text-sm font-medium text-[#f7cbc3]"
+                    />
+                  </div>
+                )}
+
+                {allSorted ? (
+                  <div className="rounded-xl border border-[#7bc99f]/35 bg-[#121e18] p-5 text-center space-y-1.5">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#8fd8b0]">
+                      Alle vier Tonnen perfekt sortiert!
+                    </p>
+                    <p className="font-editorial text-lg text-[#f5efe3]">
+                      Herr Hoffmann wird seinen Augen kaum trauen.
+                    </p>
+                  </div>
+                ) : (
+                  <>
+                    <div className="rounded-xl border border-[#d4a353]/30 bg-[#1c1814] p-5 text-center">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#9c907f] block mb-1.5">
+                        Wohin gehört das?
+                      </span>
+                      <InteractiveText
+                        text={currentTrash.label}
+                        sceneTitle={sceneLabel}
+                        onWordSelect={handleWordSelect}
+                        activeExternalWordId={decodedWord?.id}
+                        className="font-editorial text-xl font-medium text-[#f5efe3]"
+                      />
+                    </div>
+
+                    <div className="grid gap-2.5 sm:grid-cols-2">
+                      {TRASH_BINS.map((bin) => (
+                        <button
+                          key={bin.id}
+                          type="button"
+                          onClick={() => {
+                            if (bin.id === currentTrash.correctBin) {
+                              setSortedTrashIds((prev) => [...prev, currentTrash.id]);
+                              setTrashErrorMsg(null);
+                            } else {
+                              setTrashErrorMsg(currentTrash.hintDe);
+                            }
+                          }}
+                          className={`rounded-xl border px-4 py-3.5 text-left font-mono text-xs font-semibold transition cursor-pointer ${bin.colorClass}`}
+                        >
+                          {bin.label}
+                        </button>
+                      ))}
+                    </div>
+                  </>
+                )}
+              </div>
+
+              <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+                <p className="text-xs text-[#9c907f]">
+                  {allSorted
+                    ? 'Perfekte Mülltrennung! Bereit für den Hausmeister-Check.'
+                    : 'Sortiere alle 5 Sachen in die richtige Tonne.'}
+                </p>
+                <button
+                  type="button"
+                  disabled={!allSorted}
+                  onClick={onClose}
+                  className={`inline-flex items-center gap-2 rounded-full px-5 py-2 text-xs font-semibold tracking-wide transition shrink-0 ${
+                    allSorted
+                      ? 'bg-[#f5efe3] hover:bg-[#e6c589] text-[#110f0d] cursor-pointer'
+                      : 'bg-white/10 text-[#7d7263] cursor-not-allowed'
+                  }`}
+                >
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  Küche fertig · Weiter
+                </button>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* ================================================================ */}
+        {/* EPISODE 5 PROP 2: Freiburg Altstadt Historic Sightseeing Signpost*/}
+        {/* ================================================================ */}
+        {propId === 'freiburg_altstadt_karte' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#2b2017] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6c589]/35 bg-[#d4a353]/14">
+                  <Compass className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                    Stadt Freiburg im Breisgau · Altstadt
+                  </p>
+                  <InteractiveText
+                    text="Wegweiser · Sehenswürdigkeiten am Augustinerplatz"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            <div className="border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
+              <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353] mr-2">
+                Altstadt Signpost
+              </span>
+              Roam Freiburg at sunset — tap any German landmark description to decode!
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 grid gap-3 sm:grid-cols-2 bg-[#14110f]">
+              {[
+                {
+                  title: 'Freiburger Münster',
+                  dist: '3 Min. zu Fuß',
+                  desc: 'Roter Turm (116 Meter hoch) — über siebenhundert Jahre Geschichte mitten in der Altstadt.',
+                },
+                {
+                  title: 'Schlossberg & Aussicht',
+                  dist: '12 Min. bergauf',
+                  desc: 'Grüner Berg direkt hinter der Stadt — bester Blick im Sonnenuntergang über Freiburg und den Schwarzwald.',
+                },
+                {
+                  title: 'Dreisam-Ufer',
+                  dist: '5 Min. südlich',
+                  desc: 'Frischer Fluss, Fahrradweg und ruhige Steine zum Sitzen am Abend.',
+                },
+                {
+                  title: 'Uni-Mensa Rempartstraße',
+                  dist: '4 Min. westlich',
+                  desc: 'Studenten-Küche und sonniger Innenhof — Treffpunkt morgen um halb eins!',
+                },
+              ].map((spot) => (
+                <div
+                  key={spot.title}
+                  className="rounded-xl border border-[#f5efe3]/12 bg-[#1b1714] p-4 space-y-1.5"
+                >
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-base font-medium text-[#e6c589]">
+                      {spot.title}
+                    </span>
+                    <span className="font-mono text-[10px] text-[#8fd8b0] shrink-0">
+                      {spot.dist}
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text={spot.desc}
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#e6dccb] leading-relaxed"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+              <p className="text-xs text-[#9c907f]">
+                Blick nach oben zum leuchtenden Münster…
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+              >
+                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                Weiter spazieren
+              </button>
+            </div>
+          </div>
+        )}
       </motion.div>
     </div>
   );

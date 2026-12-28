@@ -754,5 +754,137 @@
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
+  },
+  "narrator::Tag 5, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.": {
+    "url": "/assets/voices/ep05/ep05_narrator_057fde155a.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Jonas — ehrlich, ist das deine leere Milchtüte im Biomüll?! Und wessen kaputter Becher liegt direkt neben meiner Kaffeekanne?": {
+    "url": "/assets/voices/ep05/ep05_mina_48d7c82610.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Hey, die Milchtüte ist nicht meine — vielleicht ist das seine aus Zimmer 206! Los, wir haben nur fünf Minuten, bevor Herr Hoffmann um Punkt 18 Uhr kommt!": {
+    "url": "/assets/voices/ep05/ep05_jonas_dc1a199436.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Ihr sortiert zusammen den Müll in der Gemeinschaftsküche.": {
+    "url": "/assets/voices/ep05/ep05_narrator_a54cde578e.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Alle vier Tonnen sind perfekt sortiert! Jetzt wischen wir noch den Tisch — was ist unser Plan?": {
+    "url": "/assets/voices/ep05/ep05_jonas_b6535cac95.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Benutze das trennbare Verb „aufräumen“ und „unsere Küche“!": {
+    "url": "/assets/voices/ep05/ep05_narrator_ec7fa5b1d3.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Guten Abend! Schauen Sie mal — jede Tonne sauber getrennt, Ihre Küche tadellos! Heute muss ich Ihren Flur wirklich loben. Schönen Abend noch!": {
+    "url": "/assets/voices/ep05/ep05_herr_hoffmann_8fecaa8163.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "mina::Genug Hausordnung für heute — du wohnst in Freiburg, um die Stadt zu erleben, nicht nur um Müll zu trennen! Die Sonne geht gleich unter: Gehen wir um halb sieben in die Altstadt!": {
+    "url": "/assets/voices/ep05/ep05_mina_3740f1dc20.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Es ist schon 18:05 Uhr — also treffen wir uns um halb sieben unten vor der Tür, oder?": {
+    "url": "/assets/voices/ep05/ep05_mina_bc1d2bc371.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Stark — du kennst „halb sieben“ schon! Die Hälfte der neuen Studierenden kommt in der ersten Woche eine Stunde zu spät! Frag jetzt noch Jonas!": {
+    "url": "/assets/voices/ep05/ep05_mina_6fc40ef621.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Gut, dass du fragst! Auf Deutsch heißt „halb sieben“ immer halb auf dem Weg zur Sieben — also 18:30 Uhr! In fünfundzwanzig Minuten! Frag Jonas auch!": {
+    "url": "/assets/voices/ep05/ep05_mina_5a04ae28eb.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Zum Glück hab ich dich gerettet. Frag jetzt noch Jonas!": {
+    "url": "/assets/voices/ep05/ep05_mina_2e3c62215b.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Lade Jonas um halb sieben mit „mitkommen“ in die Altstadt ein!": {
+    "url": "/assets/voices/ep05/ep05_narrator_e410610528.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Klar komme ich mit! Ich hole nur schnell meine Jacke — warte ab, bis du das Freiburger Münster im Abendlicht siehst!": {
+    "url": "/assets/voices/ep05/ep05_jonas_1a6792c876.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::18:35 Uhr. Ihr tretet auf das warme Kopfsteinpflaster am Augustinerplatz. Über den Dächern leuchtet der rote Turm des Freiburger Münsters im goldenen Sonnenuntergang vor dem Schwarzwald.": {
+    "url": "/assets/voices/ep05/ep05_narrator_a7dccf7d2c.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Du liest den Wegweiser auf dem Augustinerplatz.": {
+    "url": "/assets/voices/ep05/ep05_narrator_9b087f7c87.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_bergmann::Guten Abend! Verzeihen Sie — ich habe Ihr Lächeln gesehen, als Sie zu unserem Münster hochgeschaut haben. Gefällt es Ihnen in Ihren ersten Tagen hier in Freiburg?": {
+    "url": "/assets/voices/ep05/ep05_herr_bergmann_7d16807255.mp3",
+    "speaker": "herr_bergmann",
+    "voice": "de-CH-JanNeural",
+    "isPA": false
+  },
+  "herr_bergmann::Wohnen Sie neu hier in Freiburg, oder sind Sie zu Besuch?": {
+    "url": "/assets/voices/ep05/ep05_herr_bergmann_bc22433821.mp3",
+    "speaker": "herr_bergmann",
+    "voice": "de-CH-JanNeural",
+    "isPA": false
+  },
+  "herr_bergmann::Über siebenhundert Jahre alt — und man nennt ihn den schönsten Turm der Christenheit! Herzlich willkommen in unserer Stadt. Am Samstag müssen Sie unbedingt den Münstermarkt besuchen!": {
+    "url": "/assets/voices/ep05/ep05_herr_bergmann_30ac1b343c.mp3",
+    "speaker": "herr_bergmann",
+    "voice": "de-CH-JanNeural",
+    "isPA": false
+  },
+  "herr_bergmann::Das ist unser Schlossberg! Nur zwölf Minuten zu Fuß bergauf — und bei Sonnenuntergang sehen Sie über das ganze Tal bis nach Frankreich! Herzlich willkommen in Freiburg!": {
+    "url": "/assets/voices/ep05/ep05_herr_bergmann_cc23d808a0.mp3",
+    "speaker": "herr_bergmann",
+    "voice": "de-CH-JanNeural",
+    "isPA": false
+  },
+  "herr_bergmann::Haha, wie schön das klingt — sogar mit einem fröhlichen „Du“! Gehen Sie am Wochenende unbedingt auf unseren Schlossberg, dann lieben Sie Freiburg noch mehr. Herzlich willkommen!": {
+    "url": "/assets/voices/ep05/ep05_herr_bergmann_8054a7905f.mp3",
+    "speaker": "herr_bergmann",
+    "voice": "de-CH-JanNeural",
+    "isPA": false
+  },
+  "mina::Schau dich an — vor fünf Tagen hattest du noch Panik an Gleis 3, und heute plauderst du im Abendlicht am Münster mit echten Freiburgern. Fühlt sich schon ein bisschen wie Zuhause an, oder?": {
+    "url": "/assets/voices/ep05/ep05_mina_83ac174917.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
   }
 }
