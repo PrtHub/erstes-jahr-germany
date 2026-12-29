@@ -41,11 +41,21 @@ import {
   EP07_SATZBAU,
   EP07_UPGRADES,
 } from './ep07.meta';
+import {
+  EP01_TYPED,
+  EP02_TYPED,
+  EP03_TYPED,
+  EP04_TYPED,
+  EP05_TYPED,
+  EP06_TYPED,
+  EP07_TYPED,
+} from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
   PhoneMessage,
   PhrasingUpgrade,
   SatzbauChallenge,
+  TypedReplyChallenge,
 } from '../../types/game';
 
 export interface EpisodeBundle {
@@ -54,6 +64,7 @@ export interface EpisodeBundle {
   meta: EpisodeSummaryMeta;
   phoneMessages: Record<string, Omit<PhoneMessage, 'unread'>>;
   satzbau: Record<string, SatzbauChallenge>;
+  typedReplies?: Record<string, TypedReplyChallenge>;
   upgrades: Record<string, PhrasingUpgrade>;
   defaultScene: string;
   heroBackdropUrl: string;
@@ -70,6 +81,7 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     meta: SEASON_1_EPISODES[0],
     phoneMessages: EP01_PHONE_MESSAGES,
     satzbau: EP01_SATZBAU,
+    typedReplies: EP01_TYPED,
     upgrades: EP01_UPGRADES,
     defaultScene: 'hbf_platform',
     heroBackdropUrl: '/assets/scenes/hbf_tram_bridge.jpg',
@@ -85,6 +97,7 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     meta: SEASON_1_EPISODES[1],
     phoneMessages: EP02_PHONE_MESSAGES,
     satzbau: EP02_SATZBAU,
+    typedReplies: EP02_TYPED,
     upgrades: EP02_UPGRADES,
     defaultScene: 'stusie_corridor',
     heroBackdropUrl: '/assets/scenes/stusie_room.jpg',
@@ -100,6 +113,7 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     meta: SEASON_1_EPISODES[2],
     phoneMessages: EP03_PHONE_MESSAGES,
     satzbau: EP03_SATZBAU,
+    typedReplies: EP03_TYPED,
     upgrades: EP03_UPGRADES,
     defaultScene: 'sedanstrasse_morning',
     heroBackdropUrl: '/assets/scenes/baeckerei_becker.jpg',
@@ -115,6 +129,7 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     meta: SEASON_1_EPISODES[3],
     phoneMessages: EP04_PHONE_MESSAGES,
     satzbau: EP04_SATZBAU,
+    typedReplies: EP04_TYPED,
     upgrades: EP04_UPGRADES,
     defaultScene: 'rewe_pfand',
     heroBackdropUrl: '/assets/scenes/rewe_checkout.jpg',
@@ -130,6 +145,7 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     meta: SEASON_1_EPISODES[4],
     phoneMessages: EP05_PHONE_MESSAGES,
     satzbau: EP05_SATZBAU,
+    typedReplies: EP05_TYPED,
     upgrades: EP05_UPGRADES,
     defaultScene: 'stusie_kitchen',
     heroBackdropUrl: '/assets/scenes/freiburg_altstadt_sunset.jpg',
@@ -145,6 +161,7 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     meta: SEASON_1_EPISODES[5],
     phoneMessages: EP06_PHONE_MESSAGES,
     satzbau: EP06_SATZBAU,
+    typedReplies: EP06_TYPED,
     upgrades: EP06_UPGRADES,
     defaultScene: 'mensa_hall',
     heroBackdropUrl: '/assets/scenes/uni_courtyard.jpg',
@@ -160,6 +177,7 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     meta: SEASON_1_EPISODES[6],
     phoneMessages: EP07_PHONE_MESSAGES,
     satzbau: EP07_SATZBAU,
+    typedReplies: EP07_TYPED,
     upgrades: EP07_UPGRADES,
     defaultScene: 'muenstermarkt',
     heroBackdropUrl: '/assets/scenes/schlossberg_view.jpg',

@@ -1,6 +1,9 @@
 VAR player_name = "Alex"
 VAR understood_halb_sieben = true
 VAR bergmann_topic = "muenster"
+VAR duzed_hoffmann = false
+VAR noted_lamp_defect = true
+VAR rel_hoffmann = 50
 
 -> kitchen_start
 
@@ -59,14 +62,37 @@ Alle vier Tonnen sind perfekt sortiert! Jetzt wischen wir noch den Tisch — was
 # english: Use the separable verb „aufräumen“ and possessive „unsere“!
 Benutze das trennbare Verb „aufräumen“ und „unsere Küche“!
 
-# speaker: herr_hoffmann
-# mood: warm
-# register: Sie
-# kultur: +6 :: Perfekte Mülltrennung & Ordnung
-# xray: v2=muss
-# vocab: ordentlich, die_muelltrennung, loben
-# english: Good evening! Look at that — every bin cleanly sorted, your kitchen spotless! I must genuinely praise your floor today. Have a lovely evening!
-Guten Abend! Schauen Sie mal — jede Tonne sauber getrennt, Ihre Küche tadellos! Heute muss ich Ihren Flur wirklich loben. Schönen Abend noch!
+{ duzed_hoffmann:
+    # speaker: herr_hoffmann
+    # mood: stern
+    # register: Sie
+    # kultur: +3 :: Mülltrennung rettet Eindruck bei Herr Hoffmann
+    # rel: hoffmann +5
+    # xray: v2=sind;v2=bleibt
+    # vocab: ordentlich, die_muelltrennung
+    # english: Aha! You are the newcomer who used „du“ with me on Day 1… Well: today all four bins are spotless. At least you learn fast! Good evening.
+    Aha! Sie sind ja der Neuling vom ersten Tag — „nicht per Du“! Nun gut: Heute sind alle vier Tonnen sauber getrennt. Immerhin! Schönen Abend noch.
+}
+{ not duzed_hoffmann:
+    # speaker: herr_hoffmann
+    # mood: warm
+    # register: Sie
+    # kultur: +6 :: Perfekte Mülltrennung & Ordnung
+    # rel: hoffmann +10
+    # xray: v2=muss
+    # vocab: ordentlich, die_muelltrennung, loben
+    # english: Good evening! Look at that — every bin cleanly sorted, your kitchen spotless! I must genuinely praise your floor today. Have a lovely evening!
+    Guten Abend! Schauen Sie mal — jede Tonne sauber getrennt, Ihre Küche tadellos! Heute muss ich Ihren Flur wirklich loben. Schönen Abend noch!
+}
+{ not noted_lamp_defect:
+    # speaker: herr_hoffmann
+    # mood: neutral
+    # register: Sie
+    # xray: v2=steht
+    # vocab: die_lampe, das_protokoll
+    # english: By the way: your desk lamp in Room 204 is not on the handover report — please remember to report defects right away next time!
+    Übrigens: Ihre kaputte Lampe in Zimmer 204 steht nicht im Protokoll — melden Sie Mängel beim nächsten Mal bitte sofort!
+}
 
 # speaker: thought
 # register: thought
@@ -133,14 +159,22 @@ Gut, dass du fragst! Auf Deutsch heißt „halb sieben“ immer halb auf dem Weg
 # speaker: mina
 # mood: amused
 # register: du
+# kultur: -4 :: „halb sieben“ = 18:30 (nicht 19:30!)
 # upgrade: halb_sieben_time
 # vocab: halb, die_stunde, spaet
 # english: Haha, stop! By 19:30 the sun is completely gone! In German, „halb sieben“ means 18:30 — halfway TO seven! Luckily I caught you. Now invite Jonas!
-Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Zum Glück hab ich dich gerettet. Frag jetzt noch Jonas!
+Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Gut, dass ich es sage! Frag jetzt noch Jonas!
 
 -> invite_jonas_satzbau
 
 === invite_jonas_satzbau ===
+# speaker: narrator
+# register: narrator
+# type: ep05_type_time
+# vocab: mitkommen, halb
+# english: Confirm your 6:30 PM plan yourself by typing a sentence with „halb sieben“ and „mitkommen“!
+Schreib selbst auf Deutsch, dass du um halb sieben mitkommst!
+
 # speaker: narrator
 # register: narrator
 # satzbau: ep05_time_mitkommen
@@ -181,10 +215,10 @@ Du liest den Wegweiser auf dem Augustinerplatz.
 # speaker: herr_bergmann
 # mood: warm
 # register: Sie
-# xray: v2=habe;v1=Gefällt
+# xray: v2=schauen;v1=Gefällt
 # vocab: der_abend, das_muenster, wunderschoen, neu
-# english: Good evening! Forgive me — I saw your smile looking up at our cathedral. Are you enjoying your first days here in Freiburg?
-Guten Abend! Verzeihen Sie — ich habe Ihr Lächeln gesehen, als Sie zu unserem Münster hochgeschaut haben. Gefällt es Ihnen in Ihren ersten Tagen hier in Freiburg?
+# english: Good evening! You are looking up at our cathedral with such delight — that makes me very happy! Do you like Freiburg so far?
+Guten Abend! Sie schauen so begeistert zu unserem Münster hoch — das freut mich sehr! Gefällt Ihnen Freiburg?
 
 # speaker: thought
 # register: thought
@@ -238,7 +272,7 @@ Das ist unser Schlossberg! Nur zwölf Minuten zu Fuß bergauf — und bei Sonnen
 # speaker: herr_bergmann
 # mood: amused
 # register: Sie
-# kultur: +3 :: Herzlich geplaudert (kleiner Sie-Hinweis)
+# kultur: -3 :: „du“ bei einem älteren Freiburger
 # upgrade: altstadt_sie_elder
 # xray: v2=klingt;v2=lieben
 # vocab: willkommen, wunderschoen, der_schlossberg
@@ -252,10 +286,10 @@ Haha, wie schön das klingt — sogar mit einem fröhlichen „Du“! Gehen Sie 
 # mood: warm
 # register: du
 # phone_ping: jonas_ep5_mensa_teaser
-# xray: v2=hattest;v2=plauderst
+# xray: v2=plauderst;v2=fühlt
 # vocab: das_zuhause, wunderschoen, der_abend
-# english: Look at you — five days ago you panicked at Track 3, and tonight you are chatting with Freiburg locals in the sunset by the Münster. Feels a little like home already, right?
-Schau dich an — vor fünf Tagen hattest du noch Panik an Gleis 3, und heute plauderst du im Abendlicht am Münster mit echten Freiburgern. Fühlt sich schon ein bisschen wie Zuhause an, oder?
+# english: Look at you — nervous at Track 3 on Day 1, and tonight you are chatting in the sunset by the Münster with real Freiburg locals. Feels a little like home already, right?
+Schau dich an — an Tag eins noch nervös an Gleis 3, und heute plauderst du hier im Abendlicht am Münster mit echten Freiburgern. Fühlt sich schon ein bisschen wie Zuhause an, oder?
 
 # speaker: thought
 # register: thought

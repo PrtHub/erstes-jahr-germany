@@ -59,6 +59,8 @@ Na? Haben Sie die Papiere?
 # mood: neutral
 # register: Sie
 # kultur: +6 :: Respektvolles „Sie“ & ehrliches Nachfragen
+# flag: duzed_hoffmann=false
+# rel: hoffmann +8
 # xray: v2=spreche;v1=Haben
 # vocab: ankommen, langsamer, der_mietvertrag, der_ausweis
 # english: Ah, arrived just today! Alright, I will speak more slowly: Do you have your contract and your passport?
@@ -76,6 +78,8 @@ He actually softened a millimeter! Asking „langsamer, bitte?“ with polite �
 # mood: neutral
 # register: Sie
 # kultur: +6 :: Korrektes „Sie“ beim Hausmeister
+# flag: duzed_hoffmann=false
+# rel: hoffmann +10
 # vocab: ordentlich, der_mietvertrag
 # english: Very good — properly prepared! Let me check your name on the list.
 Sehr gut — ordentlich vorbereitet! Dann prüfe ich kurz Ihren Namen auf der Liste.
@@ -88,6 +92,8 @@ Sehr gut — ordentlich vorbereitet! Dann prüfe ich kurz Ihren Namen auf der Li
 # mood: stern
 # register: Sie
 # kultur: -6 :: „du“ beim Hausmeister („Nicht per Du!“)
+# flag: duzed_hoffmann=true
+# rel: hoffmann -15
 # upgrade: per_du_hoffmann
 # xray: v2=sind
 # vocab: per, der_herr
@@ -108,6 +114,12 @@ YIKES — Jonas literally warned me 3 minutes ago!! The whole hallway temperatur
     -> hoffmann_spelling
 
 === hoffmann_spelling ===
+# speaker: narrator
+# register: narrator
+# type: ep02_type_key
+# english: Type a polite formal German sentence to ask Herr Hoffmann for your key!
+Schreib selbst einen höflichen Satz an Herr Hoffmann!
+
 # speaker: herr_hoffmann
 # mood: neutral
 # register: Sie

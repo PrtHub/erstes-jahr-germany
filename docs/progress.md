@@ -301,7 +301,21 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Generated **16 new studio German neural voice clips** via `scripts/generate-voices.py` (including Frau Bauer in warm lively `de-AT-IngridNeural` — now **182 total cached neural MP3s** across Episodes 1–7 in `src/data/voiceManifest.json`).
 - Smoke-tested all 3 major Episode 7 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 25. Core Game Architecture Upgrade — Typed German Production, Cross-Episode Memory, Mid-Episode Auto-Save & A1 Audit
+- **Forgiving Typed German Production (`Selbst schreiben`)** (`src/engine/germanMatcher.ts`, `src/components/mechanics/TypedReplyModal.tsx`, `src/data/episodes/typedChallenges.ts`):
+  - Built a forgiving German evaluation engine supporting ASCII umlaut/ß typing (`ae/oe/ue/ss`), minor 1-character typo tolerance, quick on-screen **`ä ö ü ß`** buttons, open-ended keyword matching (e.g., typing your own real hobby in Ep 6!), specific Goethe A1 mistake diagnostics (catching `ich will` at the bakery, `ein Kaffee` vs. Accusative `einen Kaffee`, `nicht` vs. `keine`, `halb acht` vs. `halb sieben`, `Gramms` vs. `Gramm`), audio playback of the model sentence, and 3-tier Freeze Shield backup.
+  - Added `# type: <challengeId>` protocol to `tagParser.ts` + `App.tsx` and wired **1 active typed German reply into every playable episode (Episodes 1–7)**.
+- **Cross-Episode Character Memory & Real Stakes** (`src/store/useGameStore.ts`, `src/engine/inkRunner.ts`, `src/engine/tagParser.ts`, `src/App.tsx`):
+  - Added persisted `storyFlags` (`duzed_hoffmann`, `noted_lamp_defect`, `tried_card_bakery`, `forgot_warentrenner`, `used_pfandbon`, `used_unicard`, `bought_sausage`) and NPC `relationships` (`hoffmann`, `jonas`, `mina`, `lukas`, `frau_becker`) injected automatically into every episode's Ink variables on launch via `EpisodeRunner.injectMemory(...)`.
+  - Wired real cross-episode consequences: Herr Hoffmann remembers in Episode 5 if you *duzt* him or missed your broken lamp in Episode 2; Jonas remembers in Episode 4 if you tried tapping your card under €10 at *Bäckerei Becker*; added real Kultur penalties on cultural/grammar slips across Episodes 5–7.
+- **Mid-Episode Auto-Save & Resume** (`src/store/useGameStore.ts`, `src/App.tsx`, `src/components/TitleScreen.tsx`):
+  - Automatically persists `activeEpisodeSave` (`inkStateJson`, current beat, choices, props/modals, Euro balance, Kultur-Meter, and beat history) to `localStorage` so refreshing never loses your spot, with a crisp **`Ep 0X fortsetzen`** Resume button on the Title Screen.
+- **Strict Goethe A1 German Audit & Pure `de-DE` Cast Voices** (`ep05.ink`, `ep06.ink`, `ep07.ink`, `scripts/generate-voices.py`):
+  - Removed premature *Perfekt* / *Präteritum* / subordinate `als` clauses before Episodes 8–9 and fixed unnatural phrasing (*„Nach zwölf Minuten bergauf… steht ihr…“*).
+  - Switched Herr Bergmann (`de-DE-ConradNeural -9%`), Lukas (`de-DE-KillianNeural +6%`), and Frau Bauer (`de-DE-TanjaNeural +4%`) to 100% pure `de-DE` voices (now **192 cached neural clips** in `src/data/voiceManifest.json`).
+- Smoke-tested all 7 episodes (`ep01.ink`–`ep07.ink`) with injected cross-episode memory & typed reply checks, unit-tested all 8 `germanMatcher` diagnostic cases (8/8 PASS), and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- Continue Season 1 with **Episode 8 (*„Ich habe Fieber!“*)** at *Hausarztpraxis & Apotheke* (`sollen` advice, *Präteritum* `war / hatte`, temporal prepositions `am / um / seit`, booking a *Termin* & decoding German pharmacy dosage labels `3× täglich nach dem Essen`)!
+- Build **Episode 8 (*„Ich habe Fieber!“*)** at *Hausarztpraxis & Apotheke* — full depth with typed German reply, cross-episode callbacks, `sollen` advice, *Präteritum* `war / hatte`, temporal prepositions (`am / um / seit`), and pure-German pharmacy dosage decoding!

@@ -1,0 +1,323 @@
+import type { TypedReplyChallenge } from '../../types/game';
+
+export const EP01_TYPED: Record<string, TypedReplyChallenge> = {
+  ep01_type_slow: {
+    id: 'ep01_type_slow',
+    promptEn:
+      'Type Germany’s #1 Day-1 survival phrase yourself: ask Frau Sommer politely to speak slower! (e.g., „Entschuldigung, langsamer, bitte!“)',
+    contextDe: 'Frau Sommer spricht schnell auf Gleis 3 — du antwortest selbst auf Deutsch:',
+    placeholderDe: 'z. B. Entschuldigung, langsamer, bitte!',
+    modelAnswerDe: 'Entschuldigung, langsamer, bitte!',
+    acceptedAnswers: [
+      'Entschuldigung, langsamer, bitte!',
+      'Wie bitte? Langsamer, bitte!',
+      'Langsamer, bitte!',
+      'Bitte sprechen Sie langsamer!',
+      'Können Sie langsamer sprechen, bitte?',
+      'Können Sie bitte langsamer sprechen?',
+      'Entschuldigung, können Sie langsamer sprechen?',
+      'Entschuldigung, bitte langsamer!',
+    ],
+    requiredKeywordGroups: [['langsamer'], ['bitte', 'entschuldigung', 'sprechen']],
+    diagnostics: [
+      {
+        pattern: '\\b(kannst|sprichst|du)\\b',
+        feedbackDe:
+          'Achtung Sie vs. du! Bei einer fremden Frau am Bahnhof lieber höflich „Sie“ oder einfach „Entschuldigung, langsamer, bitte!“',
+      },
+      {
+        pattern: '\\b(slow|slower|please|sorry)\\b',
+        feedbackDe: 'Versuch es direkt auf Deutsch! Tipp: „langsamer“ + „bitte“.',
+      },
+    ],
+    grammarTip:
+      'Short, polite survival phrases like „Entschuldigung, langsamer, bitte!“ work EVERYWHERE in Germany — no complex grammar needed!',
+    freezeHints: [
+      'Start with „Entschuldigung,“ or „Wie bitte?“ and use the key word „langsamer“ (slower).',
+      'Entschuldigung, ___ , bitte!',
+      'Entschuldigung, langsamer, bitte!',
+    ],
+    kulturBonus: 6,
+  },
+};
+
+export const EP02_TYPED: Record<string, TypedReplyChallenge> = {
+  ep02_type_key: {
+    id: 'ep02_type_key',
+    promptEn:
+      'Type a polite formal German sentence to Herr Hoffmann: “Good day! I need my key, please.” (or ask “Where is Room 204, please?”)',
+    contextDe: 'Du stehst vor Herr Hoffmann im StuSie-Flur:',
+    placeholderDe: 'z. B. Guten Tag! Ich brauche meinen Schlüssel, bitte.',
+    modelAnswerDe: 'Guten Tag! Ich brauche meinen Schlüssel, bitte.',
+    acceptedAnswers: [
+      'Guten Tag! Ich brauche meinen Schlüssel, bitte.',
+      'Guten Tag, ich brauche meinen Schlüssel, bitte.',
+      'Ich brauche meinen Schlüssel, bitte.',
+      'Ich brauche den Schlüssel, bitte.',
+      'Entschuldigung, ich brauche meinen Schlüssel, bitte.',
+      'Wo ist bitte Zimmer 204?',
+      'Entschuldigung, wo ist Zimmer 204?',
+      'Guten Tag! Wo ist mein Zimmer, bitte?',
+    ],
+    requiredKeywordGroups: [
+      ['schluessel', 'zimmer'],
+      ['brauche', 'wo', 'bitte', 'haette', 'moechte'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\b(du|dein|deine|hast du|kannst du)\\b',
+        feedbackDe:
+          'Vorsicht! Herr Hoffmann besteht auf formalem „Sie“ — niemals „du“ benutzen!',
+      },
+      {
+        pattern: '\\b(key|room|need|please)\\b',
+        feedbackDe: 'Auf Deutsch! „key“ = Schlüssel, „need“ = ich brauche.',
+      },
+    ],
+    grammarTip:
+      'Masculine „der Schlüssel“ becomes Accusative „meinen Schlüssel“ (or „den Schlüssel“) after „ich brauche“!',
+    freezeHints: [
+      'Use „ich brauche“ (I need) + „meinen Schlüssel“ (my key) + „bitte“.',
+      'Guten Tag! Ich brauche meinen ___, bitte.',
+      'Guten Tag! Ich brauche meinen Schlüssel, bitte.',
+    ],
+    kulturBonus: 6,
+  },
+};
+
+export const EP03_TYPED: Record<string, TypedReplyChallenge> = {
+  ep03_type_order: {
+    id: 'ep03_type_order',
+    promptEn:
+      'Type your own polite German bakery order for Frau Becker: “I would like a pretzel and a coffee, please.” (Watch Accusative masculine „einen Kaffee“!)',
+    contextDe: 'Frau Becker lächelt an der Theke — bestell selbst auf Deutsch:',
+    placeholderDe: 'z. B. Ich hätte gern eine Brezel und einen Kaffee, bitte.',
+    modelAnswerDe: 'Ich hätte gern eine Brezel und einen Kaffee, bitte.',
+    acceptedAnswers: [
+      'Ich hätte gern eine Brezel und einen Kaffee, bitte.',
+      'Ich hätte gern eine Laugenbrezel und einen Kaffee, bitte.',
+      'Ich möchte eine Brezel und einen Kaffee, bitte.',
+      'Ich möchte gern eine Brezel und einen Kaffee, bitte.',
+      'Guten Morgen, ich hätte gern eine Brezel und einen Kaffee, bitte.',
+      'Dann nehme ich eine Brezel und einen Kaffee, bitte.',
+    ],
+    requiredKeywordGroups: [
+      ['haette', 'moechte', 'nehme'],
+      ['brezel', 'laugenbrezel', 'broetchen'],
+      ['einen kaffee'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bich will\\b',
+        feedbackDe:
+          'Nicht „Ich will“ an der Bäckerei-Theke! Das klingt zu direkt — nutze höflich „Ich hätte gern…“ oder „Ich möchte…“!',
+      },
+      {
+        pattern: '\\bein kaffee\\b',
+        feedbackDe:
+          'Fast perfekt! Aber „der Kaffee“ ist maskulin → im Akkusativ heißt es „einen Kaffee“ (nicht „ein Kaffee“)!',
+      },
+    ],
+    grammarTip:
+      '„Ich hätte gern“ + Accusative „einen Kaffee“ (der → einen) is the gold-standard polite order in every German bakery and café!',
+    freezeHints: [
+      'Open with „Ich hätte gern“ (or „Ich möchte“) — never „Ich will“!',
+      'Ich hätte gern eine Brezel und ___ Kaffee, bitte.',
+      'Ich hätte gern eine Brezel und einen Kaffee, bitte.',
+    ],
+    kulturBonus: 6,
+  },
+};
+
+export const EP04_TYPED: Record<string, TypedReplyChallenge> = {
+  ep04_type_negation: {
+    id: 'ep04_type_negation',
+    promptEn:
+      'Answer Kevin at lightning speed by typing: “No, thank you, I do not have a Payback card.” (Use „keine“, NOT „nicht“!)',
+    contextDe: 'Kevin scannt an Kasse 2 und fragt: „Sammeln Sie Payback-Punkte?“',
+    placeholderDe: 'z. B. Nein, danke, ich habe keine Payback-Karte.',
+    modelAnswerDe: 'Nein, danke, ich habe keine Payback-Karte.',
+    acceptedAnswers: [
+      'Nein, danke, ich habe keine Payback-Karte.',
+      'Nein, ich habe keine Payback-Karte.',
+      'Ich habe keine Payback-Karte.',
+      'Nein, danke, ich habe keine Karte.',
+      'Ich habe keine Karte, danke.',
+    ],
+    requiredKeywordGroups: [['habe'], ['keine'], ['karte', 'payback']],
+    diagnostics: [
+      {
+        pattern: '\\bnicht\\b',
+        feedbackDe:
+          'Achtung Negation! „Payback-Karte“ ist ein Nomen ohne Artikel — negiere es mit „keine“, NICHT mit „nicht“!',
+      },
+      {
+        pattern: '\\bkeinen\\s+(payback|karte)',
+        feedbackDe:
+          'Fast! „die Karte“ ist feminin — deshalb „keine Karte“ (nicht „keinen“)!',
+      },
+    ],
+    grammarTip:
+      'Indefinite nouns are ALWAYS negated with „kein / keine / keinen“: „Ich habe keine Payback-Karte.“ / „Ich brauche keine Tüte.“',
+    freezeHints: [
+      'Negate feminine „die Karte“ with „keine“, never „nicht“!',
+      'Nein, danke, ich habe ___ Payback-Karte.',
+      'Nein, danke, ich habe keine Payback-Karte.',
+    ],
+    kulturBonus: 6,
+  },
+};
+
+export const EP05_TYPED: Record<string, TypedReplyChallenge> = {
+  ep05_type_time: {
+    id: 'ep05_type_time',
+    promptEn:
+      'Confirm your sunset walk plan with Mina by typing: “I am coming along at 6:30 (halb sieben)!” (Separable verb „mitkommen“ splits!)',
+    contextDe: 'Mina schnappt sich ihren Schal in der Küche:',
+    placeholderDe: 'z. B. Ich komme um halb sieben mit!',
+    modelAnswerDe: 'Ich komme um halb sieben mit!',
+    acceptedAnswers: [
+      'Ich komme um halb sieben mit!',
+      'Ja, ich komme um halb sieben mit!',
+      'Klar, ich komme um halb sieben mit!',
+      'Ich komme gern um halb sieben mit!',
+      'Wir treffen uns um halb sieben.',
+      'Wir gehen um halb sieben in die Altstadt.',
+    ],
+    requiredKeywordGroups: [['halb sieben'], ['komme', 'treffen', 'gehen']],
+    diagnostics: [
+      {
+        pattern: 'halb\\s+acht|19:?30',
+        feedbackDe:
+          'Stopp! 18:30 Uhr heißt auf Deutsch „halb sieben“ (halb auf dem Weg zur Sieben!), nicht halb acht oder 19:30!',
+      },
+      {
+        pattern: '\\bmitkomme\\b',
+        feedbackDe:
+          'Fast! Im Hauptsatz trennt sich „mitkommen“: „Ich komme … mit!“ (Präfix „mit“ ans Ende!).',
+      },
+    ],
+    grammarTip:
+      'Separable verb + German clock time: „Ich komme um halb sieben (18:30) mit!“ — „komme“ in Position 2, „mit“ at the end!',
+    freezeHints: [
+      'Remember: 18:30 = „halb sieben“, and „mitkommen“ splits into „komme … mit“.',
+      'Ich komme um ___ ___!',
+      'Ich komme um halb sieben mit!',
+    ],
+    kulturBonus: 6,
+  },
+};
+
+export const EP06_TYPED: Record<string, TypedReplyChallenge> = {
+  ep06_type_hobby: {
+    id: 'ep06_type_hobby',
+    promptEn:
+      'Tell Lukas YOUR real hobby in German using „gern“ or „lieber“! (e.g., „Ich wandere gern.“, „Ich koche gern.“, „Ich trinke gern Kaffee.“, „Ich fotografiere gern.“)',
+    contextDe: 'Lukas lächelt im sonnigen Uni-Innenhof: „Was machst du in deiner Freizeit gern?“',
+    placeholderDe: 'z. B. Ich wandere gern / Ich koche gern / Ich höre gern Musik.',
+    modelAnswerDe: 'Ich wandere und fotografiere sehr gern.',
+    acceptedAnswers: [
+      'Ich wandere gern.',
+      'Ich wandere sehr gern.',
+      'Ich wandere und fotografiere sehr gern.',
+      'Ich koche gern.',
+      'Ich fotografiere gern.',
+      'Ich fahre gern Fahrrad.',
+      'Ich trinke gern Kaffee.',
+      'Ich höre gern Musik.',
+      'Ich lese gern.',
+      'Ich spiele gern Fußball.',
+      'Ich lerne gern Deutsch.',
+    ],
+    requiredKeywordGroups: [
+      ['ich'],
+      ['gern', 'gerne', 'lieber', 'liebsten'],
+      [
+        'wandere',
+        'fotografiere',
+        'koche',
+        'trinke',
+        'fahre',
+        'lese',
+        'hoere',
+        'spiele',
+        'lerne',
+        'schwimme',
+        'laufe',
+        'reisen',
+        'reise',
+        'male',
+        'singe',
+        'tanze',
+        'schlafe',
+        'esse',
+        'mache',
+        'gehe',
+      ],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bich bin\\s+(wandern|kochen|lesen|spielen|lernen)\\b',
+        feedbackDe:
+          'Fast! Im Deutschen brauchen wir kein „am/bin“ — konjugiere das Verb direkt: „Ich wandere gern.“ / „Ich koche gern.“!',
+      },
+      {
+        pattern: '\\b(like|love|hike|cook|music|read|coffee)\\b',
+        feedbackDe:
+          'Probier es direkt auf Deutsch! Nutze „Ich [Verb] gern.“ — z. B. „Ich koche gern.“ oder „Ich wandere gern.“',
+      },
+    ],
+    grammarTip:
+      'In German, you don’t need a verb for „to like doing“ — just put „gern“ right after your conjugated verb: „Ich koche gern“, „Ich wandere gern“!',
+    freezeHints: [
+      'Formula: Ich + [verb ending in -e] + gern! (e.g., wandere, koche, lese, fotografiere, trinke)',
+      'Ich ___ sehr gern.',
+      'Ich wandere und fotografiere sehr gern.',
+    ],
+    kulturBonus: 6,
+  },
+};
+
+export const EP07_TYPED: Record<string, TypedReplyChallenge> = {
+  ep07_type_cheese: {
+    id: 'ep07_type_cheese',
+    promptEn:
+      'Order fresh mountain cheese by weight yourself at Frau Bauer’s stand: “I would like 200 grams of mountain cheese, please.”',
+    contextDe: 'Frau Bauer schneidet den Bergkäse frisch vom Laib — bestell selbst:',
+    placeholderDe: 'z. B. Ich hätte gern 200 Gramm Bergkäse, bitte.',
+    modelAnswerDe: 'Ich hätte gern 200 Gramm Bergkäse, bitte.',
+    acceptedAnswers: [
+      'Ich hätte gern 200 Gramm Bergkäse, bitte.',
+      'Ich hätte gern zweihundert Gramm Bergkäse, bitte.',
+      'Ich möchte 200 Gramm Bergkäse, bitte.',
+      'Ich möchte zweihundert Gramm Bergkäse, bitte.',
+      'Ich hätte gern 200 Gramm Käse, bitte.',
+      '200 Gramm Bergkäse, bitte.',
+    ],
+    requiredKeywordGroups: [
+      ['200', 'zweihundert'],
+      ['gramm'],
+      ['bergkaese', 'kaese'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bgramms\\b',
+        feedbackDe:
+          'Kleine A1-Regel: Gewichte bleiben im Singular! Immer „200 Gramm“ (niemals „Gramms“)!',
+      },
+      {
+        pattern: '\\bich will\\b',
+        feedbackDe:
+          'Am Marktstand lieber höflich: „Ich hätte gern 200 Gramm Bergkäse, bitte.“ statt „Ich will“!',
+      },
+    ],
+    grammarTip:
+      'Weights & measures stay singular after numbers in German: „200 Gramm Bergkäse“, „ein halbes Kilo Trauben“!',
+    freezeHints: [
+      'Use „Ich hätte gern“ + „200 Gramm“ (singular!) + „Bergkäse, bitte.“',
+      'Ich hätte gern 200 ___ Bergkäse, bitte.',
+      'Ich hätte gern 200 Gramm Bergkäse, bitte.',
+    ],
+    kulturBonus: 6,
+  },
+};

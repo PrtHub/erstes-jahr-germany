@@ -41,21 +41,22 @@ Du liest den Speiseplan der Uni-Mensa Rempartstraße und wählst dein Mittagesse
     # speaker: mina
     # mood: amused
     # register: du
+    # kultur: -3 :: Gästepreis statt UniCard-Studierendenpreis
     # upgrade: mensa_guest_price
-    # xray: v2=hast;v2=sparst
+    # xray: v2=zahlst;v2=sparst
     # vocab: die_unicard, der_studierendenpreis, sparen
-    # english: Wait — you paid the guest price?! Next time definitely tap your UniCard at the Mensa register — you immediately save two fifty!
-    Moment — du hast den Gästepreis bezahlt?! Nächstes Mal legst du unbedingt deine UniCard auf — dann sparst du sofort zwei Euro fünfzig!
+    # english: Wait — you are paying the guest price?! Next time definitely tap your UniCard at the Mensa register — you immediately save two fifty!
+    Moment — du zahlst den Gästepreis?! Nächstes Mal legst du unbedingt deine UniCard auf — dann sparst du sofort zwei Euro fünfzig!
 }
 { used_unicard:
     # speaker: mina
     # mood: warm
     # register: du
     # kultur: +5 :: UniCard genutzt & Studierendenpreis gesichert
-    # xray: v2=hast;v2=schmeckt
+    # xray: v2=sparst;v2=schmeckt
     # vocab: die_unicard, der_studierendenpreis, lecker
-    # english: Nice — tapped the UniCard right away for the student price! And honestly, Freiburg Mensa food actually tastes awesome.
-    Stark — direkt die UniCard für den Studierendenpreis genutzt! Und ehrlich: In Freiburg schmeckt die Mensa richtig gut.
+    # english: Nice — using your UniCard saves money right away! And honestly, Freiburg Mensa food tastes awesome.
+    Stark — mit deiner UniCard sparst du sofort Geld! Und ehrlich: In Freiburg schmeckt die Mensa richtig gut.
 }
 
 # speaker: jonas
@@ -97,8 +98,8 @@ Perfekt! Hol dir noch einen Espresso im Mehrwegbecher — gehen wir raus in den 
 # register: du
 # xray: v2=bin;v2=isst
 # vocab: kennenlernen, studieren, die_geografie, essen
-# english: Hey! Cool to finally meet you — I am Lukas! Jonas already told me you are settling into Freiburg super fast. Look, Jonas eats his fries in thirty seconds every Friday!
-Hey! Cool, dich endlich kennenzulernen — ich bin Lukas! Jonas hat schon erzählt, dass du dich in Freiburg super schnell einlebst. Schau, Jonas isst seine Pommes jeden Freitag in dreißig Sekunden!
+# english: Hey! Cool to meet you — I am Lukas! Jonas already talks a lot about you. Look, Jonas eats his fries in thirty seconds every Friday!
+Hey! Cool, dich kennenzulernen — ich bin Lukas! Jonas spricht schon viel von dir. Schau mal, er isst seine Pommes jeden Freitag in dreißig Sekunden!
 
 # speaker: thought
 # register: thought
@@ -160,7 +161,7 @@ Haha, Kaffee in der Freiburger Sonne schlägt alles — und nächste Woche müss
 # speaker: lukas
 # mood: amused
 # register: du
-# kultur: +3 :: Locker geplaudert (kleiner Vokalwechsel-Tipp)
+# kultur: -3 :: Vokalwechsel „er isst“ (nicht „esst“)
 # upgrade: stem_change_essen
 # xray: v2=isst;v2=nimmt
 # vocab: essen, nehmen, sprechen
@@ -170,6 +171,13 @@ Haha — „Jonas isst super schnell!“ Pass auf den Vokalwechsel auf: ich esse
 -> saturday_plan
 
 === saturday_plan ===
+# speaker: narrator
+# register: narrator
+# type: ep06_type_hobby
+# vocab: das_hobby, gern
+# english: Tell Lukas YOUR own real hobby in German using „gern“!
+Schreib Lukas dein eigenes Hobby auf Deutsch mit „gern“!
+
 # speaker: lukas
 # mood: friendly
 # register: du
@@ -193,10 +201,10 @@ Sag Lukas für Samstag mit „kann … mitkommen“ zu!
 # mood: warm
 # register: du
 # phone_ping: lukas_ep6_saturday_invite
-# xray: v2=wird;v2=freue
+# xray: v2=wird;v2=ist
 # vocab: der_samstag, das_wochenende, freuen, bis
-# english: Awesome — that is going to be a legendary Saturday! I just texted you my number so we stay in touch. See you Saturday at the cathedral!
-Mega — das wird ein legendärer Samstag! Ich habe dir gerade meine Nummer geschickt. Bis Samstag am Münster!
+# english: Awesome — that is going to be a legendary Saturday! Here is my number for your phone. See you Saturday at the cathedral!
+Mega — das wird ein toller Samstag! Hier ist meine Nummer für dein Handy. Bis Samstag am Münster!
 
 # speaker: thought
 # register: thought

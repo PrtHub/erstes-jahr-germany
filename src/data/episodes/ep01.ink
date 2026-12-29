@@ -86,6 +86,12 @@ Aber natürlich! Ich zeige Ihnen gern den Weg.
 -> station_directions
 
 === station_directions ===
+# speaker: narrator
+# register: narrator
+# type: ep01_type_slow
+# english: Practice Germany's #1 survival phrase by typing it yourself!
+Schreib selbst den wichtigsten Überlebenssatz für Tag 1 in Deutschland!
+
 # speaker: frau_sommer
 # mood: warm
 # register: Sie

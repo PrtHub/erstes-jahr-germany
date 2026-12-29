@@ -26,6 +26,7 @@ import {
   type UebergabeSubmitResult,
 } from './components/mechanics/PropInspector';
 import { SatzbauModal } from './components/mechanics/SatzbauModal';
+import { TypedReplyModal } from './components/mechanics/TypedReplyModal';
 import { EpisodeAutopsy } from './components/mechanics/EpisodeAutopsy';
 import { DeutschPhone } from './components/overlays/DeutschPhone';
 import { NotizbuchDrawer } from './components/overlays/NotizbuchDrawer';
@@ -42,6 +43,7 @@ interface UndoFrame {
   beatHistory: StoryBeat[];
   activePropId: string | null;
   activeSatzbauId: string | null;
+  activeTypedId: string | null;
 }
 
 export default function App() {
@@ -58,6 +60,10 @@ export default function App() {
     pushPhoneMessage,
     addNotebookEntry,
     addPhrasingUpgrade,
+    setStoryFlag,
+    adjustRelationship,
+    saveActiveEpisode,
+    clearActiveEpisodeSave,
     markEpisodeCompleted,
     restoreSnapshotState,
   } = useGameStore();
@@ -69,6 +75,7 @@ export default function App() {
   const [snapshot, setSnapshot] = useState<InkSnapshot | null>(null);
   const [activePropId, setActivePropId] = useState<string | null>(null);
   const [activeSatzbauId, setActiveSatzbauId] = useState<string | null>(null);
+  const [activeTypedId, setActiveTypedId] = useState<string | null>(null);
 
   const activeBundle = getEpisodeBundle(currentEpisode);
 
@@ -121,9 +128,10 @@ export default function App() {
       beatHistory: [...state.beatHistory],
       activePropId,
       activeSatzbauId,
+      activeTypedId,
     });
     setUndoDepth(undoStackRef.current.length);
-  }, [activePropId, activeSatzbauId, snapshot]);
+  }, [activePropId, activeSatzbauId, activeTypedId, snapshot]);
 
   const applyBeatEffects = useCallback(
     (next: InkSnapshot, episodeNum: number) => {
@@ -188,6 +196,20 @@ export default function App() {
         setActiveSatzbauId(tags.satzbau);
       }
 
+      if (tags.typedReply && bundle.typedReplies?.[tags.typedReply]) {
+        setActiveTypedId(tags.typedReply);
+      }
+
+      if (tags.flags.length > 0) {
+        for (const f of tags.flags) {
+          setStoryFlag(f.key, f.value);
+        }
+      }
+
+      if (tags.rel) {
+        adjustRelationship(tags.rel.npcId, tags.rel.delta);
+      }
+
       if (tags.episodeComplete) {
         markEpisodeCompleted(episodeNum);
       }
@@ -199,7 +221,8 @@ export default function App() {
         beat.speakerId !== 'thought' &&
         beat.register !== 'thought' &&
         !tags.prop &&
-        !tags.satzbau;
+        !tags.satzbau &&
+        !tags.typedReply;
 
       if (
         isGermanVoiceLine &&
@@ -218,15 +241,45 @@ export default function App() {
       pushPhoneMessage,
       addNotebookEntry,
       addPhrasingUpgrade,
+      setStoryFlag,
+      adjustRelationship,
       markEpisodeCompleted,
     ]
   );
+
+  // Auto-persist mid-episode progress so page reloads never lose your spot
+  useEffect(() => {
+    const runner = runnerRef.current;
+    if (screen !== 'playing' || !runner || !snapshot) return;
+    if (snapshot.beat?.tags.episodeComplete || snapshot.isEnded) return;
+    const state = useGameStore.getState();
+    saveActiveEpisode({
+      episodeNumber: activeEpisodeRef.current,
+      day: state.day,
+      inkStateJson: runner.saveStateJson(),
+      beat: snapshot.beat,
+      choices: snapshot.choices,
+      canContinue: snapshot.canContinue,
+      isEnded: snapshot.isEnded,
+      activePropId,
+      activeSatzbauId,
+      activeTypedId,
+      euros: state.euros,
+      kulturMeter: state.kulturMeter,
+      transactions: state.transactions,
+      messages: state.messages,
+      upgrades: state.upgrades,
+      beatHistory: state.beatHistory,
+      savedAt: Date.now(),
+    });
+  }, [screen, snapshot, activePropId, activeSatzbauId, activeTypedId, saveActiveEpisode]);
 
   const launchEpisode = useCallback(
     (episodeNumber: number, carryStats = false) => {
       const bundle = getEpisodeBundle(episodeNumber);
       activeEpisodeRef.current = episodeNumber;
       pronouncer.stop();
+      clearActiveEpisodeSave();
       startEpisode(episodeNumber, {
         carryStats,
         startEuros: bundle.startingEuros,
@@ -237,17 +290,59 @@ export default function App() {
       setUndoDepth(0);
       setActivePropId(null);
       setActiveSatzbauId(null);
+      setActiveTypedId(null);
+      const state = useGameStore.getState();
       const runner = new EpisodeRunner(
         bundle.inkSource,
-        useGameStore.getState().playerName || playerName
+        state.playerName || playerName
       );
+      runner.injectMemory(state.storyFlags, state.relationships);
       runnerRef.current = runner;
       const first = runner.step();
       setSnapshot(first);
       applyBeatEffects(first, episodeNumber);
     },
-    [applyBeatEffects, playerName, startEpisode]
+    [applyBeatEffects, clearActiveEpisodeSave, playerName, startEpisode]
   );
+
+  const resumeSavedEpisode = useCallback(() => {
+    const saved = useGameStore.getState().activeEpisodeSave;
+    if (!saved) return;
+    const bundle = getEpisodeBundle(saved.episodeNumber);
+    activeEpisodeRef.current = saved.episodeNumber;
+    pronouncer.stop();
+    startEpisode(saved.episodeNumber, {
+      carryStats: false,
+      startEuros: saved.euros,
+      startKultur: saved.kulturMeter,
+      day: saved.day,
+    });
+    restoreSnapshotState({
+      euros: saved.euros,
+      kulturMeter: saved.kulturMeter,
+      transactions: saved.transactions,
+      messages: saved.messages,
+      upgrades: saved.upgrades,
+      beatHistory: saved.beatHistory,
+    });
+    undoStackRef.current = [];
+    setUndoDepth(0);
+    const runner = new EpisodeRunner(
+      bundle.inkSource,
+      useGameStore.getState().playerName || playerName
+    );
+    runner.loadStateJson(saved.inkStateJson, saved.beat);
+    runnerRef.current = runner;
+    setSnapshot({
+      beat: saved.beat,
+      choices: saved.choices,
+      canContinue: saved.canContinue,
+      isEnded: saved.isEnded,
+    });
+    setActivePropId(saved.activePropId);
+    setActiveSatzbauId(saved.activeSatzbauId);
+    setActiveTypedId(saved.activeTypedId);
+  }, [playerName, restoreSnapshotState, startEpisode]);
 
   const handleContinue = useCallback(() => {
     const runner = runnerRef.current;
@@ -305,6 +400,7 @@ export default function App() {
     });
     setActivePropId(prev.activePropId);
     setActiveSatzbauId(prev.activeSatzbauId);
+    setActiveTypedId(prev.activeTypedId);
   }, [restoreSnapshotState]);
 
   const handlePropClose = () => {
@@ -334,6 +430,7 @@ export default function App() {
     if (!runner) return;
     pushUndoFrame();
     runner.setVariable('noted_lamp_defect', result.notedLampDefect);
+    setStoryFlag('noted_lamp_defect', result.notedLampDefect);
     soundEngine.playChoice();
     setActivePropId(null);
     const next = runner.step();
@@ -346,6 +443,7 @@ export default function App() {
     if (!runner) return;
     pushUndoFrame();
     runner.setVariable('tried_card', result.triedCard);
+    setStoryFlag('tried_card_bakery', result.triedCard);
     adjustEuros(-result.totalCost, result.label, '08:28');
     soundEngine.playEuro();
     setActivePropId(null);
@@ -360,6 +458,7 @@ export default function App() {
     pushUndoFrame();
     runner.setVariable('mensa_meal', result.mealId);
     runner.setVariable('used_unicard', result.usedUniCard);
+    setStoryFlag('used_unicard', result.usedUniCard);
     adjustEuros(-result.cost, result.label, '12:34');
     soundEngine.playEuro();
     setActivePropId(null);
@@ -373,6 +472,7 @@ export default function App() {
     if (!runner) return;
     pushUndoFrame();
     runner.setVariable('bought_sausage', result.boughtSausage);
+    setStoryFlag('bought_sausage', result.boughtSausage);
     adjustEuros(-result.cost, result.label, '10:24');
     soundEngine.playEuro();
     setActivePropId(null);
@@ -400,8 +500,32 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleTypedComplete = (usedFreezeTier: number) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    const bundle = getEpisodeBundle(activeEpisodeRef.current);
+    const challenge = activeTypedId ? bundle.typedReplies?.[activeTypedId] : null;
+    if (challenge) {
+      const bonus =
+        usedFreezeTier === 0
+          ? challenge.kulturBonus
+          : Math.max(2, challenge.kulturBonus - usedFreezeTier);
+      adjustKultur(bonus, 'Selbst geschrieben');
+    }
+    setActiveTypedId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   if (screen === 'title') {
-    return <TitleScreen onPlayEpisode={(ep) => launchEpisode(ep, false)} />;
+    return (
+      <TitleScreen
+        onPlayEpisode={(ep) => launchEpisode(ep, false)}
+        onResumeSaved={resumeSavedEpisode}
+      />
+    );
   }
 
   if (screen === 'autopsy') {
@@ -415,6 +539,7 @@ export default function App() {
 
   const currentBeat = snapshot?.beat ?? null;
   const activeSatzbau = activeSatzbauId ? activeBundle.satzbau[activeSatzbauId] : null;
+  const activeTyped = activeTypedId ? activeBundle.typedReplies?.[activeTypedId] ?? null : null;
 
   return (
     <div className="relative flex h-screen flex-col justify-end overflow-hidden bg-[#110f0d]">
@@ -440,7 +565,7 @@ export default function App() {
         choices={snapshot?.choices ?? []}
         canContinue={Boolean(snapshot?.canContinue || currentBeat?.tags.episodeComplete)}
         canGoBack={undoDepth > 0}
-        keyboardDisabled={Boolean(activePropId || activeSatzbau)}
+        keyboardDisabled={Boolean(activePropId || activeSatzbau || activeTyped)}
         onContinue={handleContinue}
         onBack={handleBack}
         onChoose={handleChoose}
@@ -467,6 +592,14 @@ export default function App() {
         <SatzbauModal
           challenge={activeSatzbau}
           onComplete={handleSatzbauComplete}
+          onBack={undoDepth > 0 ? handleBack : undefined}
+        />
+      )}
+
+      {activeTyped && (
+        <TypedReplyModal
+          challenge={activeTyped}
+          onComplete={handleTypedComplete}
           onBack={undoDepth > 0 ? handleBack : undefined}
         />
       )}

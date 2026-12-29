@@ -11,6 +11,7 @@ const XRAY_LABELS: Record<XrayRule['role'], string> = {
 export function parseTags(rawTags: string[] | null | undefined): ParsedLineTags {
   const result: ParsedLineTags = {
     vocab: [],
+    flags: [],
     xray: [],
     freezeHints: [undefined, undefined, undefined],
   };
@@ -46,6 +47,30 @@ export function parseTags(rawTags: string[] | null | undefined): ParsedLineTags 
       case 'satzbau':
         result.satzbau = value;
         break;
+      case 'type':
+        result.typedReply = value;
+        break;
+      case 'flag': {
+        const eqIdx = value.indexOf('=');
+        if (eqIdx !== -1) {
+          const fk = value.slice(0, eqIdx).trim();
+          const fvRaw = value.slice(eqIdx + 1).trim();
+          const fv: boolean | string =
+            fvRaw === 'true' ? true : fvRaw === 'false' ? false : fvRaw;
+          if (fk) result.flags.push({ key: fk, value: fv });
+        }
+        break;
+      }
+      case 'rel': {
+        const parts = value.split(/\s+/).filter(Boolean);
+        if (parts.length >= 2) {
+          const delta = Number.parseInt(parts[1], 10);
+          if (!Number.isNaN(delta)) {
+            result.rel = { npcId: parts[0].trim(), delta };
+          }
+        }
+        break;
+      }
       case 'phone_ping':
         result.phonePing = value;
         break;

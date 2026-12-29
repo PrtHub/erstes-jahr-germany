@@ -94,6 +94,13 @@ Haha, das heißt einfach: Es sind dreißig Gramm mehr — sind zweihundertdreiß
 === market_stand_prop ===
 # speaker: narrator
 # register: narrator
+# type: ep07_type_cheese
+# vocab: das_gramm, der_bergkaese
+# english: Type your own cheese weight order at Frau Bauer's stand!
+Bestell deinen Bergkäse selbst am Stand auf Deutsch!
+
+# speaker: narrator
+# register: narrator
 # prop: muenstermarkt_stand
 # vocab: die_lange_rote, die_zwiebel, der_apfelmost, das_kilo
 # english: You check Frau Bauer's Black Forest market stand and pay for your Saturday picnic!
@@ -134,11 +141,12 @@ Schau dich an — schon ein echter Deutschland-Profi! Komm mit: Gehen wir hoch a
 # speaker: jonas
 # mood: amused
 # register: du
+# kultur: -4 :: Sonntagsruhe vergessen (Supermärkte sind zu!)
 # upgrade: sunday_closed_surprise
-# xray: v2=sind;v2=bleibt
+# xray: v2=sind
 # vocab: die_sonntagsruhe, geschlossen, der_sonntag
-# english: Haha, STOP! Welcome to German Sonntagsruhe: tomorrow REWE, Aldi, and Lidl are all locked shut! Good thing you just bought cheese and grapes here!
-Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi und Lidl komplett geschlossen! Gut, dass du hier gerade Bergkäse und Trauben gekauft hast!
+# english: Haha, STOP! Welcome to German Sonntagsruhe: tomorrow REWE, Aldi, and Lidl are all locked shut! Good thing we buy cheese and grapes here today!
+Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi und Lidl komplett geschlossen! Gut, dass wir heute hier Bergkäse und Trauben kaufen!
 
 -> schlossberg_panorama
 
@@ -148,8 +156,8 @@ Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi u
 # speaker: narrator
 # register: narrator
 # vocab: der_schlossberg, der_blick, die_stadt, das_wetter
-# english: 12:10 PM. Twelve minutes uphill through golden beech trees, you step onto the wooden terrace of the Schlossberg. Below you, Freiburg's terracotta roofs and the soaring red Münster spire gleam in the autumn sun.
-12:10 Uhr. Zwölf Minuten bergauf durch goldene Bäume tretet ihr auf die Holzterrasse am Schlossberg. Unter euch glänzen die roten Dächer der Altstadt und der hohe Turm des Münsters im Sonnenlicht.
+# english: 12:10 PM. After a twelve-minute walk uphill through golden trees, you stand on the wooden terrace of the Schlossberg. Below you, Freiburg's terracotta roofs and the soaring red Münster spire gleam in the autumn sun.
+12:10 Uhr. Nach zwölf Minuten bergauf durch goldene Bäume steht ihr auf der Holzterrasse am Schlossberg. Unter euch glänzen die roten Dächer der Altstadt und der hohe Turm des Münsters im Sonnenlicht.
 
 # speaker: thought
 # register: thought

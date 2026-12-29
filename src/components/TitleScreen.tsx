@@ -8,10 +8,12 @@ import { MusicControl } from './stage/MusicControl';
 
 interface TitleScreenProps {
   onPlayEpisode: (episodeNumber: number) => void;
+  onResumeSaved?: () => void;
 }
 
-export function TitleScreen({ onPlayEpisode }: TitleScreenProps) {
-  const { playerName, setPlayerName, completedEpisodes, notizbuch } = useGameStore();
+export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) {
+  const { playerName, setPlayerName, completedEpisodes, notizbuch, activeEpisodeSave } =
+    useGameStore();
   const [draftName, setDraftName] = useState(playerName);
 
   const handleLaunch = (episodeNumber: number) => {
@@ -116,6 +118,19 @@ export function TitleScreen({ onPlayEpisode }: TitleScreenProps) {
                   strokeWidth={2}
                 />
               </button>
+
+              {activeEpisodeSave && onResumeSaved && (
+                <button
+                  type="button"
+                  onClick={onResumeSaved}
+                  className="inline-flex items-center justify-center gap-2 rounded-full border border-[#d4a353]/55 bg-[#191511]/85 hover:bg-[#261f18] px-5 py-3.5 text-xs font-semibold tracking-wide text-[#e6c589] transition cursor-pointer"
+                >
+                  <span>
+                    Ep 0{activeEpisodeSave.episodeNumber} fortsetzen (Tag {activeEpisodeSave.day})
+                  </span>
+                  <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
+                </button>
+              )}
             </div>
           </motion.div>
         </div>

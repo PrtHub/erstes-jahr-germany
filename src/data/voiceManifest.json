@@ -35,6 +35,12 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
+  "narrator::Schreib selbst den wichtigsten Überlebenssatz für Tag 1 in Deutschland!": {
+    "url": "/assets/voices/ep01/ep01_narrator_6ca295cdfa.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
   "frau_sommer::Die Straßenbahn ist oben auf der Stadtbahnbrücke. Nehmen Sie dort links den Aufzug — mit zwei Koffern ist das viel leichter!": {
     "url": "/assets/voices/ep01/ep01_frau_sommer_f17970464d.mp3",
     "speaker": "frau_sommer",
@@ -299,6 +305,12 @@
     "voice": "de-DE-ConradNeural",
     "isPA": false
   },
+  "narrator::Schreib selbst einen höflichen Satz an Herr Hoffmann!": {
+    "url": "/assets/voices/ep02/ep02_narrator_4f2e204db6.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
   "herr_hoffmann::Alles da. Kurz für das Schild am Briefkasten: Sie heißen {player_name} — woher kommen Sie und was studieren Sie in Freiburg?": {
     "url": "/assets/voices/ep02/ep02_herr_hoffmann_57fb649d0a.mp3",
     "speaker": "herr_hoffmann",
@@ -509,6 +521,12 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
+  "narrator::Schreib deine höfliche Bestellung an Frau Becker selbst!": {
+    "url": "/assets/voices/ep03/ep03_narrator_a6a2d460d4.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
   "frau_becker::Wunderbar! Die Brezeln kommen gerade warm aus dem Ofen — super lecker!": {
     "url": "/assets/voices/ep03/ep03_frau_becker_4d86ef482e.mp3",
     "speaker": "frau_becker",
@@ -665,6 +683,12 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
+  "narrator::Antworte Kevin selbst auf Deutsch mit „keine“!": {
+    "url": "/assets/voices/ep04/ep04_narrator_6e51072e72.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
   "kevin::Alles klar, kein Problem! Haben Sie noch etwas — vielleicht einen Pfandbon?": {
     "url": "/assets/voices/ep04/ep04_kevin_e2ce9b0aa7.mp3",
     "speaker": "kevin",
@@ -679,6 +703,12 @@
   },
   "jonas::Psst — dein Pfandbon steckt noch in deiner Jackentasche! Heb ihn fürs nächste Mal auf, der bleibt hier gültig.": {
     "url": "/assets/voices/ep04/ep04_jonas_8099ecf461.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Haha, keine Sorge — hier bei REWE geht Karte auch unter zehn Euro, nicht wie bei Frau Becker!": {
+    "url": "/assets/voices/ep04/ep04_jonas_92b52aabfe.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -791,8 +821,20 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
+  "herr_hoffmann::Aha! Sie sind ja der Neuling vom ersten Tag — „nicht per Du“! Nun gut: Heute sind alle vier Tonnen sauber getrennt. Immerhin! Schönen Abend noch.": {
+    "url": "/assets/voices/ep05/ep05_herr_hoffmann_c224bc33f9.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
   "herr_hoffmann::Guten Abend! Schauen Sie mal — jede Tonne sauber getrennt, Ihre Küche tadellos! Heute muss ich Ihren Flur wirklich loben. Schönen Abend noch!": {
     "url": "/assets/voices/ep05/ep05_herr_hoffmann_8fecaa8163.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Übrigens: Ihre kaputte Lampe in Zimmer 204 steht nicht im Protokoll — melden Sie Mängel beim nächsten Mal bitte sofort!": {
+    "url": "/assets/voices/ep05/ep05_herr_hoffmann_7394b48c16.mp3",
     "speaker": "herr_hoffmann",
     "voice": "de-DE-ConradNeural",
     "isPA": false
@@ -821,9 +863,15 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "mina::Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Zum Glück hab ich dich gerettet. Frag jetzt noch Jonas!": {
-    "url": "/assets/voices/ep05/ep05_mina_2e3c62215b.mp3",
+  "mina::Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Gut, dass ich es sage! Frag jetzt noch Jonas!": {
+    "url": "/assets/voices/ep05/ep05_mina_ae9c1c0dad.mp3",
     "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Schreib selbst auf Deutsch, dass du um halb sieben mitkommst!": {
+    "url": "/assets/voices/ep05/ep05_narrator_bbbee2161a.mp3",
+    "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
@@ -851,38 +899,38 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "herr_bergmann::Guten Abend! Verzeihen Sie — ich habe Ihr Lächeln gesehen, als Sie zu unserem Münster hochgeschaut haben. Gefällt es Ihnen in Ihren ersten Tagen hier in Freiburg?": {
-    "url": "/assets/voices/ep05/ep05_herr_bergmann_7d16807255.mp3",
+  "herr_bergmann::Guten Abend! Sie schauen so begeistert zu unserem Münster hoch — das freut mich sehr! Gefällt Ihnen Freiburg?": {
+    "url": "/assets/voices/ep05/ep05_herr_bergmann_c6f2c6effa.mp3",
     "speaker": "herr_bergmann",
-    "voice": "de-CH-JanNeural",
+    "voice": "de-DE-ConradNeural",
     "isPA": false
   },
   "herr_bergmann::Wohnen Sie neu hier in Freiburg, oder sind Sie zu Besuch?": {
     "url": "/assets/voices/ep05/ep05_herr_bergmann_bc22433821.mp3",
     "speaker": "herr_bergmann",
-    "voice": "de-CH-JanNeural",
+    "voice": "de-DE-ConradNeural",
     "isPA": false
   },
   "herr_bergmann::Über siebenhundert Jahre alt — und man nennt ihn den schönsten Turm der Christenheit! Herzlich willkommen in unserer Stadt. Am Samstag müssen Sie unbedingt den Münstermarkt besuchen!": {
     "url": "/assets/voices/ep05/ep05_herr_bergmann_30ac1b343c.mp3",
     "speaker": "herr_bergmann",
-    "voice": "de-CH-JanNeural",
+    "voice": "de-DE-ConradNeural",
     "isPA": false
   },
   "herr_bergmann::Das ist unser Schlossberg! Nur zwölf Minuten zu Fuß bergauf — und bei Sonnenuntergang sehen Sie über das ganze Tal bis nach Frankreich! Herzlich willkommen in Freiburg!": {
     "url": "/assets/voices/ep05/ep05_herr_bergmann_cc23d808a0.mp3",
     "speaker": "herr_bergmann",
-    "voice": "de-CH-JanNeural",
+    "voice": "de-DE-ConradNeural",
     "isPA": false
   },
   "herr_bergmann::Haha, wie schön das klingt — sogar mit einem fröhlichen „Du“! Gehen Sie am Wochenende unbedingt auf unseren Schlossberg, dann lieben Sie Freiburg noch mehr. Herzlich willkommen!": {
     "url": "/assets/voices/ep05/ep05_herr_bergmann_8054a7905f.mp3",
     "speaker": "herr_bergmann",
-    "voice": "de-CH-JanNeural",
+    "voice": "de-DE-ConradNeural",
     "isPA": false
   },
-  "mina::Schau dich an — vor fünf Tagen hattest du noch Panik an Gleis 3, und heute plauderst du im Abendlicht am Münster mit echten Freiburgern. Fühlt sich schon ein bisschen wie Zuhause an, oder?": {
-    "url": "/assets/voices/ep05/ep05_mina_83ac174917.mp3",
+  "mina::Schau dich an — an Tag eins noch nervös an Gleis 3, und heute plauderst du hier im Abendlicht am Münster mit echten Freiburgern. Fühlt sich schon ein bisschen wie Zuhause an, oder?": {
+    "url": "/assets/voices/ep05/ep05_mina_a833a603a6.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -905,14 +953,14 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "mina::Moment — du hast den Gästepreis bezahlt?! Nächstes Mal legst du unbedingt deine UniCard auf — dann sparst du sofort zwei Euro fünfzig!": {
-    "url": "/assets/voices/ep06/ep06_mina_3553598159.mp3",
+  "mina::Moment — du zahlst den Gästepreis?! Nächstes Mal legst du unbedingt deine UniCard auf — dann sparst du sofort zwei Euro fünfzig!": {
+    "url": "/assets/voices/ep06/ep06_mina_ce69c325ae.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "mina::Stark — direkt die UniCard für den Studierendenpreis genutzt! Und ehrlich: In Freiburg schmeckt die Mensa richtig gut.": {
-    "url": "/assets/voices/ep06/ep06_mina_18c7b9d8ef.mp3",
+  "mina::Stark — mit deiner UniCard sparst du sofort Geld! Und ehrlich: In Freiburg schmeckt die Mensa richtig gut.": {
+    "url": "/assets/voices/ep06/ep06_mina_42260d8bfb.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -941,10 +989,10 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "lukas::Hey! Cool, dich endlich kennenzulernen — ich bin Lukas! Jonas hat schon erzählt, dass du dich in Freiburg super schnell einlebst. Schau, Jonas isst seine Pommes jeden Freitag in dreißig Sekunden!": {
-    "url": "/assets/voices/ep06/ep06_lukas_52da6f8eed.mp3",
+  "lukas::Hey! Cool, dich kennenzulernen — ich bin Lukas! Jonas spricht schon viel von dir. Schau mal, er isst seine Pommes jeden Freitag in dreißig Sekunden!": {
+    "url": "/assets/voices/ep06/ep06_lukas_f1a379743c.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
     "isPA": false
   },
   "narrator::Du schaust auf das Schwarze Brett am Uni-Innenhof.": {
@@ -956,31 +1004,37 @@
   "lukas::Und erzähl mal — was machst du in deiner Freizeit gern? Ich fahre gern Fahrrad und wandere am liebsten im Schwarzwald!": {
     "url": "/assets/voices/ep06/ep06_lukas_fb2502839c.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
     "isPA": false
   },
   "lukas::Oh, das passt zu hundert Prozent nach Freiburg! Vom Campus aus kannst du in fünfzehn Minuten direkt in den Wald laufen!": {
     "url": "/assets/voices/ep06/ep06_lukas_ceffe05797.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
     "isPA": false
   },
   "lukas::Haha, Kaffee in der Freiburger Sonne schlägt alles — und nächste Woche müssen wir unbedingt zusammen in eurer Wohnheimküche kochen!": {
     "url": "/assets/voices/ep06/ep06_lukas_ec8f4d3a22.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
     "isPA": false
   },
   "lukas::Haha — „Jonas isst super schnell!“ Pass auf den Vokalwechsel auf: ich esse, er isst! Und Jonas nimmt jedes Mal auch zwei Desserts!": {
     "url": "/assets/voices/ep06/ep06_lukas_87a05c226e.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "narrator::Schreib Lukas dein eigenes Hobby auf Deutsch mit „gern“!": {
+    "url": "/assets/voices/ep06/ep06_narrator_4a53a05452.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
   "lukas::Hör mal — am Samstag um zehn Uhr wollen Mina, Jonas und ich über den Münstermarkt bummeln und danach auf den Schlossberg wandern. Hast du Zeit, oder musst du lernen?": {
     "url": "/assets/voices/ep06/ep06_lukas_0ec81f9529.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
     "isPA": false
   },
   "narrator::Sag Lukas für Samstag mit „kann … mitkommen“ zu!": {
@@ -989,10 +1043,10 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "lukas::Mega — das wird ein legendärer Samstag! Ich habe dir gerade meine Nummer geschickt. Bis Samstag am Münster!": {
-    "url": "/assets/voices/ep06/ep06_lukas_0fc2f3eb06.mp3",
+  "lukas::Mega — das wird ein toller Samstag! Hier ist meine Nummer für dein Handy. Bis Samstag am Münster!": {
+    "url": "/assets/voices/ep06/ep06_lukas_0729fe54ff.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
     "isPA": false
   },
   "narrator::Tag 8, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.": {
@@ -1004,7 +1058,7 @@
   "frau_bauer::Guten Morgen! Probieren Sie mal! Dieser Bergkäse kommt ganz frisch aus dem Schwarzwald — wunderbar würzig!": {
     "url": "/assets/voices/ep07/ep07_frau_bauer_f752710528.mp3",
     "speaker": "frau_bauer",
-    "voice": "de-AT-IngridNeural",
+    "voice": "de-DE-TanjaNeural",
     "isPA": false
   },
   "narrator::Bestell zweihundert Gramm Bergkäse und ein halbes Kilo Trauben!": {
@@ -1016,25 +1070,31 @@
   "frau_bauer::Hoppla, das sind zweihundertdreißig Gramm geworden — darf's ein bisschen mehr sein?": {
     "url": "/assets/voices/ep07/ep07_frau_bauer_53844a0c0d.mp3",
     "speaker": "frau_bauer",
-    "voice": "de-AT-IngridNeural",
+    "voice": "de-DE-TanjaNeural",
     "isPA": false
   },
   "frau_bauer::Wunderbar — oben auf dem Schlossberg schmeckt er doppelt so gut! Schauen Sie noch auf die Tafel für Ihr Picknick!": {
     "url": "/assets/voices/ep07/ep07_frau_bauer_f9ecac3c5e.mp3",
     "speaker": "frau_bauer",
-    "voice": "de-AT-IngridNeural",
+    "voice": "de-DE-TanjaNeural",
     "isPA": false
   },
   "frau_bauer::Aber gern, ich kenne das Studentenbudget! Ich schneide es genau auf zweihundert Gramm — schauen Sie noch auf die Preise!": {
     "url": "/assets/voices/ep07/ep07_frau_bauer_bef776c219.mp3",
     "speaker": "frau_bauer",
-    "voice": "de-AT-IngridNeural",
+    "voice": "de-DE-TanjaNeural",
     "isPA": false
   },
   "frau_bauer::Haha, das heißt einfach: Es sind dreißig Gramm mehr — sind zweihundertdreißig Gramm in Ordnung? Schauen Sie noch auf die Tafel für Ihr Picknick!": {
     "url": "/assets/voices/ep07/ep07_frau_bauer_0684644d6d.mp3",
     "speaker": "frau_bauer",
-    "voice": "de-AT-IngridNeural",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::Bestell deinen Bergkäse selbst am Stand auf Deutsch!": {
+    "url": "/assets/voices/ep07/ep07_narrator_3248c7b690.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
   "narrator::Du wählst dein Picknick am Stand auf dem Münstermarkt.": {
@@ -1055,14 +1115,14 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi und Lidl komplett geschlossen! Gut, dass du hier gerade Bergkäse und Trauben gekauft hast!": {
-    "url": "/assets/voices/ep07/ep07_jonas_6242960797.mp3",
+  "jonas::Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi und Lidl komplett geschlossen! Gut, dass wir heute hier Bergkäse und Trauben kaufen!": {
+    "url": "/assets/voices/ep07/ep07_jonas_8a658ce6d0.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
   },
-  "narrator::12:10 Uhr. Zwölf Minuten bergauf durch goldene Bäume tretet ihr auf die Holzterrasse am Schlossberg. Unter euch glänzen die roten Dächer der Altstadt und der hohe Turm des Münsters im Sonnenlicht.": {
-    "url": "/assets/voices/ep07/ep07_narrator_8c49af243c.mp3",
+  "narrator::12:10 Uhr. Nach zwölf Minuten bergauf durch goldene Bäume steht ihr auf der Holzterrasse am Schlossberg. Unter euch glänzen die roten Dächer der Altstadt und der hohe Turm des Münsters im Sonnenlicht.": {
+    "url": "/assets/voices/ep07/ep07_narrator_c6f7594fc7.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -1076,7 +1136,7 @@
   "lukas::Unglaubliche Aussicht, oder?! Moment — merkst du, wie kühl und windig es hier oben plötzlich wird? Ich schaue kurz auf den Wetterbericht!": {
     "url": "/assets/voices/ep07/ep07_lukas_08a24607ff.mp3",
     "speaker": "lukas",
-    "voice": "de-AT-JonasNeural",
+    "voice": "de-DE-KillianNeural",
     "isPA": false
   },
   "narrator::Du liest mit Lukas den Wetterbericht für Freiburg.": {

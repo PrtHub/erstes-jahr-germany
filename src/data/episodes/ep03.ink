@@ -93,6 +93,8 @@ Und? Haben Sie schon gewählt? Was darf's heute sein?
 # mood: warm
 # register: Sie
 # kultur: +6 :: Höfliches „Ich hätte gern“ + Akkusativ
+# flag: blunt_bakery=false
+# rel: frau_becker +8
 # vocab: haette, einen_acc
 # english: Very gladly — a coffee to go coming right up! Just one moment…
 Sehr gern — einen Kaffee zum Mitnehmen mache ich sofort! Einen kleinen Moment…
@@ -115,6 +117,8 @@ Haha, das heißt einfach: „Was möchten Sie?“ Schön, dass Sie fragen! Ein K
 # mood: confused
 # register: Sie
 # kultur: -4 :: „Ich will“ klingt an der Theke zu direkt
+# flag: blunt_bakery=true
+# rel: frau_becker -8
 # upgrade: blunt_ich_will
 # vocab: wollen, haette
 # english: Oh — „Ich hätte gern“ sounds much nicer, young friend! Let me check the croissants for you…
@@ -145,6 +149,13 @@ REAL GERMANY CURVEBALL! „Leider gerade aus“ = just sold out! No memorized sc
 # vocab: dann, nehmen, die_brezel
 # english: Pivot smoothly and order a pretzel and a coffee instead!
 Bestell stattdessen höflich eine Brezel und einen Kaffee!
+
+# speaker: narrator
+# register: narrator
+# type: ep03_type_order
+# vocab: haette, die_brezel, einen_acc
+# english: Type your polite bakery order yourself — watch out for „einen Kaffee“!
+Schreib deine höfliche Bestellung an Frau Becker selbst!
 
 # speaker: frau_becker
 # mood: warm

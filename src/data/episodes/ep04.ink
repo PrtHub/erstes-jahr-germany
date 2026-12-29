@@ -3,6 +3,7 @@ VAR pfand_credit = false
 VAR used_pfandbon = false
 VAR bought_bag = false
 VAR paid_by_card = true
+VAR tried_card_bakery = false
 
 -> rewe_arrival
 
@@ -123,6 +124,7 @@ Das ist der heilige Warentrenner! Den legst du immer hinter deine Sachen, damit 
 # mood: confused
 # register: du
 # kultur: -4 :: Warentrenner vergessen
+# flag: forgot_warentrenner=true
 # upgrade: warentrenner_rule
 # vocab: der_warentrenner
 # english: Whoa, quick! She just slammed the red divider bar down herself — always put the Warentrenner behind your groceries in Germany!
@@ -150,6 +152,13 @@ BEEP! BEEP! BEEP! Kevin is scanning items at 40 miles an hour! And remember the 
 # english: Answer Kevin cleanly with „keine“ (not „nicht“)!
 Antworte Kevin höflich mit „keine“!
 
+# speaker: narrator
+# register: narrator
+# type: ep04_type_negation
+# vocab: kein, die_karte
+# english: Type your negation reply to Kevin yourself („keine“, NOT „nicht“)!
+Antworte Kevin selbst auf Deutsch mit „keine“!
+
 # speaker: kevin
 # mood: friendly
 # register: Sie
@@ -173,6 +182,7 @@ Alles klar, kein Problem! Haben Sie noch etwas — vielleicht einen Pfandbon?
 # mood: warm
 # register: Sie
 # kultur: +6 :: Pfandbon + Akkusativ „einen Pfandbon“
+# flag: used_pfandbon=true
 # xray: v2=ziehe;sep=ab
 # vocab: der_pfandbon, abziehen
 # english: Super, I will deduct the 58 cents right away!
@@ -184,6 +194,8 @@ Super, die achtundfünfzig Cent ziehe ich sofort ab!
 # speaker: jonas
 # mood: amused
 # register: du
+# kultur: -3 :: Pfandbon in der Tasche vergessen
+# flag: used_pfandbon=false
 # upgrade: pfandbon_vergessen
 # vocab: der_pfandbon, vergessen
 # english: Psst — your Pfandbon is still in your jacket pocket! Keep it for next time, it stays valid at this REWE.
@@ -192,6 +204,15 @@ Psst — dein Pfandbon steckt noch in deiner Jackentasche! Heb ihn fürs nächst
 -> bag_and_payment
 
 === bag_and_payment ===
+{ tried_card_bakery:
+    # speaker: jonas
+    # mood: amused
+    # register: du
+    # xray: v2=geht
+    # vocab: die_kartenzahlung, zehn
+    # english: Haha, don't worry — here at REWE card works under ten Euros too, unlike at Frau Becker's bakery!
+    Haha, keine Sorge — hier bei REWE geht Karte auch unter zehn Euro, nicht wie bei Frau Becker!
+}
 # speaker: kevin
 # mood: neutral
 # register: Sie

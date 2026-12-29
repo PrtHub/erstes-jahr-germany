@@ -1,6 +1,7 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type {
+  ActiveEpisodeSave,
   BankTransaction,
   NotebookEntry,
   PhoneMessage,
@@ -36,6 +37,9 @@ interface GameStoreState {
   messages: PhoneMessage[];
   notizbuch: NotebookEntry[];
   wordMastery: Record<string, WordMastery>;
+  storyFlags: Record<string, boolean | string>;
+  relationships: Record<string, number>;
+  activeEpisodeSave: ActiveEpisodeSave | null;
   upgrades: PhrasingUpgrade[];
   completedEpisodes: number[];
   settings: GameSettings;
@@ -58,6 +62,10 @@ interface GameStoreState {
   markAllMessagesRead: () => void;
   addNotebookEntry: (entry: NotebookEntry) => void;
   recordWordReview: (wordId: string, correct: boolean) => void;
+  setStoryFlag: (key: string, value: boolean | string) => void;
+  adjustRelationship: (npcId: string, delta: number) => void;
+  saveActiveEpisode: (save: ActiveEpisodeSave) => void;
+  clearActiveEpisodeSave: () => void;
   addPhrasingUpgrade: (upgrade: PhrasingUpgrade) => void;
   markEpisodeCompleted: (episodeNumber: number) => void;
   toggleSetting: (
@@ -123,6 +131,15 @@ export const useGameStore = create<GameStoreState>()(
       messages: INITIAL_MESSAGES,
       notizbuch: [],
       wordMastery: {},
+      storyFlags: {},
+      relationships: {
+        hoffmann: 50,
+        jonas: 55,
+        mina: 55,
+        lukas: 50,
+        frau_becker: 50,
+      },
+      activeEpisodeSave: null,
       upgrades: [],
       completedEpisodes: [],
       settings: {
@@ -262,6 +279,26 @@ export const useGameStore = create<GameStoreState>()(
           };
         }),
 
+      setStoryFlag: (key, value) =>
+        set((state) => ({
+          storyFlags: { ...state.storyFlags, [key]: value },
+        })),
+
+      adjustRelationship: (npcId, delta) =>
+        set((state) => {
+          const prev = state.relationships[npcId] ?? 50;
+          return {
+            relationships: {
+              ...state.relationships,
+              [npcId]: Math.max(0, Math.min(100, prev + delta)),
+            },
+          };
+        }),
+
+      saveActiveEpisode: (save) => set({ activeEpisodeSave: save }),
+
+      clearActiveEpisodeSave: () => set({ activeEpisodeSave: null }),
+
       addPhrasingUpgrade: (upgrade) => {
         const exists = get().upgrades.some((u) => u.id === upgrade.id);
         if (exists) return;
@@ -275,6 +312,10 @@ export const useGameStore = create<GameStoreState>()(
           completedEpisodes: state.completedEpisodes.includes(episodeNumber)
             ? state.completedEpisodes
             : [...state.completedEpisodes, episodeNumber],
+          activeEpisodeSave:
+            state.activeEpisodeSave?.episodeNumber === episodeNumber
+              ? null
+              : state.activeEpisodeSave,
         })),
 
       toggleSetting: (key) =>
@@ -349,6 +390,15 @@ export const useGameStore = create<GameStoreState>()(
           messages: INITIAL_MESSAGES,
           notizbuch: [],
           wordMastery: {},
+          storyFlags: {},
+          relationships: {
+            hoffmann: 50,
+            jonas: 55,
+            mina: 55,
+            lukas: 50,
+            frau_becker: 50,
+          },
+          activeEpisodeSave: null,
           upgrades: [],
           completedEpisodes: [],
         }),
@@ -360,6 +410,9 @@ export const useGameStore = create<GameStoreState>()(
         completedEpisodes: state.completedEpisodes,
         notizbuch: state.notizbuch,
         wordMastery: state.wordMastery,
+        storyFlags: state.storyFlags,
+        relationships: state.relationships,
+        activeEpisodeSave: state.activeEpisodeSave,
         settings: state.settings,
       }),
     }

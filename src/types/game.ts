@@ -110,6 +110,7 @@ export interface ParsedLineTags {
   register?: Register;
   prop?: string;
   satzbau?: string;
+  typedReply?: string;
   phonePing?: string;
   euro?: number;
   euroLabel?: string;
@@ -117,6 +118,8 @@ export interface ParsedLineTags {
   kulturReason?: string;
   vocab: string[];
   upgrade?: string;
+  flags: Array<{ key: string; value: boolean | string }>;
+  rel?: { npcId: string; delta: number };
   xray: XrayRule[];
   freezeHints: [string?, string?, string?];
   episodeComplete?: boolean;
@@ -151,6 +154,51 @@ export interface SatzbauChallenge {
   grammarTip: string;
   freezeHints: [string, string, string];
   kulturBonus: number;
+}
+
+export interface TypedDiagnosticRule {
+  /** Regex pattern tested against normalized user input */
+  pattern: string;
+  /** Helpful A1 German explanation when this mistake is detected */
+  feedbackDe: string;
+}
+
+export interface TypedReplyChallenge {
+  id: string;
+  promptEn: string;
+  contextDe: string;
+  placeholderDe: string;
+  /** Exact ideal model sentence shown on success & Tier 3 Freeze Shield */
+  modelAnswerDe: string;
+  /** Full accepted variants (normalized automatically: umlauts ae/oe/ue, ss/ß, case, punctuation) */
+  acceptedAnswers: string[];
+  /** Optional flexible keyword groups: every inner group must match at least one word (for open-ended answers like hobbies!) */
+  requiredKeywordGroups?: string[][];
+  /** Optional specific A1 mistake detectors (e.g., „ich will“ vs „ich hätte gern“, „nicht“ vs „keine“) */
+  diagnostics?: TypedDiagnosticRule[];
+  grammarTip: string;
+  freezeHints: [string, string, string];
+  kulturBonus: number;
+}
+
+export interface ActiveEpisodeSave {
+  episodeNumber: number;
+  day: number;
+  inkStateJson: string;
+  beat: StoryBeat | null;
+  choices: StoryChoice[];
+  canContinue: boolean;
+  isEnded: boolean;
+  activePropId: string | null;
+  activeSatzbauId: string | null;
+  activeTypedId: string | null;
+  euros: number;
+  kulturMeter: number;
+  transactions: BankTransaction[];
+  messages: PhoneMessage[];
+  upgrades: PhrasingUpgrade[];
+  beatHistory: StoryBeat[];
+  savedAt: number;
 }
 
 export interface PropDefinition {

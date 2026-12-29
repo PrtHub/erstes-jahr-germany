@@ -32,6 +32,27 @@ export class EpisodeRunner {
     }
   }
 
+  /**
+   * Injects persisted cross-episode story flags and NPC relationship scores into
+   * any matching VAR declarations inside the current episode's Ink script.
+   */
+  injectMemory(
+    flags: Record<string, boolean | string>,
+    relationships: Record<string, number>
+  ): void {
+    for (const [key, val] of Object.entries(flags)) {
+      if (this.story.variablesState.$(key) !== undefined) {
+        this.setVariable(key, val);
+      }
+    }
+    for (const [npcId, score] of Object.entries(relationships)) {
+      const varName = `rel_${npcId}`;
+      if (this.story.variablesState.$(varName) !== undefined) {
+        this.setVariable(varName, score);
+      }
+    }
+  }
+
   getVariable<T = unknown>(name: string): T | undefined {
     return this.story.variablesState[name] as T | undefined;
   }
