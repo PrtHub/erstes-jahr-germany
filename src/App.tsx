@@ -20,6 +20,7 @@ import { DialogueBox } from './components/dialogue/DialogueBox';
 import {
   PropInspector,
   type BakeryCheckoutResult,
+  type MensaOrderResult,
   type TicketPurchaseResult,
   type UebergabeSubmitResult,
 } from './components/mechanics/PropInspector';
@@ -352,6 +353,20 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleMensaSelect = (result: MensaOrderResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('mensa_meal', result.mealId);
+    runner.setVariable('used_unicard', result.usedUniCard);
+    adjustEuros(-result.cost, result.label, '12:34');
+    soundEngine.playEuro();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -429,6 +444,7 @@ export default function App() {
           onTicketSelect={handleTicketSelect}
           onUebergabeSubmit={handleUebergabeSubmit}
           onBakeryPay={handleBakeryPay}
+          onMensaSelect={handleMensaSelect}
         />
       )}
 

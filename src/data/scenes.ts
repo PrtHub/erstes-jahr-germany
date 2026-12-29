@@ -97,4 +97,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/freiburg_altstadt_sunset.jpg',
     defaultLighting: 'dusk_warm',
   },
+  mensa_hall: {
+    id: 'mensa_hall',
+    title: 'Uni-Mensa Rempartstraße',
+    subtitle: 'Tag 6 · 12:30 Uhr',
+    locationDe: 'Speisesaal & Ausgabe',
+    backdropUrl: '/assets/scenes/mensa_hall.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
+  uni_courtyard: {
+    id: 'uni_courtyard',
+    title: 'Uni-Innenhof · Kollegiengebäude',
+    subtitle: 'Tag 6 · 13:15 Uhr',
+    locationDe: 'Kaffeepause im Innenhof',
+    backdropUrl: '/assets/scenes/uni_courtyard.jpg',
+    defaultLighting: 'morning_gold',
+  },
 };

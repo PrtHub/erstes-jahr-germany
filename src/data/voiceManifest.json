@@ -886,5 +886,113 @@
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
+  },
+  "narrator::Tag 6, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.": {
+    "url": "/assets/voices/ep06/ep06_narrator_8550a57001.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Hey! Bock auf echtes badisches Essen? Heute gibt es Käsespätzle! Mina nimmt immer das vegane Linsencurry — und ich esse viel zu viele Pommes. Schau zuerst auf den Speiseplan!": {
+    "url": "/assets/voices/ep06/ep06_jonas_5faaf8183d.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Du liest den Speiseplan der Uni-Mensa Rempartstraße und wählst dein Mittagessen.": {
+    "url": "/assets/voices/ep06/ep06_narrator_e2eaa317fb.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Moment — du hast den Gästepreis bezahlt?! Nächstes Mal legst du unbedingt deine UniCard auf — dann sparst du sofort zwei Euro fünfzig!": {
+    "url": "/assets/voices/ep06/ep06_mina_3553598159.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Stark — direkt die UniCard für den Studierendenpreis genutzt! Und ehrlich: In Freiburg schmeckt die Mensa richtig gut.": {
+    "url": "/assets/voices/ep06/ep06_mina_18c7b9d8ef.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Also, bevor wir die Tabletts holen — sag mal auf gutem Deutsch, was du heute essen möchtest!": {
+    "url": "/assets/voices/ep06/ep06_jonas_f926d52f08.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Bilde einen Satz mit dem Modalverb „möchte“ und „essen“ am Ende!": {
+    "url": "/assets/voices/ep06/ep06_narrator_8c21cbc07a.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Perfekt! Hol dir noch einen Espresso im Mehrwegbecher — gehen wir raus in den sonnigen Innenhof! Mein Kumpel Lukas aus der Geografie sitzt dort schon in der Sonne.": {
+    "url": "/assets/voices/ep06/ep06_mina_461a9f70ec.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::13:15 Uhr. Goldene Herbstblätter wehen über den sonnigen Innenhof am Kollegiengebäude. Studierende lachen mit Kaffeebechern auf warmen Steinbänken zwischen Reihen von Fahrrädern.": {
+    "url": "/assets/voices/ep06/ep06_narrator_53d72b46e8.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Hey! Cool, dich endlich kennenzulernen — ich bin Lukas! Jonas hat schon erzählt, dass du dich in Freiburg super schnell einlebst. Schau, Jonas isst seine Pommes jeden Freitag in dreißig Sekunden!": {
+    "url": "/assets/voices/ep06/ep06_lukas_52da6f8eed.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
+  },
+  "narrator::Du schaust auf das Schwarze Brett am Uni-Innenhof.": {
+    "url": "/assets/voices/ep06/ep06_narrator_4d2bfe26e6.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Und erzähl mal — was machst du in deiner Freizeit gern? Ich fahre gern Fahrrad und wandere am liebsten im Schwarzwald!": {
+    "url": "/assets/voices/ep06/ep06_lukas_fb2502839c.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
+  },
+  "lukas::Oh, das passt zu hundert Prozent nach Freiburg! Vom Campus aus kannst du in fünfzehn Minuten direkt in den Wald laufen!": {
+    "url": "/assets/voices/ep06/ep06_lukas_ceffe05797.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
+  },
+  "lukas::Haha, Kaffee in der Freiburger Sonne schlägt alles — und nächste Woche müssen wir unbedingt zusammen in eurer Wohnheimküche kochen!": {
+    "url": "/assets/voices/ep06/ep06_lukas_ec8f4d3a22.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
+  },
+  "lukas::Haha — „Jonas isst super schnell!“ Pass auf den Vokalwechsel auf: ich esse, er isst! Und Jonas nimmt jedes Mal auch zwei Desserts!": {
+    "url": "/assets/voices/ep06/ep06_lukas_87a05c226e.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
+  },
+  "lukas::Hör mal — am Samstag um zehn Uhr wollen Mina, Jonas und ich über den Münstermarkt bummeln und danach auf den Schlossberg wandern. Hast du Zeit, oder musst du lernen?": {
+    "url": "/assets/voices/ep06/ep06_lukas_0ec81f9529.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
+  },
+  "narrator::Sag Lukas für Samstag mit „kann … mitkommen“ zu!": {
+    "url": "/assets/voices/ep06/ep06_narrator_7712a8f914.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Mega — das wird ein legendärer Samstag! Ich habe dir gerade meine Nummer geschickt. Bis Samstag am Münster!": {
+    "url": "/assets/voices/ep06/ep06_lukas_0fc2f3eb06.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
   }
 }

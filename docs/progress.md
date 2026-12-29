@@ -275,8 +275,21 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Generated **22 new studio German neural voice clips** via `scripts/generate-voices.py` (including Herr Bergmann's warm southern `de-CH-JanNeural` voice — now **148 total cached neural MP3s** across Episodes 1–5 in `src/data/voiceManifest.json`).
 - Smoke-tested all 3 major Episode 5 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats) and verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 23. Built Episode 6 (*„Kaffee in der Mensa“*) — Campus Life, Modal Verbs & Making Friends
+- Added new cast & location data (`src/data/characters.ts`, `src/data/scenes.ts`, `src/engine/soundEngine.ts`, `src/data/episodes/registry.ts`, `src/data/episodes/ep01.meta.ts`, `src/components/TitleScreen.tsx`) for **Lukas Stein** (cheerful 4th-semester geography student at Uni Freiburg, Tag 6 / 14) and campus dining/courtyard scenes.
+- Generated **3 new Franco-Belgian watercolor-and-ink illustrations**:
+  - `public/assets/scenes/mensa_hall.jpg` — Sunlit *Uni-Mensa Rempartstraße* dining hall with stainless-and-oak serving counter, brass heat lamps over *Käsespätzle* & salads, and birchwood student tables overlooking golden campus trees.
+  - `public/assets/scenes/uni_courtyard.jpg` — Neo-baroque red-sandstone *Kollegiengebäude I* courtyard with golden ginkgo trees, stone benches, café espresso tables, and parked bicycles.
+  - `public/assets/portraits/lukas_stein.jpg` — Lukas Stein portrait in sage-green canvas overshirt over cream henley with backpack strap.
+- Expanded `src/data/dictionary.ts` with 35+ Episode 6 Goethe A1 campus, modal-verb, stem-change, hobby, and weekday entries (`Mensa`, `Speiseplan`, `Tagesgericht`, `Studierendenpreis / Gästepreis`, `UniCard`, `Käsespätzle`, `vegetarisch`, `vegan`, `Beilage`, `Innenhof`, `Fahrrad`, `Geografie`, `Hobby`, `wandern`, `fotografieren`, `kochen`, `gern / lieber / am liebsten`, `essen → isst`, `Bock haben`, `Montag`, `Mittwoch`, `Freitag`, `Samstag`) — verified 0 missing `# vocab:` IDs.
+- Authored the complete two-act Episode 6 screenplay (`src/data/episodes/ep06.ink` & `src/data/episodes/ep06.meta.ts`) and 2 pure-German interactive props in `src/components/mechanics/PropInspector.tsx` (wired via `handleMensaSelect` in `src/App.tsx`):
+  - **Act 1 (*Uni-Mensa Rempartstraße*):** Real student slang (`Bock auf…?`), interactive pure-German **`mensa_speiseplan`** menu board with live **`UniCard`** toggle (`Studierendenpreis` `3,10–3,90 €` vs. `Gästepreis` `5,60–6,40 €`) deducting your exact lunch price from Konto → **Satzbau #1** modal-verb bracket (`Ich möchte heute gern Käsespätzle und einen Salat essen.`).
+  - **Act 2 (*Uni-Innenhof* Coffee & Friendship):** Meet Lukas Stein in the sunlit sandstone courtyard → pure-German campus **`uni_wochenplan`** (*Schwarzes Brett* weekly student activities) → talk hobbies & preferences (`gern / lieber` + stem-changing `er isst` check!) → **Satzbau #2** (`Am Samstag kann ich sehr gern auf den Schlossberg mitkommen!`) → Lukas's *DeutschPhone* invite teasing **Episode 7 („Samstag auf dem Münstermarkt“)**.
+- Generated **18 new studio German neural voice clips** via `scripts/generate-voices.py` (including Lukas Stein in cheerful `de-AT-JonasNeural` — now **166 total cached neural MP3s** across Episodes 1–6 in `src/data/voiceManifest.json`).
+- Smoke-tested all 3 major Episode 6 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats, `UniCard` & `stem_change_essen` branches verified) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- Playtest Episodes 3–5 + Learning Upgrades or push Episodes 2–5 to `PrtHub/erstes-jahr-germany`.
-- Continue Season 1 with **Episode 6 (*„Kaffee in der Mensa“*)** — campus lunch, hobbies, modal verbs (`können/müssen/wollen/dürfen`), stem-changing verbs (`essen → isst`, `nehmen → nimmt`), and planning a Black Forest weekend!
+- Playtest Episodes 3–6 + Learning Upgrades or push Episodes 2–6 to `PrtHub/erstes-jahr-germany`.
+- Continue Season 1 with **Episode 7 (*„Samstag auf dem Münstermarkt“*)** — fresh market weights (`200 Gramm`, `ein halbes Kilo`), *Imperativ* (`du / ihr / Sie`), static local prepositions (`am Münster`, `im Zentrum`), weather, *Sonntagsruhe*, and hiking up the *Schlossberg* with Lukas, Mina & Jonas!

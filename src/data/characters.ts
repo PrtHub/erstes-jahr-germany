@@ -105,4 +105,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/herr_bergmann.jpg',
     bio: 'Warm retired Freiburg clockmaker & Black Forest hiker who loves sharing Freiburg stories with newcomers.',
   },
+  lukas: {
+    id: 'lukas',
+    name: 'Lukas Stein',
+    role: 'Student (Geografie · 4. Sem.)',
+    defaultRegister: 'du',
+    accentColor: '#7db4e8',
+    portraitUrl: '/assets/portraits/lukas_stein.jpg',
+    bio: 'Cheerful, outdoorsy Freiburg geography student who knows every Black Forest trail and coffee spot on campus.',
+  },
 };

@@ -21,6 +21,8 @@ export type MusicThemeId =
   | 'rewe_checkout'
   | 'stusie_kitchen'
   | 'freiburg_altstadt_sunset'
+  | 'mensa_hall'
+  | 'uni_courtyard'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -108,6 +110,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Abendlicht über Freiburg',
     subtitle: 'Freiburger Altstadt · Sonnenuntergang',
     audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
+  },
+  mensa_hall: {
+    id: 'mensa_hall',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Uni-Mensa Rempartstraße',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  uni_courtyard: {
+    id: 'uni_courtyard',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'Uni-Innenhof · Kaffeepause',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
   },
   autopsy: {
     id: 'autopsy',

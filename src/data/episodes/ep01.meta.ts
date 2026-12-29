@@ -95,12 +95,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 6,
     titleDe: 'Kaffee in der Mensa',
     titleEn: 'Coffee at the Mensa',
-    setting: 'Uni-Mensa Rempartstraße',
+    setting: 'Uni-Mensa & Uni-Innenhof',
     day: 6,
-    playable: false,
-    grammarGoals: ['Modalverben (können/müssen/wollen)', 'Stammvokalwechsel', 'gern / lieber'],
-    a1Skills: ['Read the Mensa menu & talk about hobbies'],
-    description: 'Lunch with Jonas and Mina—decode the daily menu and make weekend plans.',
+    playable: true,
+    grammarGoals: ['Modalverben (können/müssen/wollen)', 'Stammvokalwechsel (isst/nimmt/fährt)', 'gern / lieber', 'Wochentage (am Samstag)'],
+    a1Skills: [
+      'Decode a real German Uni-Mensa Speiseplan (Studierendenpreis vs. Gästepreis & UniCard)',
+      'Master Modal Verb sentence brackets („Am Samstag kann ich gern mitkommen!“)',
+      'Use stem-changing A1 verbs naturally (essen → isst, nehmen → nimmt, fahren → fährt)',
+      'Make real friends on campus — talk hobbies, preferences (gern/lieber) & weekend plans',
+    ],
+    description:
+      'Meet Jonas, Mina, and new friend Lukas at the sunlit Uni-Mensa — decode the Speiseplan, talk hobbies over campus coffee, and plan a Black Forest weekend.',
   },
   {
     number: 7,

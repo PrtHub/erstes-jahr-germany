@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowUp,
   Banknote,
+  CalendarDays,
   Check,
   ClipboardCheck,
   Coffee,
@@ -16,6 +17,7 @@ import {
   Recycle,
   TrainFront,
   Trash2,
+  UtensilsCrossed,
   X,
 } from 'lucide-react';
 import type { LexiconEntry } from '../../types/game';
@@ -37,6 +39,13 @@ export interface BakeryCheckoutResult {
   label: string;
 }
 
+export interface MensaOrderResult {
+  mealId: 'spaetzle' | 'curry' | 'schnitzel';
+  usedUniCard: boolean;
+  cost: number;
+  label: string;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -48,6 +57,7 @@ interface PropInspectorProps {
   onTicketSelect?: (result: TicketPurchaseResult) => void;
   onUebergabeSubmit?: (result: UebergabeSubmitResult) => void;
   onBakeryPay?: (result: BakeryCheckoutResult) => void;
+  onMensaSelect?: (result: MensaOrderResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -159,6 +169,7 @@ export function PropInspector({
   onTicketSelect,
   onUebergabeSubmit,
   onBakeryPay,
+  onMensaSelect,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -167,6 +178,7 @@ export function PropInspector({
   const [pfandRejectionMsg, setPfandRejectionMsg] = useState<string | null>(null);
   const [sortedTrashIds, setSortedTrashIds] = useState<string[]>([]);
   const [trashErrorMsg, setTrashErrorMsg] = useState<string | null>(null);
+  const [mensaUseCard, setMensaUseCard] = useState(true);
 
   useEffect(() => {
     setDecodedWord(null);
@@ -176,6 +188,7 @@ export function PropInspector({
     setPfandRejectionMsg(null);
     setSortedTrashIds([]);
     setTrashErrorMsg(null);
+    setMensaUseCard(true);
   }, [propId]);
 
   useEffect(() => {
@@ -1677,6 +1690,265 @@ export function PropInspector({
               >
                 <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                 Weiter spazieren
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 6 PROP 1: Pure-German Uni-Mensa Speiseplan & UniCard     */}
+        {/* ================================================================ */}
+        {propId === 'mensa_speiseplan' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#221d17] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6c589]/35 bg-[#d4a353]/14">
+                  <UtensilsCrossed className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                    Studierendenwerk Freiburg · Mensa Rempartstraße
+                  </p>
+                  <InteractiveText
+                    text="Speiseplan · Tagesgerichte & Preise"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5efe3]/8 bg-[#1a1613] px-6 py-2.5 text-xs text-[#c8bca8]">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353] mr-2">
+                  Mensa Speiseplan
+                </span>
+                Tap words to decode, toggle your UniCard, and pick today’s lunch!
+              </div>
+              <button
+                type="button"
+                onClick={() => setMensaUseCard((v) => !v)}
+                className={`inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[11px] font-semibold transition cursor-pointer ${
+                  mensaUseCard
+                    ? 'border-[#7bc99f]/55 bg-[#7bc99f]/16 text-[#8fd8b0]'
+                    : 'border-[#e88c7d]/50 bg-[#e88c7d]/14 text-[#f0a092]'
+                }`}
+              >
+                <CreditCard className="w-3.5 h-3.5" />
+                {mensaUseCard ? 'UniCard aktiv (Studierendenpreis)' : 'Ohne UniCard (Gästepreis!)'}
+              </button>
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-3 bg-[#14110f]">
+              {[
+                {
+                  id: 'spaetzle' as const,
+                  badge: 'Vegetarisch · Badisch',
+                  title: 'Tagesgericht 1: Käsespätzle mit Röstzwiebeln und Salat',
+                  studPrice: 3.4,
+                  guestPrice: 5.9,
+                },
+                {
+                  id: 'curry' as const,
+                  badge: 'Vegan · Klimateller',
+                  title: 'Tagesgericht 2: Linsencurry mit Basmatireis (Beilage: Salat)',
+                  studPrice: 3.1,
+                  guestPrice: 5.6,
+                },
+                {
+                  id: 'schnitzel' as const,
+                  badge: 'Klassiker',
+                  title: 'Tagesgericht 3: Hähnchen-Schnitzel mit Pommes',
+                  studPrice: 3.9,
+                  guestPrice: 6.4,
+                },
+              ].map((dish) => {
+                const price = mensaUseCard ? dish.studPrice : dish.guestPrice;
+                return (
+                  <div
+                    key={dish.id}
+                    className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#f5efe3]/12 bg-[#1b1714] p-4"
+                  >
+                    <div className="space-y-1 flex-1">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8fd8b0]">
+                        {dish.badge}
+                      </span>
+                      <InteractiveText
+                        text={dish.title}
+                        sceneTitle={sceneLabel}
+                        onWordSelect={handleWordSelect}
+                        activeExternalWordId={decodedWord?.id}
+                        className="text-sm font-medium text-[#f5efe3]"
+                      />
+                    </div>
+
+                    <div className="flex items-center justify-between sm:justify-end gap-3 shrink-0">
+                      <div className="text-right">
+                        <span className="font-mono text-base font-bold text-[#e6c589] block">
+                          {price.toFixed(2).replace('.', ',')} €
+                        </span>
+                        <span className="font-mono text-[10px] text-[#9c907f]">
+                          {mensaUseCard ? 'Studierende' : 'Gästepreis'}
+                        </span>
+                      </div>
+                      <button
+                        type="button"
+                        onClick={() =>
+                          onMensaSelect?.({
+                            mealId: dish.id,
+                            usedUniCard: mensaUseCard,
+                            cost: price,
+                            label: `Uni-Mensa (${
+                              dish.id === 'spaetzle'
+                                ? 'Käsespätzle'
+                                : dish.id === 'curry'
+                                ? 'Linsencurry'
+                                : 'Schnitzel'
+                            })`,
+                          })
+                        }
+                        className="rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-4 py-2 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                      >
+                        Wählen
+                      </button>
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 6 PROP 2: Campus „Schwarzes Brett“ Weekly Pinboard       */}
+        {/* ================================================================ */}
+        {propId === 'uni_wochenplan' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#1b222c] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7db4e8]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7db4e8]/35 bg-[#7db4e8]/14">
+                  <CalendarDays className="w-5 h-5 text-[#8ec0f0]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8ec0f0]">
+                    Universität Freiburg · Kollegiengebäude I
+                  </p>
+                  <InteractiveText
+                    text="Schwarzes Brett · Wochenplan & Freizeit"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 grid gap-3 sm:grid-cols-2 bg-[#14110f]">
+              {[
+                {
+                  day: 'Am Montag · 10:00 Uhr',
+                  title: 'Erste Vorlesung im Hörsaal',
+                  desc: 'Alle neuen Studierenden können direkt im Innenhof Kaffee holen.',
+                },
+                {
+                  day: 'Am Mittwoch · 18:00 Uhr',
+                  title: 'Sprachcafé International',
+                  desc: 'Deutsch sprechen, neue Freunde treffen und zusammen plaudern!',
+                },
+                {
+                  day: 'Am Freitag · 16:00 Uhr',
+                  title: 'Fahrrad-Werkstatt am Campus',
+                  desc: 'Hier kannst du dein Fahrrad kostenlos reparieren und prüfen.',
+                },
+                {
+                  day: 'Am Samstag · 10:00 Uhr',
+                  title: 'Münstermarkt & Schlossberg-Wanderung',
+                  desc: 'Frisches Obst kaufen, fotografieren und hoch in den Schwarzwald wandern!',
+                },
+              ].map((card) => (
+                <div
+                  key={card.day}
+                  className="rounded-xl border border-[#f5efe3]/12 bg-[#1b1714] p-4 space-y-1.5"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8ec0f0] block">
+                    {card.day}
+                  </span>
+                  <InteractiveText
+                    text={card.title}
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-base font-medium text-[#e6c589]"
+                  />
+                  <InteractiveText
+                    text={card.desc}
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#e6dccb] leading-relaxed"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+              <p className="text-xs text-[#9c907f]">
+                Zurück zu Lukas, Mina und Jonas auf die sonnige Bank!
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+              >
+                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                Gelesen · Weiter
               </button>
             </div>
           </div>

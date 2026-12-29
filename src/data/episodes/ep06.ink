@@ -1,0 +1,205 @@
+VAR player_name = "Alex"
+VAR mensa_meal = "spaetzle"
+VAR used_unicard = true
+VAR hobby_choice = "wandern"
+
+-> mensa_arrival
+
+=== mensa_arrival ===
+# scene: mensa_hall
+# lighting: daylight_crisp
+# speaker: narrator
+# register: narrator
+# phone_ping: jonas_ep6_mensa_table
+# vocab: die_mensa, das_mittagessen, der_speiseplan, das_tagesgericht
+# english: Day 6, 12:30 PM. Sunlight pours through the tall windows of Uni-Mensa Rempartstraße. Students chat over clattering trays as the savory aroma of roasted onions and fresh soup drifts across the hall.
+Tag 6, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.
+
+# speaker: jonas
+# mood: friendly
+# register: du
+# xray: v2=gibt;v2=nimmt
+# vocab: der_bock, die_kaesespaetzle, vegetarisch, nehmen
+# english: Hey! Up for real Baden student food? Today they have Käsespätzle! Mina always takes the vegan lentil curry — and I eat way too many fries. Look at the menu board first!
+Hey! Bock auf echtes badisches Essen? Heute gibt es Käsespätzle! Mina nimmt immer das vegane Linsencurry — und ich esse viel zu viele Pommes. Schau zuerst auf den Speiseplan!
+
+# speaker: thought
+# register: thought
+Notice how Jonas casually dropped „Bock auf…?“ (real German student slang for "up for…?") AND stem-changing „Mina nimmt“! Let's read the pure-German Mensa Speiseplan, make sure we use our UniCard for the student price, and pick our lunch!
+
+# speaker: narrator
+# register: narrator
+# prop: mensa_speiseplan
+# vocab: der_studierendenpreis, die_unicard, die_beilage, vegan
+# english: You read the Uni-Mensa Rempartstraße daily menu and choose your lunch.
+Du liest den Speiseplan der Uni-Mensa Rempartstraße und wählst dein Mittagessen.
+
+-> after_mensa_choice
+
+=== after_mensa_choice ===
+{ not used_unicard:
+    # speaker: mina
+    # mood: amused
+    # register: du
+    # upgrade: mensa_guest_price
+    # xray: v2=hast;v2=sparst
+    # vocab: die_unicard, der_studierendenpreis, sparen
+    # english: Wait — you paid the guest price?! Next time definitely tap your UniCard at the Mensa register — you immediately save two fifty!
+    Moment — du hast den Gästepreis bezahlt?! Nächstes Mal legst du unbedingt deine UniCard auf — dann sparst du sofort zwei Euro fünfzig!
+}
+{ used_unicard:
+    # speaker: mina
+    # mood: warm
+    # register: du
+    # kultur: +5 :: UniCard genutzt & Studierendenpreis gesichert
+    # xray: v2=hast;v2=schmeckt
+    # vocab: die_unicard, der_studierendenpreis, lecker
+    # english: Nice — tapped the UniCard right away for the student price! And honestly, Freiburg Mensa food actually tastes awesome.
+    Stark — direkt die UniCard für den Studierendenpreis genutzt! Und ehrlich: In Freiburg schmeckt die Mensa richtig gut.
+}
+
+# speaker: jonas
+# mood: friendly
+# register: du
+# xray: v2=nimmst
+# vocab: moechte, essen, der_salat, gern
+# english: Alright, before we grab our trays — tell me in clean German what you want to eat today!
+Also, bevor wir die Tabletts holen — sag mal auf gutem Deutsch, was du heute essen möchtest!
+
+# speaker: narrator
+# register: narrator
+# satzbau: ep06_modal_essen
+# vocab: moechte, essen, der_salat
+# english: Use the modal verb „möchte“ with infinitive „essen“ at the END!
+Bilde einen Satz mit dem Modalverb „möchte“ und „essen“ am Ende!
+
+# speaker: mina
+# mood: warm
+# register: du
+# xray: v2=trinken;v2=sitzt
+# vocab: der_innenhof, die_pause, treffen, der_freund
+# english: Perfect! Grab an espresso in a reusable cup — let us head outside into the sunlit courtyard! My friend Lukas from geography is already sitting in the sun.
+Perfekt! Hol dir noch einen Espresso im Mehrwegbecher — gehen wir raus in den sonnigen Innenhof! Mein Kumpel Lukas aus der Geografie sitzt dort schon in der Sonne.
+
+-> courtyard_hangout
+
+=== courtyard_hangout ===
+# scene: uni_courtyard
+# lighting: morning_gold
+# speaker: narrator
+# register: narrator
+# vocab: der_innenhof, das_fahrrad, der_herbst, sonnig
+# english: 1:15 PM. Golden autumn leaves drift across the warm sandstone courtyard of Kollegiengebäude I. Students lean over espresso cups on sunny stone benches between rows of bicycles.
+13:15 Uhr. Goldene Herbstblätter wehen über den sonnigen Innenhof am Kollegiengebäude. Studierende lachen mit Kaffeebechern auf warmen Steinbänken zwischen Reihen von Fahrrädern.
+
+# speaker: lukas
+# mood: warm
+# register: du
+# xray: v2=bin;v2=isst
+# vocab: kennenlernen, studieren, die_geografie, essen
+# english: Hey! Cool to finally meet you — I am Lukas! Jonas already told me you are settling into Freiburg super fast. Look, Jonas eats his fries in thirty seconds every Friday!
+Hey! Cool, dich endlich kennenzulernen — ich bin Lukas! Jonas hat schon erzählt, dass du dich in Freiburg super schnell einlebst. Schau, Jonas isst seine Pommes jeden Freitag in dreißig Sekunden!
+
+# speaker: thought
+# register: thought
+Look at that stem change in real speech: „Jonas isst“ (NOT „esst“!). And right behind Lukas's bench is the university „Schwarzes Brett“ (campus bulletin board) packed with student clubs, cycling workshops, and weekend hikes! Let's take a quick look.
+
+# speaker: narrator
+# register: narrator
+# prop: uni_wochenplan
+# vocab: der_montag, der_mittwoch, der_freitag, der_samstag
+# english: You glance over the campus bulletin board („Schwarzes Brett“) next to the courtyard arches.
+Du schaust auf das Schwarze Brett am Uni-Innenhof.
+
+# speaker: lukas
+# mood: friendly
+# register: du
+# xray: v2=machst;v2=fahre
+# vocab: das_hobby, wandern, fotografieren, kochen, lieber
+# freeze_hint_1: Tell Lukas what you love doing in your free time using „gern“ or „lieber“ (e.g., „Ich wandere gern“, „Ich fotografiere gern“, or „Ich koche gern“)!
+# freeze_hint_2: Watch out for stem-changing „essen“: „er isst“ (NOT „er esst“)!
+# freeze_hint_3: „Ich wandere und fotografiere sehr gern — besonders im Schwarzwald!“
+# english: So tell me — what do you like doing in your free time? I love cycling and hiking in the Black Forest!
+Und erzähl mal — was machst du in deiner Freizeit gern? Ich fahre gern Fahrrad und wandere am liebsten im Schwarzwald!
+
++ [„Ich wandere und fotografiere sehr gern — besonders hier am Schwarzwald!“]
+    ~ hobby_choice = "wandern"
+    -> hobby_wandern
++ [„Ich koche gern mit Freunden — aber ich trinke noch lieber Kaffee in der Sonne!“]
+    ~ hobby_choice = "kochen"
+    -> hobby_kochen
++ [„Ich lerne gern Deutsch — und Jonas esst ja wirklich super schnell!“]
+    ~ hobby_choice = "stem_slip"
+    -> hobby_stem_slip
+
+=== hobby_wandern ===
+# speaker: lukas
+# mood: warm
+# register: du
+# kultur: +6 :: Hobbys & „gern“ natürlich genutzt
+# xray: v2=passt;v2=kannst
+# vocab: wandern, fotografieren, der_schwarzwald, koennen
+# english: Oh, that fits Freiburg one hundred percent! From campus you can literally walk straight into the forest in fifteen minutes!
+Oh, das passt zu hundert Prozent nach Freiburg! Vom Campus aus kannst du in fünfzehn Minuten direkt in den Wald laufen!
+
+-> saturday_plan
+
+=== hobby_kochen ===
+# speaker: lukas
+# mood: warm
+# register: du
+# kultur: +6 :: „gern / lieber“ perfekt gesteigert!
+# xray: v2=klingt;v2=koennen
+# vocab: kochen, lieber, der_kaffee, die_sonne
+# english: Haha, coffee in the Freiburg sun beats everything — and next week we must cook pasta together in your dorm kitchen!
+Haha, Kaffee in der Freiburger Sonne schlägt alles — und nächste Woche müssen wir unbedingt zusammen in eurer Wohnheimküche kochen!
+
+-> saturday_plan
+
+=== hobby_stem_slip ===
+# speaker: lukas
+# mood: amused
+# register: du
+# kultur: +3 :: Locker geplaudert (kleiner Vokalwechsel-Tipp)
+# upgrade: stem_change_essen
+# xray: v2=isst;v2=nimmt
+# vocab: essen, nehmen, sprechen
+# english: Haha — „Jonas ISST super schnell!“ Careful with that vowel change: ich esse, er isst! And Jonas also „nimmt“ two desserts every time!
+Haha — „Jonas isst super schnell!“ Pass auf den Vokalwechsel auf: ich esse, er isst! Und Jonas nimmt jedes Mal auch zwei Desserts!
+
+-> saturday_plan
+
+=== saturday_plan ===
+# speaker: lukas
+# mood: friendly
+# register: du
+# xray: v2=wollen;v1=Hast
+# vocab: der_samstag, wollen, der_muenstermarkt, der_schlossberg
+# english: Listen — on Saturday at ten o'clock Mina, Jonas, and I want to explore the Münstermarkt and then hike up the Schlossberg. Do you have time, or do you have to study?
+Hör mal — am Samstag um zehn Uhr wollen Mina, Jonas und ich über den Münstermarkt bummeln und danach auf den Schlossberg wandern. Hast du Zeit, oder musst du lernen?
+
+# speaker: thought
+# register: thought
+An actual Saturday market + Black Forest hill hike invite with new friends in Freiburg!! Time to nail our Modal Verb sentence bracket with „Am Samstag kann ich … mitkommen!“!
+
+# speaker: narrator
+# register: narrator
+# satzbau: ep06_modal_samstag
+# vocab: koennen, der_samstag, mitkommen
+# english: Accept Lukas's Saturday invite using „Am Samstag kann ich … mitkommen!“
+Sag Lukas für Samstag mit „kann … mitkommen“ zu!
+
+# speaker: lukas
+# mood: warm
+# register: du
+# phone_ping: lukas_ep6_saturday_invite
+# xray: v2=wird;v2=freue
+# vocab: der_samstag, das_wochenende, freuen, bis
+# english: Awesome — that is going to be a legendary Saturday! I just texted you my number so we stay in touch. See you Saturday at the cathedral!
+Mega — das wird ein legendärer Samstag! Ich habe dir gerade meine Nummer geschickt. Bis Samstag am Münster!
+
+# speaker: thought
+# register: thought
+# episode_complete: true
+Espresso warm in my hand, autumn leaves drifting over bicycles in the sunlit Uni-Innenhof, and a brand-new friend's number buzzing in my DeutschPhone for Saturday morning at the Münstermarkt. Six days in Germany and I don't just survive here — I belong here! Episode 6: done!
+-> END

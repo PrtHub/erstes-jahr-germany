@@ -3,6 +3,7 @@ import ep02InkSource from './ep02.ink?raw';
 import ep03InkSource from './ep03.ink?raw';
 import ep04InkSource from './ep04.ink?raw';
 import ep05InkSource from './ep05.ink?raw';
+import ep06InkSource from './ep06.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -29,6 +30,11 @@ import {
   EP05_SATZBAU,
   EP05_UPGRADES,
 } from './ep05.meta';
+import {
+  EP06_PHONE_MESSAGES,
+  EP06_SATZBAU,
+  EP06_UPGRADES,
+} from './ep06.meta';
 import type {
   EpisodeSummaryMeta,
   PhoneMessage,
@@ -126,6 +132,21 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 80,
     nextEpisodeTeaser:
       'Mülltrennung mastered & Freiburg’s sunset Altstadt discovered! Next up in Episode 06: lunch with Jonas & Mina at the Uni-Mensa.',
+  },
+  6: {
+    number: 6,
+    inkSource: ep06InkSource,
+    meta: SEASON_1_EPISODES[5],
+    phoneMessages: EP06_PHONE_MESSAGES,
+    satzbau: EP06_SATZBAU,
+    upgrades: EP06_UPGRADES,
+    defaultScene: 'mensa_hall',
+    heroBackdropUrl: '/assets/scenes/uni_courtyard.jpg',
+    autopsyBackdropUrl: '/assets/scenes/uni_courtyard.jpg',
+    startingEuros: 426.73,
+    startingKultur: 84,
+    nextEpisodeTeaser:
+      'Campus friends & Saturday plans locked in! Next up in Episode 07: Saturday morning at the Freiburger Münstermarkt & Schlossberg.',
   },
 };
 
