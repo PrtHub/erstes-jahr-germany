@@ -288,8 +288,20 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Generated **18 new studio German neural voice clips** via `scripts/generate-voices.py` (including Lukas Stein in cheerful `de-AT-JonasNeural` — now **166 total cached neural MP3s** across Episodes 1–6 in `src/data/voiceManifest.json`).
 - Smoke-tested all 3 major Episode 6 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats, `UniCard` & `stem_change_essen` branches verified) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 24. Built Episode 7 (*„Samstag auf dem Münstermarkt“*) — Market Weights, *Imperativ*, *Sonntagsruhe* & *Schlossberg* Panorama
+- Added new cast & location data (`src/data/characters.ts`, `src/data/scenes.ts`, `src/engine/soundEngine.ts`, `src/data/episodes/registry.ts`, `src/data/episodes/ep01.meta.ts`, `src/components/TitleScreen.tsx`) for **Frau Renate Bauer** (warm lively Black Forest farm-stand vendor at *Münstermarkt*, Tag 8 / 14) and weekend market/panorama scenes.
+- Generated **3 new Franco-Belgian watercolor-and-ink illustrations**:
+  - `public/assets/portraits/frau_bauer.jpg` — Frau Renate Bauer in navy-and-cream striped market apron, forest-green cable-knit cardigan, and terracotta scarf.
+  - `public/assets/scenes/muenstermarkt.jpg` — Bustling Saturday morning *Freiburger Münstermarkt* with striped umbrellas, golden *Bergkäse* wheels, grapes, pumpkins, sunflowers, and the towering red-sandstone *Freiburger Münster* right behind the stalls.
+  - `public/assets/scenes/schlossberg_view.jpg` — Sweeping sunlit panorama from the wooden *Schlossberg* lookout terrace down over Freiburg's medieval rooftops, the *Münster* spire, and the Rhine valley toward France.
+- Expanded `src/data/dictionary.ts` with 28+ Episode 7 Goethe A1 market, weight, *Imperativ*, weather, and *Sonntagsruhe* entries (`Marktstand`, `Obst`, `Bergkäse`, `Traube/Trauben`, `Gramm`, `Kilo / ein halbes Kilo`, `Lange Rote`, `Zwiebel`, `Apfelmost`, `Sonntagsruhe`, `geschlossen`, `einkaufen`, `Wetter / Wetterbericht`, `Aussicht`, `Wind`, `kühl`, `windig`, `bewölkt`, `regnerisch`, `Grad`, `Schal`, `Gesundheit`, `heiß`) — verified 0 missing `# vocab:` IDs.
+- Authored the complete two-act Episode 7 screenplay (`src/data/episodes/ep07.ink` & `src/data/episodes/ep07.meta.ts`) and 2 pure-German interactive props in `src/components/mechanics/PropInspector.tsx` (wired via `handleMarketBuy` in `src/App.tsx`):
+  - **Act 1 (*Freiburger Münstermarkt*):** Polite *Sie*-Imperative (`Probieren Sie mal!`) → **Satzbau #1** (`Ich hätte gern zweihundert Gramm Bergkäse und ein halbes Kilo Trauben, bitte.`) → authentic German market phrase **`Darf's ein bisschen mehr sein?`** (`230 g` vs. `200 g`) → interactive pure-German **`muenstermarkt_stand`** with optional Freiburg **`Lange Rote`** (`+4,00 €`) and live cash payment → Mina & Jonas's **`Sonntagsruhe`** check (all supermarkets closed on Sunday!).
+  - **Act 2 (*Schlossberg Aussichtspunkt* Panorama):** Sweeping Freiburg vista → **Satzbau #2** plural `ihr`-Imperative (`Kommt schnell her und schaut mal auf das Münster!`) → pure-German **`freiburg_wetter_app`** weekend weather & *Sonntagsruhe* card → icy Black Forest wind & *Hatschi!* sneeze + Mina's ginger-tea *DeutschPhone* warning seamlessly bridging into **Episode 8 („Ich habe Fieber!“)**.
+- Generated **16 new studio German neural voice clips** via `scripts/generate-voices.py` (including Frau Bauer in warm lively `de-AT-IngridNeural` — now **182 total cached neural MP3s** across Episodes 1–7 in `src/data/voiceManifest.json`).
+- Smoke-tested all 3 major Episode 7 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- Playtest Episodes 3–6 + Learning Upgrades or push Episodes 2–6 to `PrtHub/erstes-jahr-germany`.
-- Continue Season 1 with **Episode 7 (*„Samstag auf dem Münstermarkt“*)** — fresh market weights (`200 Gramm`, `ein halbes Kilo`), *Imperativ* (`du / ihr / Sie`), static local prepositions (`am Münster`, `im Zentrum`), weather, *Sonntagsruhe*, and hiking up the *Schlossberg* with Lukas, Mina & Jonas!
+- Continue Season 1 with **Episode 8 (*„Ich habe Fieber!“*)** at *Hausarztpraxis & Apotheke* (`sollen` advice, *Präteritum* `war / hatte`, temporal prepositions `am / um / seit`, booking a *Termin* & decoding German pharmacy dosage labels `3× täglich nach dem Essen`)!

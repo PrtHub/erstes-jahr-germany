@@ -20,6 +20,7 @@ import { DialogueBox } from './components/dialogue/DialogueBox';
 import {
   PropInspector,
   type BakeryCheckoutResult,
+  type MarketPurchaseResult,
   type MensaOrderResult,
   type TicketPurchaseResult,
   type UebergabeSubmitResult,
@@ -367,6 +368,19 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleMarketBuy = (result: MarketPurchaseResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('bought_sausage', result.boughtSausage);
+    adjustEuros(-result.cost, result.label, '10:24');
+    soundEngine.playEuro();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -445,6 +459,7 @@ export default function App() {
           onUebergabeSubmit={handleUebergabeSubmit}
           onBakeryPay={handleBakeryPay}
           onMensaSelect={handleMensaSelect}
+          onMarketBuy={handleMarketBuy}
         />
       )}
 

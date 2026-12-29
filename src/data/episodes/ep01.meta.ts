@@ -112,12 +112,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 7,
     titleDe: 'Samstag auf dem Münstermarkt',
     titleEn: 'Saturday at the Cathedral Market',
-    setting: 'Freiburger Münstermarkt',
+    setting: 'Freiburger Münstermarkt & Schlossberg',
     day: 8,
-    playable: false,
-    grammarGoals: ['Imperativ (du/ihr/Sie)', 'Lokale Präpositionen', 'Wetter'],
-    a1Skills: ['Buy fresh produce by weight & avoid stepping in a Bächle'],
-    description: 'Haggle in grams and kilos at Freiburg’s iconic cathedral market before Sonntagsruhe.',
+    playable: true,
+    grammarGoals: ['Imperativ (du / ihr / Sie)', 'Gewichte (200 Gramm / halbes Kilo)', 'Lokale Präpositionen (am/auf/im)', 'Wetter & Sonntagsruhe'],
+    a1Skills: [
+      'Order fresh produce by weight („200 Gramm“, „ein halbes Kilo“) & handle „Darf’s ein bisschen mehr sein?“',
+      'Use all three German Imperatives naturally („Probieren Sie mal!“, „Pass auf!“, „Schaut mal!“)',
+      'Decode a real German Wetterbericht & plan around Germany’s strict Sonntagsruhe',
+      'Hike up Freiburg’s Schlossberg with friends and admire the Black Forest panorama',
+    ],
+    description:
+      'Shop fresh cheese, grapes, and a Lange Rote beneath the soaring Münster with Lukas, Mina & Jonas — then hike up the Schlossberg as a crisp autumn wind rolls in.',
   },
   {
     number: 8,

@@ -994,5 +994,101 @@
     "speaker": "lukas",
     "voice": "de-AT-JonasNeural",
     "isPA": false
+  },
+  "narrator::Tag 8, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.": {
+    "url": "/assets/voices/ep07/ep07_narrator_4777b03de8.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_bauer::Guten Morgen! Probieren Sie mal! Dieser Bergkäse kommt ganz frisch aus dem Schwarzwald — wunderbar würzig!": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_f752710528.mp3",
+    "speaker": "frau_bauer",
+    "voice": "de-AT-IngridNeural",
+    "isPA": false
+  },
+  "narrator::Bestell zweihundert Gramm Bergkäse und ein halbes Kilo Trauben!": {
+    "url": "/assets/voices/ep07/ep07_narrator_aa5771f0e4.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_bauer::Hoppla, das sind zweihundertdreißig Gramm geworden — darf's ein bisschen mehr sein?": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_53844a0c0d.mp3",
+    "speaker": "frau_bauer",
+    "voice": "de-AT-IngridNeural",
+    "isPA": false
+  },
+  "frau_bauer::Wunderbar — oben auf dem Schlossberg schmeckt er doppelt so gut! Schauen Sie noch auf die Tafel für Ihr Picknick!": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_f9ecac3c5e.mp3",
+    "speaker": "frau_bauer",
+    "voice": "de-AT-IngridNeural",
+    "isPA": false
+  },
+  "frau_bauer::Aber gern, ich kenne das Studentenbudget! Ich schneide es genau auf zweihundert Gramm — schauen Sie noch auf die Preise!": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_bef776c219.mp3",
+    "speaker": "frau_bauer",
+    "voice": "de-AT-IngridNeural",
+    "isPA": false
+  },
+  "frau_bauer::Haha, das heißt einfach: Es sind dreißig Gramm mehr — sind zweihundertdreißig Gramm in Ordnung? Schauen Sie noch auf die Tafel für Ihr Picknick!": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_0684644d6d.mp3",
+    "speaker": "frau_bauer",
+    "voice": "de-AT-IngridNeural",
+    "isPA": false
+  },
+  "narrator::Du wählst dein Picknick am Stand auf dem Münstermarkt.": {
+    "url": "/assets/voices/ep07/ep07_narrator_69627ad797.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Hey, kurzer Check, bevor wir auf den Schlossberg gehen — hast du genug Essen für morgen, Sonntag?": {
+    "url": "/assets/voices/ep07/ep07_mina_b8d572e7a1.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Schau dich an — schon ein echter Deutschland-Profi! Komm mit: Gehen wir hoch auf den Schlossberg, bevor es am Nachmittag bewölkt wird!": {
+    "url": "/assets/voices/ep07/ep07_mina_8acb199331.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi und Lidl komplett geschlossen! Gut, dass du hier gerade Bergkäse und Trauben gekauft hast!": {
+    "url": "/assets/voices/ep07/ep07_jonas_6242960797.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::12:10 Uhr. Zwölf Minuten bergauf durch goldene Bäume tretet ihr auf die Holzterrasse am Schlossberg. Unter euch glänzen die roten Dächer der Altstadt und der hohe Turm des Münsters im Sonnenlicht.": {
+    "url": "/assets/voices/ep07/ep07_narrator_8c49af243c.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Rufe deine drei Freunde im Plural-Imperativ („Kommt … schaut“) ans Geländer!": {
+    "url": "/assets/voices/ep07/ep07_narrator_edacfd3b4b.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Unglaubliche Aussicht, oder?! Moment — merkst du, wie kühl und windig es hier oben plötzlich wird? Ich schaue kurz auf den Wetterbericht!": {
+    "url": "/assets/voices/ep07/ep07_lukas_08a24607ff.mp3",
+    "speaker": "lukas",
+    "voice": "de-AT-JonasNeural",
+    "isPA": false
+  },
+  "narrator::Du liest mit Lukas den Wetterbericht für Freiburg.": {
+    "url": "/assets/voices/ep07/ep07_narrator_4d55221616.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Hatschi?! Gesundheit! Pass auf — du hast keinen Schal dabei, und elf Grad mit Herbstwind sind kein Spaß! Komm, wir gehen runter und trinken heißen Tee!": {
+    "url": "/assets/voices/ep07/ep07_jonas_136bdea5d8.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
   }
 }

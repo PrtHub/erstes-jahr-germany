@@ -9,12 +9,14 @@ import {
   CalendarDays,
   Check,
   ClipboardCheck,
+  CloudSun,
   Coffee,
   Compass,
   CreditCard,
   FileText,
   Receipt,
   Recycle,
+  Scale,
   TrainFront,
   Trash2,
   UtensilsCrossed,
@@ -46,6 +48,12 @@ export interface MensaOrderResult {
   label: string;
 }
 
+export interface MarketPurchaseResult {
+  boughtSausage: boolean;
+  cost: number;
+  label: string;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -58,6 +66,7 @@ interface PropInspectorProps {
   onUebergabeSubmit?: (result: UebergabeSubmitResult) => void;
   onBakeryPay?: (result: BakeryCheckoutResult) => void;
   onMensaSelect?: (result: MensaOrderResult) => void;
+  onMarketBuy?: (result: MarketPurchaseResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -170,6 +179,7 @@ export function PropInspector({
   onUebergabeSubmit,
   onBakeryPay,
   onMensaSelect,
+  onMarketBuy,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -179,6 +189,7 @@ export function PropInspector({
   const [sortedTrashIds, setSortedTrashIds] = useState<string[]>([]);
   const [trashErrorMsg, setTrashErrorMsg] = useState<string | null>(null);
   const [mensaUseCard, setMensaUseCard] = useState(true);
+  const [marketAddSausage, setMarketAddSausage] = useState(true);
 
   useEffect(() => {
     setDecodedWord(null);
@@ -189,6 +200,7 @@ export function PropInspector({
     setSortedTrashIds([]);
     setTrashErrorMsg(null);
     setMensaUseCard(true);
+    setMarketAddSausage(true);
   }, [propId]);
 
   useEffect(() => {
@@ -1949,6 +1961,250 @@ export function PropInspector({
               >
                 <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                 Gelesen · Weiter
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 7 PROP 1: Münstermarkt Black Forest Stand & Weight Math  */}
+        {/* ================================================================ */}
+        {propId === 'muenstermarkt_stand' && (() => {
+          const baseTotal = 6.4; // 4,80 € Bergkäse (200g) + 1,60 € Trauben (500g)
+          const total = marketAddSausage ? baseTotal + 4.0 : baseTotal;
+
+          return (
+            <div>
+              <div className="flex items-center justify-between bg-[#2b2016] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+                <div className="flex items-center gap-3.5">
+                  <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e6c589]/35 bg-[#d4a353]/14">
+                    <Scale className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                  </div>
+                  <div>
+                    <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                      Freiburger Münstermarkt · Schwarzwald-Stand
+                    </p>
+                    <InteractiveText
+                      text="Preistafel · Gewichte & Spezialitäten"
+                      sceneTitle={sceneLabel}
+                      disableGenderColors
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                    />
+                  </div>
+                </div>
+
+                {onBack && (
+                  <button
+                    type="button"
+                    onClick={onBack}
+                    className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                  >
+                    <ArrowLeft className="w-3.5 h-3.5" />
+                    Zurück
+                  </button>
+                )}
+              </div>
+
+              {decodedWord && (
+                <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                  <PocketDictionaryCard
+                    entry={decodedWord}
+                    sceneTitle={sceneLabel}
+                    onClose={() => setDecodedWord(null)}
+                  />
+                </div>
+              )}
+
+              <div className="p-6 space-y-3 bg-[#14110f]">
+                {[
+                  {
+                    item: 'Bergkäse aus dem Schwarzwald (200 Gramm · 2,40 € / 100 g)',
+                    price: '4,80 €',
+                    included: true,
+                  },
+                  {
+                    item: 'Frische Trauben (ein halbes Kilo · 3,20 € / Kilo)',
+                    price: '1,60 €',
+                    included: true,
+                  },
+                ].map((row) => (
+                  <div
+                    key={row.item}
+                    className="flex items-center justify-between gap-3 rounded-xl border border-[#f5efe3]/12 bg-[#1b1714] px-4 py-3"
+                  >
+                    <InteractiveText
+                      text={row.item}
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs sm:text-sm text-[#f5efe3]"
+                    />
+                    <span className="font-mono text-sm font-semibold text-[#e6c589] shrink-0">
+                      {row.price}
+                    </span>
+                  </div>
+                ))}
+
+                {/* Optional Iconic Freiburg Lange Rote Toggle */}
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 rounded-xl border border-[#d4a353]/35 bg-[#201913] px-4 py-3.5">
+                  <div className="flex-1">
+                    <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#e6c589] block mb-0.5">
+                      Freiburger Klassiker (+4,00 €)
+                    </span>
+                    <InteractiveText
+                      text="Eine Lange Rote im Brötchen (frisch vom Grill, mit oder ohne Zwiebeln!)"
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs sm:text-sm font-medium text-[#f5efe3]"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => setMarketAddSausage((v) => !v)}
+                    className={`shrink-0 rounded-full border px-3.5 py-1.5 font-mono text-[11px] font-semibold transition cursor-pointer ${
+                      marketAddSausage
+                        ? 'border-[#7bc99f] bg-[#7bc99f] text-[#110f0d]'
+                        : 'border-[#f5efe3]/25 bg-white/6 text-[#e6dccb]'
+                    }`}
+                  >
+                    {marketAddSausage ? 'Mit dabei ✓ (+4,00 €)' : 'Hinzufügen (+4,00 €)'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+                <div>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9c907f] block">
+                    Gesamtbetrag (Barzahlung)
+                  </span>
+                  <span className="font-mono text-lg font-bold text-[#e6c589]">
+                    {total.toFixed(2).replace('.', ',')} €
+                  </span>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onMarketBuy?.({
+                      boughtSausage: marketAddSausage,
+                      cost: total,
+                      label: marketAddSausage
+                        ? 'Münstermarkt (Bergkäse, Trauben & Lange Rote)'
+                        : 'Münstermarkt (Bergkäse & Trauben)',
+                    })
+                  }
+                  className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2.5 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+                >
+                  <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                  Bar bezahlen · Weiter
+                </button>
+              </div>
+            </div>
+          );
+        })()}
+
+        {/* ================================================================ */}
+        {/* EPISODE 7 PROP 2: Pure-German Freiburg Wetterbericht Forecast    */}
+        {/* ================================================================ */}
+        {propId === 'freiburg_wetter_app' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#162330] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7db4e8]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7db4e8]/35 bg-[#7db4e8]/14">
+                  <CloudSun className="w-5 h-5 text-[#8ec0f0]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8ec0f0]">
+                    Wetterbericht · Freiburg im Breisgau
+                  </p>
+                  <InteractiveText
+                    text="Wochenend-Wetter & Hinweis zur Sonntagsruhe"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 grid gap-3 sm:grid-cols-3 bg-[#14110f]">
+              {[
+                {
+                  day: 'Heute · Samstag',
+                  temp: '16 °C',
+                  desc: 'Sonnig am Vormittag, oben auf dem Schlossberg kühl und windig!',
+                  accent: 'text-[#e6c589]',
+                },
+                {
+                  day: 'Morgen · Sonntag',
+                  temp: '11 °C',
+                  desc: 'Bewölkt und abends regnerisch. Hinweis: Sonntagsruhe — Geschäfte geschlossen!',
+                  accent: 'text-[#8ec0f0]',
+                },
+                {
+                  day: 'Montag',
+                  temp: '13 °C',
+                  desc: 'Kühl am Morgen, später freundlich. Warme Jacke und Schal mitnehmen!',
+                  accent: 'text-[#8fd8b0]',
+                },
+              ].map((w) => (
+                <div
+                  key={w.day}
+                  className="rounded-xl border border-[#f5efe3]/12 bg-[#1a1816] p-4 space-y-2"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9c907f] block">
+                    {w.day}
+                  </span>
+                  <span className={`font-mono text-2xl font-bold block ${w.accent}`}>
+                    {w.temp}
+                  </span>
+                  <InteractiveText
+                    text={w.desc}
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs text-[#e6dccb] leading-relaxed"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+              <p className="text-xs text-[#9c907f]">
+                Brrr — der Herbstwind auf dem Schlossberg wird frisch!
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+              >
+                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                Handy einstecken · Weiter
               </button>
             </div>
           </div>

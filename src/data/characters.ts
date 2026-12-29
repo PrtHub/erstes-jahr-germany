@@ -114,4 +114,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/lukas_stein.jpg',
     bio: 'Cheerful, outdoorsy Freiburg geography student who knows every Black Forest trail and coffee spot on campus.',
   },
+  frau_bauer: {
+    id: 'frau_bauer',
+    name: 'Frau Renate Bauer',
+    role: 'Marktfrau · Münstermarkt',
+    defaultRegister: 'Sie',
+    accentColor: '#d4a353',
+    portraitUrl: '/assets/portraits/frau_bauer.jpg',
+    bio: 'Lively Black Forest farm-stand vendor famous for her Bergkäse samples and „Darf’s ein bisschen mehr sein?“',
+  },
 };

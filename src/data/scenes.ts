@@ -113,4 +113,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/uni_courtyard.jpg',
     defaultLighting: 'morning_gold',
   },
+  muenstermarkt: {
+    id: 'muenstermarkt',
+    title: 'Freiburger Münstermarkt',
+    subtitle: 'Tag 8 · Samstag · 10:15 Uhr',
+    locationDe: 'Am Münster · Marktstand',
+    backdropUrl: '/assets/scenes/muenstermarkt.jpg',
+    defaultLighting: 'morning_gold',
+  },
+  schlossberg_view: {
+    id: 'schlossberg_view',
+    title: 'Schlossberg · Aussichtspunkt',
+    subtitle: 'Tag 8 · Samstag · 12:10 Uhr',
+    locationDe: 'Blick über Freiburg',
+    backdropUrl: '/assets/scenes/schlossberg_view.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
 };

@@ -23,6 +23,8 @@ export type MusicThemeId =
   | 'freiburg_altstadt_sunset'
   | 'mensa_hall'
   | 'uni_courtyard'
+  | 'muenstermarkt'
+  | 'schlossberg_view'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -122,6 +124,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Ankunft in der StuSie',
     subtitle: 'Uni-Innenhof · Kaffeepause',
     audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  muenstermarkt: {
+    id: 'muenstermarkt',
+    titleDe: 'Morgen am Gleis',
+    subtitle: 'Samstag · Münstermarkt',
+    audioUrl: '/assets/audio/01_morgen_am_gleis.mp3',
+  },
+  schlossberg_view: {
+    id: 'schlossberg_view',
+    titleDe: 'Abendlicht über Freiburg',
+    subtitle: 'Schlossberg · Panorama',
+    audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
   },
   autopsy: {
     id: 'autopsy',

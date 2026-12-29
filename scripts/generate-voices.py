@@ -32,6 +32,7 @@ SPEAKER_VOICES = {
     "kevin": ("de-DE-ChristophNeural", "+7%"),
     "herr_bergmann": ("de-CH-JanNeural", "-5%"),
     "lukas": ("de-AT-JonasNeural", "+3%"),
+    "frau_bauer": ("de-AT-IngridNeural", "+2%"),
     "pa": ("de-DE-TanjaNeural", "-4%"),
     "narrator": ("de-DE-AmalaNeural", "-3%"),
 }

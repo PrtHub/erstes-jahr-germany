@@ -4,6 +4,7 @@ import ep03InkSource from './ep03.ink?raw';
 import ep04InkSource from './ep04.ink?raw';
 import ep05InkSource from './ep05.ink?raw';
 import ep06InkSource from './ep06.ink?raw';
+import ep07InkSource from './ep07.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -35,6 +36,11 @@ import {
   EP06_SATZBAU,
   EP06_UPGRADES,
 } from './ep06.meta';
+import {
+  EP07_PHONE_MESSAGES,
+  EP07_SATZBAU,
+  EP07_UPGRADES,
+} from './ep07.meta';
 import type {
   EpisodeSummaryMeta,
   PhoneMessage,
@@ -147,6 +153,21 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 84,
     nextEpisodeTeaser:
       'Campus friends & Saturday plans locked in! Next up in Episode 07: Saturday morning at the Freiburger Münstermarkt & Schlossberg.',
+  },
+  7: {
+    number: 7,
+    inkSource: ep07InkSource,
+    meta: SEASON_1_EPISODES[6],
+    phoneMessages: EP07_PHONE_MESSAGES,
+    satzbau: EP07_SATZBAU,
+    upgrades: EP07_UPGRADES,
+    defaultScene: 'muenstermarkt',
+    heroBackdropUrl: '/assets/scenes/schlossberg_view.jpg',
+    autopsyBackdropUrl: '/assets/scenes/schlossberg_view.jpg',
+    startingEuros: 423.33,
+    startingKultur: 88,
+    nextEpisodeTeaser:
+      'Münstermarkt & Schlossberg conquered! Next up in Episode 08: that icy wind caught up with you — „Ich habe Fieber!“ (Hausarzt & Apotheke).',
   },
 };
 
