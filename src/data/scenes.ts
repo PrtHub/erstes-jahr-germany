@@ -129,4 +129,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/schlossberg_view.jpg',
     defaultLighting: 'daylight_crisp',
   },
+  hausarzt_praxis: {
+    id: 'hausarzt_praxis',
+    title: 'Hausarztpraxis Dr. Lindner',
+    subtitle: 'Tag 10 · Montag · 09:40 Uhr',
+    locationDe: 'Sprechzimmer · Stühlinger',
+    backdropUrl: '/assets/scenes/hausarzt_praxis.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
+  apotheke_freiburg: {
+    id: 'apotheke_freiburg',
+    title: 'Löwen-Apotheke Freiburg',
+    subtitle: 'Tag 10 · Montag · 10:35 Uhr',
+    locationDe: 'An der Apotheken-Theke',
+    backdropUrl: '/assets/scenes/apotheke_freiburg.jpg',
+    defaultLighting: 'morning_gold',
+  },
 };

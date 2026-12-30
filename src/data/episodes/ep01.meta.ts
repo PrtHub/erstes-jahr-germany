@@ -129,12 +129,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 8,
     titleDe: 'Ich habe Fieber!',
     titleEn: 'I Have a Fever!',
-    setting: 'Hausarztpraxis & Apotheke',
+    setting: 'Hausarztpraxis & Löwen-Apotheke',
     day: 10,
-    playable: false,
-    grammarGoals: ['sollen', 'Präteritum (war/hatte)', 'Temporale Präpositionen'],
-    a1Skills: ['Book a doctor Termin & describe symptoms'],
-    description: 'An autumn cold strikes. Cancel plans on DeutschPhone and understand pharmacy dosages.',
+    playable: true,
+    grammarGoals: ['Modalverb sollen', 'Präteritum (war / hatte)', 'Temporale Präpositionen (am/um/seit/von…bis)', 'Arzt & Apotheke'],
+    a1Skills: [
+      'Navigate a real German Hausarztpraxis (Akutsprechstunde, Versichertenkarte & Krankschreibung)',
+      'Describe symptoms & past onset with Präteritum (war/hatte) and „seit“',
+      'Understand doctor advice with modal „sollen“ („Sie sollen im Bett bleiben“)',
+      'Decode a German pharmacy prescription & dosage label („3× täglich nach dem Essen“)',
+    ],
+    description:
+      'That icy Schlossberg wind caught up with you. Present your Versichertenkarte at Dr. Lindner’s clinic, explain your symptoms in German, and decode your dosage at the Apotheke.',
   },
   {
     number: 9,

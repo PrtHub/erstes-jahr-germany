@@ -123,4 +123,22 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/frau_bauer.jpg',
     bio: 'Lively Black Forest farm-stand vendor famous for her Bergkäse samples and „Darf’s ein bisschen mehr sein?“',
   },
+  dr_lindner: {
+    id: 'dr_lindner',
+    name: 'Dr. Sabine Lindner',
+    role: 'Hausärztin · Praxis Stühlinger',
+    defaultRegister: 'Sie',
+    accentColor: '#7bc99f',
+    portraitUrl: '/assets/portraits/dr_lindner.jpg',
+    bio: 'Calm, thorough Freiburg family doctor who speaks clear, reassuring German with international students.',
+  },
+  apotheker_kramer: {
+    id: 'apotheker_kramer',
+    name: 'Herr Thomas Kramer',
+    role: 'Apotheker · Löwen-Apotheke',
+    defaultRegister: 'Sie',
+    accentColor: '#7db4e8',
+    portraitUrl: '/assets/portraits/apotheker_kramer.jpg',
+    bio: 'Helpful Freiburg pharmacist who makes sure every patient understands their dosage instructions.',
+  },
 };

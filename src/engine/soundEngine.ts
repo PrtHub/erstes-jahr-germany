@@ -25,6 +25,8 @@ export type MusicThemeId =
   | 'uni_courtyard'
   | 'muenstermarkt'
   | 'schlossberg_view'
+  | 'hausarzt_praxis'
+  | 'apotheke_freiburg'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -136,6 +138,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Abendlicht über Freiburg',
     subtitle: 'Schlossberg · Panorama',
     audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
+  },
+  hausarzt_praxis: {
+    id: 'hausarzt_praxis',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'Hausarztpraxis Dr. Lindner',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  apotheke_freiburg: {
+    id: 'apotheke_freiburg',
+    titleDe: 'Morgen am Gleis',
+    subtitle: 'Löwen-Apotheke Freiburg',
+    audioUrl: '/assets/audio/01_morgen_am_gleis.mp3',
   },
   autopsy: {
     id: 'autopsy',
