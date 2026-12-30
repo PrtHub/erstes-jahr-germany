@@ -11,8 +11,8 @@ VAR market_extra_ok = true
 # register: narrator
 # phone_ping: lukas_ep7_market_here
 # vocab: der_muenstermarkt, der_marktstand, das_obst, der_bergkaese
-# english: Day 8, Saturday, 10:15 AM. Striped red-and-white market umbrellas bloom across the cobblestone square right beneath the towering Freiburger Münster.
-Tag 8, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.
+# english: Day 13, Saturday, 10:15 AM. Striped red-and-white market umbrellas bloom across the cobblestone square right beneath the towering Freiburger Münster.
+Tag 13, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.
 
 # speaker: frau_bauer
 # mood: warm

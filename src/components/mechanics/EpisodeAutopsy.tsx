@@ -44,7 +44,7 @@ export function EpisodeAutopsy({ onReplay, onPlayNextEpisode }: EpisodeAutopsyPr
           <div>
             <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-[#d4a353]">
               Episode {String(bundle.number).padStart(2, '0')} · Auswertung · Tag {bundle.meta.day}{' '}
-              / 14
+              / 30
             </p>
             <h1 className="mt-2 font-editorial text-3xl sm:text-4xl font-medium tracking-tight text-[#f5efe3]">
               „{bundle.meta.titleDe}“

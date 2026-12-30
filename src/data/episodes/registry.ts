@@ -5,6 +5,7 @@ import ep04InkSource from './ep04.ink?raw';
 import ep05InkSource from './ep05.ink?raw';
 import ep06InkSource from './ep06.ink?raw';
 import ep07InkSource from './ep07.ink?raw';
+import ep08InkSource from './ep08.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -42,6 +43,11 @@ import {
   EP07_UPGRADES,
 } from './ep07.meta';
 import {
+  EP08_PHONE_MESSAGES,
+  EP08_SATZBAU,
+  EP08_UPGRADES,
+} from './ep08.meta';
+import {
   EP01_TYPED,
   EP02_TYPED,
   EP03_TYPED,
@@ -49,6 +55,7 @@ import {
   EP05_TYPED,
   EP06_TYPED,
   EP07_TYPED,
+  EP08_TYPED,
 } from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
@@ -186,6 +193,22 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 88,
     nextEpisodeTeaser:
       'Münstermarkt & Schlossberg conquered! Next up in Episode 08: that icy wind caught up with you — „Ich habe Fieber!“ (Hausarzt & Apotheke).',
+  },
+  8: {
+    number: 8,
+    inkSource: ep08InkSource,
+    meta: SEASON_1_EPISODES[7],
+    phoneMessages: EP08_PHONE_MESSAGES,
+    satzbau: EP08_SATZBAU,
+    typedReplies: EP08_TYPED,
+    upgrades: EP08_UPGRADES,
+    defaultScene: 'hausarzt_praxis',
+    heroBackdropUrl: '/assets/scenes/apotheke_freiburg.jpg',
+    autopsyBackdropUrl: '/assets/scenes/apotheke_freiburg.jpg',
+    startingEuros: 412.93,
+    startingKultur: 90,
+    nextEpisodeTeaser:
+      'Doctor & Apotheke mastered! Next up in Episode 09: 3 days left on your Anmeldung clock — „Wo ist das Formular?“',
   },
 };
 

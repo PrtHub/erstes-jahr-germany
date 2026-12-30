@@ -14,9 +14,11 @@ import {
   Compass,
   CreditCard,
   FileText,
+  Pill,
   Receipt,
   Recycle,
   Scale,
+  Stethoscope,
   TrainFront,
   Trash2,
   UtensilsCrossed,
@@ -54,6 +56,12 @@ export interface MarketPurchaseResult {
   label: string;
 }
 
+export interface ApothekePayResult {
+  understoodDosage: boolean;
+  cost: number;
+  label: string;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -67,6 +75,7 @@ interface PropInspectorProps {
   onBakeryPay?: (result: BakeryCheckoutResult) => void;
   onMensaSelect?: (result: MensaOrderResult) => void;
   onMarketBuy?: (result: MarketPurchaseResult) => void;
+  onApothekePay?: (result: ApothekePayResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -180,6 +189,7 @@ export function PropInspector({
   onBakeryPay,
   onMensaSelect,
   onMarketBuy,
+  onApothekePay,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -190,6 +200,7 @@ export function PropInspector({
   const [trashErrorMsg, setTrashErrorMsg] = useState<string | null>(null);
   const [mensaUseCard, setMensaUseCard] = useState(true);
   const [marketAddSausage, setMarketAddSausage] = useState(true);
+  const [dosageChoice, setDosageChoice] = useState<'nach' | 'vor' | null>(null);
 
   useEffect(() => {
     setDecodedWord(null);
@@ -201,6 +212,7 @@ export function PropInspector({
     setTrashErrorMsg(null);
     setMensaUseCard(true);
     setMarketAddSausage(true);
+    setDosageChoice(null);
   }, [propId]);
 
   useEffect(() => {
@@ -1360,7 +1372,7 @@ export function PropInspector({
                       REWE MARKT FREIBURG
                     </p>
                     <p className="text-[10px] text-[#9c907f] mt-0.5">
-                      Kasse 02 · Bediener: Kevin B. · Tag 3 · 16:31
+                      Kasse 02 · Bediener: Kevin B. · Tag 4 · 16:31
                     </p>
                   </div>
 
@@ -2205,6 +2217,239 @@ export function PropInspector({
               >
                 <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                 Handy einstecken · Weiter
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 8 PROP 1: Pure-German Hausarztpraxis Sprechzeiten Plaque */}
+        {/* ================================================================ */}
+        {propId === 'praxis_sprechstunde' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#152421] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7bc99f]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7bc99f]/35 bg-[#7bc99f]/14">
+                  <Stethoscope className="w-5 h-5 text-[#8fd8b0]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8fd8b0]">
+                    Praxis Dr. med. Sabine Lindner · Allgemeinmedizin
+                  </p>
+                  <InteractiveText
+                    text="Sprechzeiten & Akutsprechstunde (Alle Kassen)"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-3 bg-[#14110f]">
+              {[
+                {
+                  label: 'Reguläre Sprechzeiten',
+                  text: 'Montag bis Freitag: von 08:00 bis 12:00 Uhr · Dienstag & Donnerstag: von 15:00 bis 18:00 Uhr.',
+                },
+                {
+                  label: 'Offene Akutsprechstunde (ohne Termin)',
+                  text: 'Jeden Vormittag ab 09:30 Uhr bei Fieber, Husten oder akuten Schmerzen.',
+                },
+                {
+                  label: 'Wichtiger Hinweis für Kassenpatienten',
+                  text: 'Bitte am Empfang immer sofort Ihre elektronische Versichertenkarte vorzeigen!',
+                },
+              ].map((block) => (
+                <div
+                  key={block.label}
+                  className="rounded-xl border border-[#f5efe3]/12 bg-[#1a1816] p-4 space-y-1"
+                >
+                  <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8fd8b0] block">
+                    {block.label}
+                  </span>
+                  <InteractiveText
+                    text={block.text}
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#f5efe3]"
+                  />
+                </div>
+              ))}
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+              <p className="text-xs text-[#9c907f]">
+                Es ist 09:40 Uhr — die Akutsprechstunde läuft gerade!
+              </p>
+              <button
+                type="button"
+                onClick={onClose}
+                className="inline-flex items-center gap-2 rounded-full bg-[#f5efe3] hover:bg-[#e6c589] px-5 py-2 text-xs font-semibold tracking-wide text-[#110f0d] transition cursor-pointer shrink-0"
+              >
+                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                Praxis betreten · Weiter
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 8 PROP 2: Löwen-Apotheke Dosage Label & Checkout         */}
+        {/* ================================================================ */}
+        {propId === 'apotheke_dosierung' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#261a18] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#e88c7d]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e88c7d]/35 bg-[#e88c7d]/14">
+                  <Pill className="w-5 h-5 text-[#f0a092]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f0a092]">
+                    Löwen-Apotheke Freiburg · Rezept & Packung
+                  </p>
+                  <InteractiveText
+                    text="Dosierung & Einnahme · Bitte genau prüfen"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#f5efe3]/14 bg-[#1b1714] p-4 space-y-3">
+                <div className="flex items-baseline justify-between gap-2 border-b border-dashed border-[#f5efe3]/12 pb-2.5">
+                  <InteractiveText
+                    text="Halstabletten (Rezept-Zuzahlung): 3× täglich 1 Tablette nach dem Essen mit viel Wasser."
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#f5efe3]"
+                  />
+                  <span className="font-mono text-sm font-semibold text-[#e6c589] shrink-0">
+                    5,00 €
+                  </span>
+                </div>
+                <div className="flex items-baseline justify-between gap-2">
+                  <InteractiveText
+                    text="Kräuter-Hustensaft: Abends 1 Löffel vor dem Schlafen — nicht auf leeren Magen!"
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#f5efe3]"
+                  />
+                  <span className="font-mono text-sm font-semibold text-[#e6c589] shrink-0">
+                    7,50 €
+                  </span>
+                </div>
+              </div>
+
+              {/* Active Comprehension Verification before checkout */}
+              <div className="space-y-2">
+                <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353]">
+                  Herr Kramer fragt: Wann nehmen Sie die Halstabletten?
+                </p>
+                <div className="grid gap-2 sm:grid-cols-2">
+                  <button
+                    type="button"
+                    onClick={() => setDosageChoice('nach')}
+                    className={`rounded-xl border px-4 py-3 text-left text-xs sm:text-sm font-medium transition cursor-pointer ${
+                      dosageChoice === 'nach'
+                        ? 'border-[#7bc99f] bg-[#7bc99f]/18 text-[#f5efe3]'
+                        : 'border-[#f5efe3]/14 bg-[#1a1613] text-[#c8bca8] hover:border-[#d4a353]'
+                    }`}
+                  >
+                    3× täglich <strong>nach dem Essen</strong>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setDosageChoice('vor')}
+                    className={`rounded-xl border px-4 py-3 text-left text-xs sm:text-sm font-medium transition cursor-pointer ${
+                      dosageChoice === 'vor'
+                        ? 'border-[#e88c7d] bg-[#e88c7d]/16 text-[#f5efe3]'
+                        : 'border-[#f5efe3]/14 bg-[#1a1613] text-[#c8bca8] hover:border-[#d4a353]'
+                    }`}
+                  >
+                    3× täglich <strong>vor dem Essen</strong> (leerer Magen)
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <div className="flex items-center justify-between gap-3 border-t border-[#f5efe3]/8 bg-[#110f0d] px-6 py-4">
+              <div>
+                <span className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9c907f] block">
+                  Gesamt (Zuzahlung + Hustensaft)
+                </span>
+                <span className="font-mono text-lg font-bold text-[#e6c589]">12,50 €</span>
+              </div>
+              <button
+                type="button"
+                disabled={!dosageChoice}
+                onClick={() =>
+                  onApothekePay?.({
+                    understoodDosage: dosageChoice === 'nach',
+                    cost: 12.5,
+                    label: 'Löwen-Apotheke (Halstabletten & Hustensaft)',
+                  })
+                }
+                className={`inline-flex items-center gap-2 rounded-full px-5 py-2.5 text-xs font-semibold tracking-wide transition shrink-0 ${
+                  dosageChoice
+                    ? 'bg-[#f5efe3] hover:bg-[#e6c589] text-[#110f0d] cursor-pointer'
+                    : 'bg-white/10 text-[#7d7263] cursor-not-allowed'
+                }`}
+              >
+                <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
+                12,50 € bezahlen · Weiter
               </button>
             </div>
           </div>

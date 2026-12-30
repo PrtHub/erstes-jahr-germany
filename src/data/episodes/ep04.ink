@@ -14,8 +14,8 @@ VAR tried_card_bakery = false
 # register: narrator
 # phone_ping: jonas_ep4_meeting
 # vocab: der_supermarkt, der_pfandautomat, die_flasche
-# english: Day 3, 4:10 PM. Inside the bustling REWE supermarket, Jonas waves from next to the humming bottle-return machine with a clinking tote bag.
-Tag 3, 16:10 Uhr. Im vollen REWE-Supermarkt winkt Jonas neben dem summenden Pfandautomat mit einer klirrenden Tasche.
+# english: Day 4, Thursday, 4:10 PM. Inside the bustling REWE supermarket, Jonas waves from next to the humming bottle-return machine with a clinking tote bag.
+Tag 4, Donnerstag, 16:10 Uhr. Im vollen REWE-Supermarkt winkt Jonas neben dem summenden Pfandautomat mit einer klirrenden Tasche.
 
 # speaker: jonas
 # mood: friendly

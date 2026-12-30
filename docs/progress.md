@@ -315,7 +315,29 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Switched Herr Bergmann (`de-DE-ConradNeural -9%`), Lukas (`de-DE-KillianNeural +6%`), and Frau Bauer (`de-DE-TanjaNeural +4%`) to 100% pure `de-DE` voices (now **192 cached neural clips** in `src/data/voiceManifest.json`).
 - Smoke-tested all 7 episodes (`ep01.ink`–`ep07.ink`) with injected cross-episode memory & typed reply checks, unit-tested all 8 `germanMatcher` diagnostic cases (8/8 PASS), and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
 
+### 26. Built Episode 8 (*„Ich habe Fieber!“*) — *Hausarztpraxis*, *Apotheke*, *Präteritum* (`war/hatte`) & `sollen`
+- Added new cast & location data (`src/data/characters.ts`, `src/data/scenes.ts`, `src/engine/soundEngine.ts`, `src/data/episodes/registry.ts`, `src/data/episodes/ep01.meta.ts`, `src/components/TitleScreen.tsx`) for **Dr. Sabine Lindner** (*Hausärztin* in Stühlinger) and **Herr Thomas Kramer** (*Apotheker* at *Löwen-Apotheke*, Tag 10 / 14).
+- Generated **4 new Franco-Belgian watercolor-and-ink illustrations**:
+  - `public/assets/portraits/dr_lindner.jpg` — Dr. Sabine Lindner in tailored white coat, muted teal blouse, and navy stethoscope.
+  - `public/assets/portraits/apotheker_kramer.jpg` — Herr Thomas Kramer in wire-rimmed glasses and crisp white pharmacist coat.
+  - `public/assets/scenes/hausarzt_praxis.jpg` — Bright, reassuring Freiburg family doctor's *Sprechzimmer* with pale-oak desk, botanical prints, teal exam bench, and autumn trees outside.
+  - `public/assets/scenes/apotheke_freiburg.jpg` — Warm oak-and-brass *Löwen-Apotheke* interior with apothecary drawer cabinets, amber glass bottles, herbal tea tins, and sunlit arched windows.
+- Expanded `src/data/dictionary.ts` with 25+ Episode 8 Goethe A1 medical, healthcare, *Präteritum*, and temporal-preposition entries (`Hausarztpraxis`, `Fieber`, `Erkältung`, `Sprechstunde / Akutsprechstunde`, `Versichertenkarte`, `Kassenpatient`, `Krankenkasse`, `Halsschmerzen`, `Kopfschmerzen`, `Husten`, `Rezept`, `Krankschreibung (AU)`, `Apotheke`, `Apotheker`, `Tablette`, `Hustensaft`, `Dosierung`, `Zuzahlung`, `Gute Besserung`, `seit`, `gestern`, `war / hatte`) — verified 0 missing `# vocab:` IDs.
+- Authored the complete two-act Episode 8 screenplay (`src/data/episodes/ep08.ink`, `ep08.meta.ts`, `EP08_TYPED` in `typedChallenges.ts`) and 2 pure-German interactive props in `src/components/mechanics/PropInspector.tsx` (wired via `handleApothekePay` in `src/App.tsx`):
+  - **Act 1 (*Hausarztpraxis Dr. Lindner*):** Pure-German **`praxis_sprechstunde`** door hours plaque (`von 08:00 bis 12:00 Uhr`, `ab 09:30 Uhr`) → `Versichertenkarte` vs. `UniCard` check-in → **Typed German Reply** (`ep08_type_symptoms`, typing your symptoms + `seit` yourself!) → **Satzbau #1** *Präteritum* (`Am Samstag war ich auf dem Schlossberg, und gestern hatte ich Fieber.`) → `sollen` advice + free `Krankschreibung (AU)` decision.
+  - **Act 2 (*Löwen-Apotheke Freiburg*):** Interactive **`apotheke_dosierung`** prescription & dosage comprehension check (`3× täglich nach dem Essen` vs. empty stomach) with live **`€12.50`** checkout deduction → **Satzbau #2** modal `sollen` (`Ich soll die Tabletten dreimal täglich nach dem Essen nehmen.`) → Mina's *DeutschPhone* alert teasing **Episode 9 („Wo ist das Formular?“ — only 4 days left for *Anmeldung* & Herr Hoffmann's *Wohnungsgeberbestätigung*!)**.
+- Generated **20 new pure `de-DE` studio neural voice clips** via `scripts/generate-voices.py` (Dr. Lindner `de-DE-KatjaNeural -4%`, Herr Kramer `de-DE-ChristophNeural -3%` — now **212 total cached pure `de-DE` clips** across Episodes 1–8 in `src/data/voiceManifest.json`).
+- Smoke-tested all 3 major Episode 8 Ink branches via Node + `inkjs/full` (zero compiler errors, zero empty beats, all props, Satzbaus, typed reply, and upgrades verified) and confirmed clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
+### 27. Re-Paced Season 1 to Realistic 30-Day Calendar (*„Der erste Monat in Freiburg“*)
+- Expanded Season 1's story calendar from a cramped 14-day timeline to a human, calendar-accurate **30-day first month (`Tag X / 30`)** across `HudBar.tsx`, `EpisodeAutopsy.tsx`, `TitleScreen.tsx`, `PropInspector.tsx`, `scenes.ts`, `ep01.meta.ts`, `ep04.ink`–`ep08.ink`, `ep08.meta.ts`, and `docs/season1-freiburg-map.md`:
+  - **Week 1:** Ep 01–02 (*Tag 1 · Montag*), Ep 03 (*Tag 2 · Dienstag*), Ep 04 (*Tag 4 · Donnerstag*).
+  - **Week 2:** Ep 05 (*Tag 8 · Montag*), Ep 06 (*Tag 10 · Mittwoch*), Ep 07 (*Tag 13 · Samstag* — real Saturday *Münstermarkt*!).
+  - **Week 3:** Ep 08 (*Tag 15 · Montag* — real Monday doctor/pharmacy visit + genuine days to recover on *Krankschreibung*).
+  - **Week 4:** Ep 09 (*Tag 24 · Mittwoch*) & Ep 10 (*Tag 28 · Montag* — real-world *Bürgeramt Anmeldung* appointment after booking within the 14-day legal window!).
+- Regenerated the 5 updated narrator opening date voice clips (`python scripts/generate-voices.py`) and verified clean `npm run build` (`tsc -b && vite build` → 0 errors).
+
 ---
 
 ## Next Up
-- Build **Episode 8 (*„Ich habe Fieber!“*)** at *Hausarztpraxis & Apotheke* — full depth with typed German reply, cross-episode callbacks, `sollen` advice, *Präteritum* `war / hatte`, temporal prepositions (`am / um / seit`), and pure-German pharmacy dosage decoding!
+- Build **Episode 9 (*„Wo ist das Formular?“*, Tag 24 · Mittwoch)** — *Perfekt* (`haben / sein` + *Partizip II*), Position-0 connectors (`und / aber / oder / denn`), dates & ordinals, retracing your missing *Wohnungsgeberbestätigung* with Herr Hoffmann (where your Ep 2 & Ep 5 relationship directly pays off!), and filling the real-style *Anmeldeformular* with Mina!

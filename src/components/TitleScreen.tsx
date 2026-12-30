@@ -81,9 +81,9 @@ export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) 
             </h1>
 
             <p className="mt-5 max-w-xl text-base sm:text-lg text-[#e6dccb]/90 leading-relaxed font-normal">
-              Two suitcases, €450, fourteen days until your <em>Anmeldung</em> — and a city that
-              does not pause for textbook German. Tap every word, decode real signs, and survive
-              your first fortnight in Germany.
+              Two suitcases, €450, your first month in Germany — and a city that does not pause
+              for textbook German. Tap every word, decode real signs, and live through your first
+              thirty days in Freiburg.
             </p>
 
             {/* Minimalist Name Field + Warm Parchment Primary CTA */}
@@ -144,7 +144,7 @@ export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) 
               Programm · Staffel I
             </p>
             <h2 className="mt-1 font-editorial text-2xl sm:text-3xl font-medium text-[#f5efe3]">
-              14 Tage bis zur Anmeldung
+              Der erste Monat · Freiburg (30 Tage)
             </h2>
           </div>
           <span className="font-mono text-xs text-[#9c907f]">

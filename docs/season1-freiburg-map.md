@@ -4,12 +4,12 @@
 
 ---
 
-## 1. Story Arc Overview: "14 Tage bis zur Anmeldung"
+## 1. Story Arc Overview: "Der erste Monat in Freiburg (30 Tage)"
 
-- **Day 1 (Ep 1–2):** Arrival at Freiburg Hbf, navigating the *VAG* tram without getting fined, checking into *StuSie* dorm with *Hausmeister* Herr Hoffmann.
-- **Days 2–4 (Ep 3–5):** First solo errands—surviving Sunday/Monday morning at *Bäckerei Becker*, decoding a high-speed *REWE* checkout + *Pfandautomat*, and shopping fresh produce at the *Münstermarkt*.
-- **Days 5–9 (Ep 6–8):** Building a life—making friends at the *Mensa*, planning a weekend hike into the Black Forest with Jonas & Mina, and surviving an unexpected cold with a visit to the *Apotheke / Arztpraxis*.
-- **Days 10–14 (Ep 9–10):** Bureaucracy & Season Finale—preparing your apartment registration paperwork (*Wohnungsgeberbestätigung* + form), then surviving **Die Anmeldung** at the *Bürgeramt* and catching a platform-changed regional train to celebrate.
+- **Week 1 (Tag 1–4 · Ep 1–4):** Arrival at Freiburg Hbf (*Montag*), navigating the *VAG* tram, checking into *StuSie* dorm with *Hausmeister* Herr Hoffmann, first solo morning at *Bäckerei Becker* (*Dienstag*), and a *REWE* supermarket run (*Donnerstag*).
+- **Week 2 (Tag 8–13 · Ep 5–7):** Settling in & making friends—solving the dorm kitchen *Mülltrennung* crisis and roaming Freiburg's sunset *Altstadt* (*Montag*), lunch & coffee at the *Uni-Mensa* with Jonas, Mina & Lukas (*Mittwoch*), and exploring the Saturday *Münstermarkt* & *Schlossberg* panorama (*Samstag*, Tag 13).
+- **Week 3 (Tag 15 · Ep 8):** Autumn cold & real recovery—surviving a German *Hausarztpraxis* visit & *Löwen-Apotheke* run (*Montag*, Tag 15) and actually getting time to recover on your *Krankschreibung*.
+- **Week 4 (Tag 24–28 · Ep 9–10):** Bureaucracy & Season Finale—fully recovered, tracking down Herr Hoffmann's signed *Wohnungsgeberbestätigung* and filling the *Anmeldeformular* (*Mittwoch*, Tag 24), then surviving your booked **Die Anmeldung** appointment at *Rathaus im Stühlinger* (*Montag*, Tag 28) and catching a celebration train!
 
 ---
 

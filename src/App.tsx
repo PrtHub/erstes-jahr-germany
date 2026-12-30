@@ -19,6 +19,7 @@ import { HudBar } from './components/stage/HudBar';
 import { DialogueBox } from './components/dialogue/DialogueBox';
 import {
   PropInspector,
+  type ApothekePayResult,
   type BakeryCheckoutResult,
   type MarketPurchaseResult,
   type MensaOrderResult,
@@ -481,6 +482,19 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleApothekePay = (result: ApothekePayResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('understood_dosage', result.understoodDosage);
+    adjustEuros(-result.cost, result.label, '10:42');
+    soundEngine.playEuro();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -585,6 +599,7 @@ export default function App() {
           onBakeryPay={handleBakeryPay}
           onMensaSelect={handleMensaSelect}
           onMarketBuy={handleMarketBuy}
+          onApothekePay={handleApothekePay}
         />
       )}
 

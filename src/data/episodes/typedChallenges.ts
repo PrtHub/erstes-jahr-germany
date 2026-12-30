@@ -321,3 +321,48 @@ export const EP07_TYPED: Record<string, TypedReplyChallenge> = {
     kulturBonus: 6,
   },
 };
+
+export const EP08_TYPED: Record<string, TypedReplyChallenge> = {
+  ep08_type_symptoms: {
+    id: 'ep08_type_symptoms',
+    promptEn:
+      'Tell Dr. Lindner your symptoms and since when in German! (e.g., „Seit Sonntag habe ich Fieber und Halsschmerzen.“ or „Ich habe seit gestern Kopfschmerzen und Husten.“)',
+    contextDe: 'Dr. Lindner hört dir ruhig im Sprechzimmer zu:',
+    placeholderDe: 'z. B. Seit Sonntag habe ich Fieber und Halsschmerzen.',
+    modelAnswerDe: 'Seit Sonntag habe ich Fieber und Halsschmerzen.',
+    acceptedAnswers: [
+      'Seit Sonntag habe ich Fieber und Halsschmerzen.',
+      'Ich habe seit Sonntag Fieber und Halsschmerzen.',
+      'Seit gestern habe ich Fieber und Halsschmerzen.',
+      'Ich habe seit gestern Fieber und Kopfschmerzen.',
+      'Seit Sonntag habe ich Kopfschmerzen und Fieber.',
+      'Ich habe Fieber, Husten und Halsschmerzen.',
+      'Gestern hatte ich schon Fieber und Kopfschmerzen.',
+    ],
+    requiredKeywordGroups: [
+      ['habe', 'hatte', 'tut'],
+      ['fieber', 'halsschmerzen', 'kopfschmerzen', 'husten', 'erkaeltung', 'hals', 'kopf'],
+      ['seit', 'gestern', 'sonntag', 'samstag', 'heute'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\b(fever|headache|cough|throat|since|yesterday)\\b',
+        feedbackDe:
+          'Probier es direkt auf Deutsch! „fever“ = Fieber, „since“ = seit, „yesterday“ = gestern.',
+      },
+      {
+        pattern: '\\bich bin fieber\\b',
+        feedbackDe:
+          'Achtung Verb! Im Deutschen sagt man „Ich habe Fieber“ (mit „haben“, nicht „sein“)!',
+      },
+    ],
+    grammarTip:
+      'With „seit“ (since) for something STILL ongoing, German uses Präsens: „Seit Sonntag habe ich Fieber!“ (Verb „habe“ in Position 2 right after „Seit Sonntag“!).',
+    freezeHints: [
+      'Start with „Seit Sonntag“ (or „Seit gestern“) + „habe ich“ + your symptoms (Fieber, Halsschmerzen, Kopfschmerzen, Husten).',
+      'Seit Sonntag habe ich ___ und ___.',
+      'Seit Sonntag habe ich Fieber und Halsschmerzen.',
+    ],
+    kulturBonus: 6,
+  },
+};

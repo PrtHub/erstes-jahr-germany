@@ -14,8 +14,8 @@ VAR rel_hoffmann = 50
 # register: narrator
 # phone_ping: mina_ep5_kitchen
 # vocab: die_kueche, die_muelltrennung, die_tonne, der_mitbewohner
-# english: Day 5, 5:55 PM. Golden afternoon light fills the StuSie shared kitchen. Mina and Jonas stand in front of four color-coded trash bins — and a stern yellow note from Herr Hoffmann.
-Tag 5, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.
+# english: Day 8, Monday, 5:55 PM. Golden afternoon light fills the StuSie shared kitchen. Mina and Jonas stand in front of four color-coded trash bins — and a stern yellow note from Herr Hoffmann.
+Tag 8, Montag, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.
 
 # speaker: mina
 # mood: amused
@@ -230,11 +230,11 @@ Wait — a friendly silver-haired local sitting on the warm stone steps just str
 # xray: v1=Wohnen;v1=sind
 # freeze_hint_1: Warm polite „Sie“ fits perfectly with an older Freiburg local! Ask about the cathedral („Wie alt ist das Münster?“) or the green hills („Wie heißt der Berg dort hinten?“).
 # freeze_hint_2: Express genuine wonder: „Freiburg ist wirklich wunderschön!“
-# freeze_hint_3: „Guten Abend! Ja, ich wohne erst seit fünf Tagen hier — Freiburg ist wirklich wunderschön! Wie alt ist das Münster?“
+# freeze_hint_3: „Guten Abend! Ja, ich wohne erst seit einer Woche hier — Freiburg ist wirklich wunderschön! Wie alt ist das Münster?“
 # english: Are you living newly here in Freiburg, or are you visiting?
 Wohnen Sie neu hier in Freiburg, oder sind Sie zu Besuch?
 
-+ [„Guten Abend! Ja, ich wohne erst seit fünf Tagen hier — Freiburg ist wunderschön! Wie alt ist das Münster?“]
++ [„Guten Abend! Ja, ich wohne erst seit einer Woche hier — Freiburg ist wunderschön! Wie alt ist das Münster?“]
     ~ bergmann_topic = "muenster"
     -> bergmann_muenster
 + [„Guten Abend! Freiburg ist fantastisch! Wie heißt der grüne Berg dort hinten — kann man dort spazieren gehen?“]

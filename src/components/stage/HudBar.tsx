@@ -53,7 +53,7 @@ export function HudBar({ themeId }: HudBarProps) {
                 Ep 0{currentEpisode}
               </span>
               <span className="h-3 w-px bg-[#f5efe3]/15" />
-              <span className="text-xs text-[#c8bca8]">Tag {day} / 14</span>
+              <span className="text-xs text-[#c8bca8]">Tag {day} / 30</span>
             </div>
 
             <span className="hidden md:block h-3.5 w-px bg-[#f5efe3]/15" />

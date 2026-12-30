@@ -605,8 +605,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "narrator::Tag 3, 16:10 Uhr. Im vollen REWE-Supermarkt winkt Jonas neben dem summenden Pfandautomat mit einer klirrenden Tasche.": {
-    "url": "/assets/voices/ep04/ep04_narrator_fa07d212b2.mp3",
+  "narrator::Tag 4, Donnerstag, 16:10 Uhr. Im vollen REWE-Supermarkt winkt Jonas neben dem summenden Pfandautomat mit einer klirrenden Tasche.": {
+    "url": "/assets/voices/ep04/ep04_narrator_08d5b9ea36.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -785,8 +785,8 @@
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
   },
-  "narrator::Tag 5, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.": {
-    "url": "/assets/voices/ep05/ep05_narrator_057fde155a.mp3",
+  "narrator::Tag 8, Montag, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.": {
+    "url": "/assets/voices/ep05/ep05_narrator_6f57bc95a1.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -935,8 +935,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "narrator::Tag 6, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.": {
-    "url": "/assets/voices/ep06/ep06_narrator_8550a57001.mp3",
+  "narrator::Tag 10, Mittwoch, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.": {
+    "url": "/assets/voices/ep06/ep06_narrator_c2a943390a.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -1049,8 +1049,8 @@
     "voice": "de-DE-KillianNeural",
     "isPA": false
   },
-  "narrator::Tag 8, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.": {
-    "url": "/assets/voices/ep07/ep07_narrator_4777b03de8.mp3",
+  "narrator::Tag 13, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.": {
+    "url": "/assets/voices/ep07/ep07_narrator_b12536a6f4.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -1149,6 +1149,126 @@
     "url": "/assets/voices/ep07/ep07_jonas_136bdea5d8.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Tag 15, Montag, 09:40 Uhr. Der kalte Wind vom Schlossberg zeigt Wirkung: Dein Hals tut weh, dein Kopf brummt, und du hast 38,4 Grad Fieber. Du stehst am Eingang der Hausarztpraxis Dr. Lindner.": {
+    "url": "/assets/voices/ep08/ep08_narrator_150fc0ca71.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Du liest die Sprechzeiten an der Tür der Hausarztpraxis Dr. Lindner.": {
+    "url": "/assets/voices/ep08/ep08_narrator_34f015549b.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Guten Morgen! Haben Sie einen Termin, oder kommen Sie zur Akutsprechstunde? Sind Sie Kassenpatient? Bitte einmal Ihre Versichertenkarte!": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_8179559958.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Sehr gut, Ihre Versichertenkarte ist gültig! Nehmen Sie gleich hier im Sprechzimmer Platz — ich schaue sofort nach Ihnen.": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_dbb427bca5.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Gern, ich spreche langsam: Die Versichertenkarte ist Ihre Karte von der Krankenkasse! Ah, da ist sie ja — perfekt! Kommen Sie ins Sprechzimmer.": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_f17a61f271.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Haha, das ist Ihre UniCard für die Mensa! Beim Arzt brauchen wir Ihre Versichertenkarte von der Krankenkasse. Ah — da steckt sie ja! Kommen Sie rein.": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_5fa5a63a5d.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Erzählen Sie mir jetzt ganz in Ruhe: Was tut weh, und seit wann haben Sie Fieber? Wo waren Sie am Wochenende?": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_496463b238.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Schreib Dr. Lindner selbst auf Deutsch, was dir wehtut und seit wann!": {
+    "url": "/assets/voices/ep08/ep08_narrator_7de304294a.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Ah, der kalte Wind auf dem Schlossberg! Sagen Sie den ganzen Verlauf noch einmal mit „war“ und „hatte“.": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_5c17f4f243.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Bilde den Satz im Präteritum mit „war“ und „hatte“!": {
+    "url": "/assets/voices/ep08/ep08_narrator_ce14dacc92.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Ihre Lunge ist frei — es ist eine starke Erkältung. Sie sollen drei Tage im Bett bleiben und viel heißen Tee trinken! Hier ist Ihr Rezept. Brauchen Sie auch eine Krankschreibung für die Uni?": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_1713226c31.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Sehr vernünftig! Ich schreibe Sie von Montag bis Mittwoch krank. Gehen Sie jetzt direkt gegenüber zur Löwen-Apotheke — gute Besserung!": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_7891e0c04d.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "dr_lindner::Gut — denken Sie bei Prüfungen oder einem Job in Deutschland aber immer an die Krankschreibung! Gehen Sie jetzt zur Löwen-Apotheke — gute Besserung!": {
+    "url": "/assets/voices/ep08/ep08_dr_lindner_1499574e4c.mp3",
+    "speaker": "dr_lindner",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::10:35 Uhr. In der warmen Löwen-Apotheke glänzen braune Glasflaschen im Sonnenlicht. Apotheker Herr Thomas Kramer nimmt Ihr Rezept mit einem freundlichen Lächeln entgegen.": {
+    "url": "/assets/voices/ep08/ep08_narrator_caae0181cc.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "apotheker_kramer::Guten Morgen! Hier sind Ihre Halstabletten und ein guter Hustensaft. Lesen Sie bitte genau das Etikett — wann sollen Sie die Tabletten nehmen?": {
+    "url": "/assets/voices/ep08/ep08_apotheker_kramer_b2734d4666.mp3",
+    "speaker": "apotheker_kramer",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "narrator::Du liest die Dosierung auf der Packung und bezahlst in der Löwen-Apotheke.": {
+    "url": "/assets/voices/ep08/ep08_narrator_3a3468c0f6.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "apotheker_kramer::Vorsicht — nicht vor dem Essen! Nehmen Sie die Tabletten immer NACH dem Essen, das schont den Magen!": {
+    "url": "/assets/voices/ep08/ep08_apotheker_kramer_c4eb176cf9.mp3",
+    "speaker": "apotheker_kramer",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "apotheker_kramer::Genau richtig — dreimal täglich nach dem Essen, und abends einen Löffel Hustensaft! Sagen Sie es noch einmal mit „sollen“.": {
+    "url": "/assets/voices/ep08/ep08_apotheker_kramer_00941de616.mp3",
+    "speaker": "apotheker_kramer",
+    "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "narrator::Bestätige die Dosierung mit dem Modalverb „sollen“!": {
+    "url": "/assets/voices/ep08/ep08_narrator_4bf93a63ba.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "apotheker_kramer::Perfekt! Bleiben Sie warm im Bett, trinken Sie viel heißen Tee, und am Donnerstag sind Sie wieder fit! Gute Besserung!": {
+    "url": "/assets/voices/ep08/ep08_apotheker_kramer_157e74dffd.mp3",
+    "speaker": "apotheker_kramer",
+    "voice": "de-DE-ChristophNeural",
     "isPA": false
   }
 }
