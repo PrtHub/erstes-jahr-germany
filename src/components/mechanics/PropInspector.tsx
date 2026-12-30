@@ -14,10 +14,12 @@ import {
   Compass,
   CreditCard,
   FileText,
+  Landmark,
   Pill,
   Receipt,
   Recycle,
   Scale,
+  Smartphone,
   Stethoscope,
   TrainFront,
   Trash2,
@@ -62,6 +64,16 @@ export interface ApothekePayResult {
   label: string;
 }
 
+export interface BankAccountChoiceResult {
+  pickedCampus: boolean;
+}
+
+export interface SimTariffResult {
+  pickedPrepaid: boolean;
+  cost: number;
+  label: string;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -76,6 +88,8 @@ interface PropInspectorProps {
   onMensaSelect?: (result: MensaOrderResult) => void;
   onMarketBuy?: (result: MarketPurchaseResult) => void;
   onApothekePay?: (result: ApothekePayResult) => void;
+  onBankSelect?: (result: BankAccountChoiceResult) => void;
+  onSimSelect?: (result: SimTariffResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -190,6 +204,8 @@ export function PropInspector({
   onMensaSelect,
   onMarketBuy,
   onApothekePay,
+  onBankSelect,
+  onSimSelect,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -1372,7 +1388,7 @@ export function PropInspector({
                       REWE MARKT FREIBURG
                     </p>
                     <p className="text-[10px] text-[#9c907f] mt-0.5">
-                      Kasse 02 · Bediener: Kevin B. · Tag 4 · 16:31
+                      Kasse 02 · Bediener: Kevin B. · Tag 3 · 16:31
                     </p>
                   </div>
 
@@ -2451,6 +2467,228 @@ export function PropInspector({
                 <Check className="w-3.5 h-3.5" strokeWidth={2.2} />
                 12,50 € bezahlen · Weiter
               </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 9 PROP 1: Sparkasse Freiburg Kontomodelle (Campus vs Pay)*/}
+        {/* ================================================================ */}
+        {propId === 'sparkasse_konto_info' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#2b1719] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#e88c7d]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e88c7d]/35 bg-[#e88c7d]/14">
+                  <Landmark className="w-5 h-5 text-[#f0a092]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f0a092]">
+                    Sparkasse Freiburg · Kontoeröffnung
+                  </p>
+                  <InteractiveText
+                    text="Girokonto-Vergleich · Welches Konto passt zu Ihnen?"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 grid gap-3 sm:grid-cols-2 bg-[#14110f]">
+              <div className="flex flex-col justify-between rounded-xl border border-[#7bc99f]/40 bg-[#15201a] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#8fd8b0]">
+                      Girokonto Campus
+                    </span>
+                    <span className="font-mono text-base font-bold text-[#8fd8b0]">
+                      0,00 € / Monat
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="Kontoführung gebührenfrei für Studierende. Inklusive Girocard, deutsche IBAN und Lastschrift für die Miete!"
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#e6dccb] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onBankSelect?.({ pickedCampus: true })}
+                  className="w-full rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  Girokonto Campus wählen (0,00 €)
+                </button>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[#f5efe3]/14 bg-[#1a1613] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#f5efe3]">
+                      Klassik-Konto
+                    </span>
+                    <span className="font-mono text-base font-bold text-[#e6c589]">
+                      6,90 € / Monat
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="Standard-Girokonto mit monatlicher Gebühr. Gleiche Girocard und IBAN wie beim Campus-Konto."
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#c8bca8] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onBankSelect?.({ pickedCampus: false })}
+                  className="w-full rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  Klassik-Konto wählen (6,90 €)
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 9 PROP 2: German Prepaid SIM vs 24-Month Contract Trap   */}
+        {/* ================================================================ */}
+        {propId === 'sim_tarif_karte' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#18222e] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7db4e8]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7db4e8]/35 bg-[#7db4e8]/14">
+                  <Smartphone className="w-5 h-5 text-[#8ec0f0]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8ec0f0]">
+                    Freiburger Handy-Shop · Neue +49 Nummer
+                  </p>
+                  <InteractiveText
+                    text="Mobilfunk-Tarife · Prepaid oder Laufzeitvertrag?"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 grid gap-3 sm:grid-cols-2 bg-[#14110f]">
+              <div className="flex flex-col justify-between rounded-xl border border-[#7bc99f]/40 bg-[#15201a] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#8fd8b0]">
+                      Prepaid-Starterpaket
+                    </span>
+                    <span className="font-mono text-base font-bold text-[#8fd8b0]">
+                      9,99 € / 4 Wo.
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="15 GB Datenvolumen, Allnet-Flat, ohne Vertrag und jederzeit kündbar. Aktivierung sofort nach Ausweis-Prüfung!"
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#e6dccb] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSimSelect?.({
+                      pickedPrepaid: true,
+                      cost: 9.99,
+                      label: 'Handy-Shop (Prepaid SIM-Karte 15 GB)',
+                    })
+                  }
+                  className="w-full rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  Prepaid kaufen (9,99 €)
+                </button>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[#e88c7d]/30 bg-[#1d1514] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#f0a092]">
+                      Premium-Vertrag
+                    </span>
+                    <span className="font-mono text-base font-bold text-[#e6c589]">
+                      29,99 € / Monat
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="Mindestlaufzeit: 24 Monate fester Vertrag! Kündigung erst nach zwei Jahren möglich."
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#c8bca8] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onSimSelect?.({
+                      pickedPrepaid: false,
+                      cost: 9.99,
+                      label: 'Handy-Shop (auf Prepaid gewechselt · 9,99 €)',
+                    })
+                  }
+                  className="w-full rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  24-Monate-Vertrag wählen
+                </button>
+              </div>
             </div>
           </div>
         )}

@@ -366,3 +366,53 @@ export const EP08_TYPED: Record<string, TypedReplyChallenge> = {
     kulturBonus: 6,
   },
 };
+
+export const EP09_TYPED: Record<string, TypedReplyChallenge> = {
+  ep09_type_konto: {
+    id: 'ep09_type_konto',
+    promptEn:
+      'Tell Frau Keller politely in German: “Good morning! I would like to open a bank account (Girokonto) for students.”',
+    contextDe: 'Frau Keller lächelt freundlich am Beratungsplatz der Sparkasse Freiburg:',
+    placeholderDe: 'z. B. Guten Morgen! Ich möchte ein Girokonto für Studierende eröffnen.',
+    modelAnswerDe: 'Guten Morgen! Ich möchte ein Girokonto für Studierende eröffnen.',
+    acceptedAnswers: [
+      'Guten Morgen! Ich möchte ein Girokonto für Studierende eröffnen.',
+      'Ich möchte ein Girokonto für Studierende eröffnen.',
+      'Ich möchte gern ein Girokonto eröffnen.',
+      'Ich möchte ein Girokonto eröffnen, bitte.',
+      'Ich möchte ein Studentenkonto eröffnen.',
+      'Kann ich hier ein Girokonto eröffnen?',
+      'Guten Tag! Ich möchte ein Konto eröffnen.',
+    ],
+    requiredKeywordGroups: [
+      ['moechte', 'kann', 'haette'],
+      ['girokonto', 'konto', 'studentenkonto'],
+      ['eroeffnen', 'brauche', 'bitte'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bich will\\b',
+        feedbackDe:
+          'In einer deutschen Bank lieber höflich mit „Ich möchte gern…“ statt „Ich will“!',
+      },
+      {
+        pattern: '\\b(du|kannst du)\\b',
+        feedbackDe:
+          'Bei einer Bankberaterin immer formelles „Sie“ nutzen — oder „Ich möchte ein Girokonto eröffnen.“!',
+      },
+      {
+        pattern: '\\b(bank account|open|student)\\b',
+        feedbackDe:
+          'Versuch es auf Deutsch! „bank account“ = Girokonto / Konto, „open“ = eröffnen.',
+      },
+    ],
+    grammarTip:
+      'Modal verb bracket in formal banking German: „Ich möchte ein Girokonto eröffnen.“ („möchte“ in Pos 2, infinitive „eröffnen“ at the END!)',
+    freezeHints: [
+      'Use modal verb „Ich möchte“ + „ein Girokonto“ + infinitive „eröffnen“ at the end!',
+      'Guten Morgen! Ich möchte ein ___ für Studierende ___.',
+      'Guten Morgen! Ich möchte ein Girokonto für Studierende eröffnen.',
+    ],
+    kulturBonus: 6,
+  },
+};

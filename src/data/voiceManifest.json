@@ -605,8 +605,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "narrator::Tag 4, Donnerstag, 16:10 Uhr. Im vollen REWE-Supermarkt winkt Jonas neben dem summenden Pfandautomat mit einer klirrenden Tasche.": {
-    "url": "/assets/voices/ep04/ep04_narrator_08d5b9ea36.mp3",
+  "narrator::Tag 3, Mittwoch, 16:10 Uhr. Im vollen REWE-Supermarkt winkt Jonas neben dem summenden Pfandautomat mit einer klirrenden Tasche.": {
+    "url": "/assets/voices/ep04/ep04_narrator_186e887c53.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -785,8 +785,8 @@
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
   },
-  "narrator::Tag 8, Montag, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.": {
-    "url": "/assets/voices/ep05/ep05_narrator_6f57bc95a1.mp3",
+  "narrator::Tag 4, Donnerstag, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.": {
+    "url": "/assets/voices/ep05/ep05_narrator_9e736e11fe.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -935,8 +935,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "narrator::Tag 10, Mittwoch, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.": {
-    "url": "/assets/voices/ep06/ep06_narrator_c2a943390a.mp3",
+  "narrator::Tag 5, Freitag, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.": {
+    "url": "/assets/voices/ep06/ep06_narrator_095323f1a5.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -1049,8 +1049,8 @@
     "voice": "de-DE-KillianNeural",
     "isPA": false
   },
-  "narrator::Tag 13, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.": {
-    "url": "/assets/voices/ep07/ep07_narrator_b12536a6f4.mp3",
+  "narrator::Tag 6, Samstag, 10:15 Uhr. Rot-weiße Marktschirme leuchten auf dem Platz direkt am Freiburger Münster. Der Duft von frischem Bergkäse, Obst und gegrillten Würstchen liegt über dem Markt.": {
+    "url": "/assets/voices/ep07/ep07_narrator_ee86a4d513.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -1151,8 +1151,8 @@
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
   },
-  "narrator::Tag 15, Montag, 09:40 Uhr. Der kalte Wind vom Schlossberg zeigt Wirkung: Dein Hals tut weh, dein Kopf brummt, und du hast 38,4 Grad Fieber. Du stehst am Eingang der Hausarztpraxis Dr. Lindner.": {
-    "url": "/assets/voices/ep08/ep08_narrator_150fc0ca71.mp3",
+  "narrator::Tag 8, Montag, 09:40 Uhr. Der kalte Wind vom Schlossberg zeigt Wirkung: Dein Hals tut weh, dein Kopf brummt, und du hast 38,4 Grad Fieber. Du stehst am Eingang der Hausarztpraxis Dr. Lindner.": {
+    "url": "/assets/voices/ep08/ep08_narrator_fea9083caa.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -1269,6 +1269,120 @@
     "url": "/assets/voices/ep08/ep08_apotheker_kramer_157e74dffd.mp3",
     "speaker": "apotheker_kramer",
     "voice": "de-DE-ChristophNeural",
+    "isPA": false
+  },
+  "narrator::Tag 11, Donnerstag, 10:00 Uhr. Wieder gesund und bereit für zwei wichtige Termine in Woche zwei! Zuerst geht es in die Sparkasse Freiburg an der Kaiser-Joseph-Straße — und dein Handy meldet gerade die Terminbestätigung vom Bürgeramt!": {
+    "url": "/assets/voices/ep09/ep09_narrator_2d9ee754a9.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_keller::Guten Morgen! Herzlich willkommen bei der Sparkasse Freiburg — ich bin Martina Keller. Wie kann ich Ihnen heute helfen?": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_7787a6fa81.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::Schreib Frau Keller selbst auf Deutsch, dass du ein Girokonto für Studierende eröffnen möchtest!": {
+    "url": "/assets/voices/ep09/ep09_narrator_3366d5ac38.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_keller::Sehr gern! Schauen Sie zuerst auf unsere zwei Kontomodelle auf dem Tisch — wählen Sie das richtige Konto für Studierende!": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_0770c54b7b.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::Du vergleichst die zwei Kontomodelle am Tisch von Frau Keller.": {
+    "url": "/assets/voices/ep09/ep09_narrator_bb8a14121a.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_keller::Moment — stopp! Das Klassik-Konto kostet sechs Euro neunzig im Monat! Als Student ist unser Girokonto Campus komplett kostenlos — ich ändere das sofort für Sie!": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_2e03ff4be0.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "frau_keller::Sehr klug! Beim Girokonto Campus zahlen Sie null Euro Gebühren — und Ihre deutsche IBAN bekommen Sie heute sofort!": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_6c284fd02a.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "frau_keller::Jetzt zur Prüfung: Welche Unterlagen haben Sie heute mitgebracht?": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_0acec16144.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::Antworte Frau Keller im Perfekt („Ich habe … mitgebracht.“)!": {
+    "url": "/assets/voices/ep09/ep09_narrator_b1166841a5.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_keller::Wunderbar, Ihr Konto ist offen! Hier ist Ihr Blatt mit der IBAN. Wichtig: Ihre Girocard und Ihre PIN kommen aus Sicherheit in zwei getrennten Briefen per Post!": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_fb7970751d.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "frau_keller::Normalerweise drei bis fünf Werktage — achten Sie nur darauf, dass Ihr Name klar am Briefkasten in der StuSie steht! Einen schönen Tag noch!": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_2d8df3d5ed.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "frau_keller::Genau — in drei bis fünf Tagen liegen beide Briefe in Ihrem StuSie-Briefkasten! Einen schönen Tag noch!": {
+    "url": "/assets/voices/ep09/ep09_frau_keller_d21b5498cf.mp3",
+    "speaker": "frau_keller",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::11:15 Uhr. Zehn Minuten später triffst du Mina in einem sonnigen Handy-Shop in der Altstadt. Endlich Zeit für eine eigene deutsche Nummer mit Plus-Neunundvierzig!": {
+    "url": "/assets/voices/ep09/ep09_narrator_c7ea2e3faf.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Stark, dass dein Konto fertig ist! Pass hier aber gut auf: Unterschreib niemals einen Vertrag über vierundzwanzig Monate — nimm immer Prepaid ohne Vertrag, und halt deinen Reisepass für die Ausweis-Prüfung bereit!": {
+    "url": "/assets/voices/ep09/ep09_mina_38372691f7.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Du vergleichst die Handy-Tarife und wählst deine neue SIM-Karte.": {
+    "url": "/assets/voices/ep09/ep09_narrator_9ce0e88157.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Oha — stopp vor der Unterschrift! Ein Vertrag über vierundzwanzig Monate bindet dich zwei Jahre lang für neunundzwanzig Euro neunundneunzig! Wir nehmen lieber direkt Prepaid für neun Euro neunundneunzig!": {
+    "url": "/assets/voices/ep09/ep09_mina_2286eec58e.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Stark — fünfzehn Gigabyte für neun Euro neunundneunzig, kein Vertrag, und nach der Ausweis-Prüfung sofort aktiv! Sag es einmal sauber auf Deutsch!": {
+    "url": "/assets/voices/ep09/ep09_mina_7e88f3a815.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Bestell deine Prepaid-Karte ohne Vertrag sauber auf Deutsch!": {
+    "url": "/assets/voices/ep09/ep09_narrator_f6a045a6d2.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Deutsche IBAN in der Tasche, neue Nummer mit Plus-Neunundvierzig aktiv und dein Bürgeramt-Termin bestätigt — jetzt bist du wirklich angekommen! Moment… Jonas schreibt schon an deine neue Nummer wegen einer gelben DHL-Karte?!": {
+    "url": "/assets/voices/ep09/ep09_mina_7218904eef.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
     "isPA": false
   }
 }

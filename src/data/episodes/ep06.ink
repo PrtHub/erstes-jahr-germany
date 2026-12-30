@@ -12,8 +12,8 @@ VAR hobby_choice = "wandern"
 # register: narrator
 # phone_ping: jonas_ep6_mensa_table
 # vocab: die_mensa, das_mittagessen, der_speiseplan, das_tagesgericht
-# english: Day 10, Wednesday, 12:30 PM. Sunlight pours through the tall windows of Uni-Mensa Rempartstraße. Students chat over clattering trays as the savory aroma of warm lunch drifts across the hall.
-Tag 10, Mittwoch, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.
+# english: Day 5, Friday, 12:30 PM. Sunlight pours through the tall windows of Uni-Mensa Rempartstraße. Students chat over clattering trays as the savory aroma of warm lunch drifts across the hall.
+Tag 5, Freitag, 12:30 Uhr. Sonnenlicht fällt durch die hohen Fenster der Uni-Mensa Rempartstraße. Studierende plaudern an langen Holztischen, und der Duft von warmem Mittagessen liegt in der Luft.
 
 # speaker: jonas
 # mood: friendly

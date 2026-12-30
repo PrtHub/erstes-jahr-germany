@@ -12,8 +12,8 @@ VAR understood_dosage = true
 # register: narrator
 # phone_ping: jonas_ep8_cancel_study
 # vocab: die_hausarztpraxis, das_fieber, die_erkaeltung, die_sprechstunde
-# english: Day 15, Monday, 9:40 AM. That icy Schlossberg wind caught up with you. Your throat burns, your head throbs, and your thermometer reads 38.4 °C as you step into Dr. Lindner's clinic in Stühlinger.
-Tag 15, Montag, 09:40 Uhr. Der kalte Wind vom Schlossberg zeigt Wirkung: Dein Hals tut weh, dein Kopf brummt, und du hast 38,4 Grad Fieber. Du stehst am Eingang der Hausarztpraxis Dr. Lindner.
+# english: Day 8, Monday, 9:40 AM. That icy Schlossberg wind caught up with you. Your throat burns, your head throbs, and your thermometer reads 38.4 °C as you step into Dr. Lindner's clinic in Stühlinger.
+Tag 8, Montag, 09:40 Uhr. Der kalte Wind vom Schlossberg zeigt Wirkung: Dein Hals tut weh, dein Kopf brummt, und du hast 38,4 Grad Fieber. Du stehst am Eingang der Hausarztpraxis Dr. Lindner.
 
 # speaker: thought
 # register: thought

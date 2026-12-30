@@ -14,8 +14,8 @@ VAR rel_hoffmann = 50
 # register: narrator
 # phone_ping: mina_ep5_kitchen
 # vocab: die_kueche, die_muelltrennung, die_tonne, der_mitbewohner
-# english: Day 8, Monday, 5:55 PM. Golden afternoon light fills the StuSie shared kitchen. Mina and Jonas stand in front of four color-coded trash bins — and a stern yellow note from Herr Hoffmann.
-Tag 8, Montag, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.
+# english: Day 4, Thursday, 5:55 PM. Golden afternoon light fills the StuSie shared kitchen. Mina and Jonas stand in front of four color-coded trash bins — and a stern yellow note from Herr Hoffmann.
+Tag 4, Donnerstag, 17:55 Uhr. Warmes Abendlicht fällt in die Gemeinschaftsküche. Mina und Jonas stehen vor vier bunten Mülltonnen — und einem gelben Zettel von Herr Hoffmann.
 
 # speaker: mina
 # mood: amused

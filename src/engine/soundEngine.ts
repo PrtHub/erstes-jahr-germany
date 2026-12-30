@@ -27,6 +27,8 @@ export type MusicThemeId =
   | 'schlossberg_view'
   | 'hausarzt_praxis'
   | 'apotheke_freiburg'
+  | 'sparkasse_freiburg'
+  | 'handy_shop'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -150,6 +152,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Morgen am Gleis',
     subtitle: 'Löwen-Apotheke Freiburg',
     audioUrl: '/assets/audio/01_morgen_am_gleis.mp3',
+  },
+  sparkasse_freiburg: {
+    id: 'sparkasse_freiburg',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Sparkasse Freiburg · Beratung',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  handy_shop: {
+    id: 'handy_shop',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'Freiburger Handy-Shop',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
   },
   autopsy: {
     id: 'autopsy',

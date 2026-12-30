@@ -68,7 +68,7 @@ export const SCENES: Record<string, SceneProfile> = {
   rewe_pfand: {
     id: 'rewe_pfand',
     title: 'REWE Supermarkt · Eingang',
-    subtitle: 'Tag 4 · Donnerstag · 16:10 Uhr',
+    subtitle: 'Tag 3 · Mittwoch · 16:10 Uhr',
     locationDe: 'Pfandautomat & Obstabteilung',
     backdropUrl: '/assets/scenes/rewe_pfand.jpg',
     defaultLighting: 'daylight_crisp',
@@ -76,7 +76,7 @@ export const SCENES: Record<string, SceneProfile> = {
   rewe_checkout: {
     id: 'rewe_checkout',
     title: 'REWE · Kasse 2',
-    subtitle: 'Tag 4 · Donnerstag · 16:28 Uhr',
+    subtitle: 'Tag 3 · Mittwoch · 16:28 Uhr',
     locationDe: 'Am Kassenband',
     backdropUrl: '/assets/scenes/rewe_checkout.jpg',
     defaultLighting: 'daylight_crisp',
@@ -84,7 +84,7 @@ export const SCENES: Record<string, SceneProfile> = {
   stusie_kitchen: {
     id: 'stusie_kitchen',
     title: 'StuSie · Gemeinschaftsküche',
-    subtitle: 'Tag 8 · Montag · 17:55 Uhr',
+    subtitle: 'Tag 4 · Donnerstag · 17:55 Uhr',
     locationDe: 'Flur 2 · Küche',
     backdropUrl: '/assets/scenes/stusie_kitchen.jpg',
     defaultLighting: 'morning_gold',
@@ -92,7 +92,7 @@ export const SCENES: Record<string, SceneProfile> = {
   freiburg_altstadt_sunset: {
     id: 'freiburg_altstadt_sunset',
     title: 'Freiburger Altstadt · Augustinerplatz',
-    subtitle: 'Tag 8 · Montag · 18:35 Uhr',
+    subtitle: 'Tag 4 · Donnerstag · 18:35 Uhr',
     locationDe: 'Abendlicht am Münster',
     backdropUrl: '/assets/scenes/freiburg_altstadt_sunset.jpg',
     defaultLighting: 'dusk_warm',
@@ -100,7 +100,7 @@ export const SCENES: Record<string, SceneProfile> = {
   mensa_hall: {
     id: 'mensa_hall',
     title: 'Uni-Mensa Rempartstraße',
-    subtitle: 'Tag 10 · Mittwoch · 12:30 Uhr',
+    subtitle: 'Tag 5 · Freitag · 12:30 Uhr',
     locationDe: 'Speisesaal & Ausgabe',
     backdropUrl: '/assets/scenes/mensa_hall.jpg',
     defaultLighting: 'daylight_crisp',
@@ -108,7 +108,7 @@ export const SCENES: Record<string, SceneProfile> = {
   uni_courtyard: {
     id: 'uni_courtyard',
     title: 'Uni-Innenhof · Kollegiengebäude',
-    subtitle: 'Tag 10 · Mittwoch · 13:15 Uhr',
+    subtitle: 'Tag 5 · Freitag · 13:15 Uhr',
     locationDe: 'Kaffeepause im Innenhof',
     backdropUrl: '/assets/scenes/uni_courtyard.jpg',
     defaultLighting: 'morning_gold',
@@ -116,7 +116,7 @@ export const SCENES: Record<string, SceneProfile> = {
   muenstermarkt: {
     id: 'muenstermarkt',
     title: 'Freiburger Münstermarkt',
-    subtitle: 'Tag 13 · Samstag · 10:15 Uhr',
+    subtitle: 'Tag 6 · Samstag · 10:15 Uhr',
     locationDe: 'Am Münster · Marktstand',
     backdropUrl: '/assets/scenes/muenstermarkt.jpg',
     defaultLighting: 'morning_gold',
@@ -124,7 +124,7 @@ export const SCENES: Record<string, SceneProfile> = {
   schlossberg_view: {
     id: 'schlossberg_view',
     title: 'Schlossberg · Aussichtspunkt',
-    subtitle: 'Tag 13 · Samstag · 12:10 Uhr',
+    subtitle: 'Tag 6 · Samstag · 12:10 Uhr',
     locationDe: 'Blick über Freiburg',
     backdropUrl: '/assets/scenes/schlossberg_view.jpg',
     defaultLighting: 'daylight_crisp',
@@ -132,7 +132,7 @@ export const SCENES: Record<string, SceneProfile> = {
   hausarzt_praxis: {
     id: 'hausarzt_praxis',
     title: 'Hausarztpraxis Dr. Lindner',
-    subtitle: 'Tag 15 · Montag · 09:40 Uhr',
+    subtitle: 'Tag 8 · Montag · 09:40 Uhr',
     locationDe: 'Sprechzimmer · Stühlinger',
     backdropUrl: '/assets/scenes/hausarzt_praxis.jpg',
     defaultLighting: 'daylight_crisp',
@@ -140,9 +140,25 @@ export const SCENES: Record<string, SceneProfile> = {
   apotheke_freiburg: {
     id: 'apotheke_freiburg',
     title: 'Löwen-Apotheke Freiburg',
-    subtitle: 'Tag 15 · Montag · 10:35 Uhr',
+    subtitle: 'Tag 8 · Montag · 10:35 Uhr',
     locationDe: 'An der Apotheken-Theke',
     backdropUrl: '/assets/scenes/apotheke_freiburg.jpg',
+    defaultLighting: 'morning_gold',
+  },
+  sparkasse_freiburg: {
+    id: 'sparkasse_freiburg',
+    title: 'Sparkasse Freiburg · Kaiser-Joseph-Straße',
+    subtitle: 'Tag 11 · Donnerstag · 10:00 Uhr',
+    locationDe: 'Beratungsplatz · Girokonto',
+    backdropUrl: '/assets/scenes/sparkasse_freiburg.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
+  handy_shop: {
+    id: 'handy_shop',
+    title: 'Freiburger Handy-Shop',
+    subtitle: 'Tag 11 · Donnerstag · 11:15 Uhr',
+    locationDe: 'Altstadt · Prepaid & SIM',
+    backdropUrl: '/assets/scenes/handy_shop.jpg',
     defaultLighting: 'morning_gold',
   },
 };

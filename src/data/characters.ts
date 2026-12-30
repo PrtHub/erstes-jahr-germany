@@ -141,4 +141,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/apotheker_kramer.jpg',
     bio: 'Helpful Freiburg pharmacist who makes sure every patient understands their dosage instructions.',
   },
+  frau_keller: {
+    id: 'frau_keller',
+    name: 'Frau Martina Keller',
+    role: 'Kundenberaterin · Sparkasse Freiburg',
+    defaultRegister: 'Sie',
+    accentColor: '#e88c7d',
+    portraitUrl: '/assets/portraits/frau_keller.jpg',
+    bio: 'Poised, helpful Freiburg bank advisor who guides international students through Girokonto, IBAN & Sperrkonto.',
+  },
 };

@@ -6,6 +6,7 @@ import ep05InkSource from './ep05.ink?raw';
 import ep06InkSource from './ep06.ink?raw';
 import ep07InkSource from './ep07.ink?raw';
 import ep08InkSource from './ep08.ink?raw';
+import ep09InkSource from './ep09.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -48,6 +49,11 @@ import {
   EP08_UPGRADES,
 } from './ep08.meta';
 import {
+  EP09_PHONE_MESSAGES,
+  EP09_SATZBAU,
+  EP09_UPGRADES,
+} from './ep09.meta';
+import {
   EP01_TYPED,
   EP02_TYPED,
   EP03_TYPED,
@@ -56,6 +62,7 @@ import {
   EP06_TYPED,
   EP07_TYPED,
   EP08_TYPED,
+  EP09_TYPED,
 } from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
@@ -208,7 +215,23 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingEuros: 412.93,
     startingKultur: 90,
     nextEpisodeTeaser:
-      'Doctor & Apotheke mastered! Next up in Episode 09: 3 days left on your Anmeldung clock — „Wo ist das Formular?“',
+      'Doctor & Apotheke mastered! Next up in Episode 09 (Tag 11): open your free student Girokonto & German Prepaid SIM.',
+  },
+  9: {
+    number: 9,
+    inkSource: ep09InkSource,
+    meta: SEASON_1_EPISODES[8],
+    phoneMessages: EP09_PHONE_MESSAGES,
+    satzbau: EP09_SATZBAU,
+    typedReplies: EP09_TYPED,
+    upgrades: EP09_UPGRADES,
+    defaultScene: 'sparkasse_freiburg',
+    heroBackdropUrl: '/assets/scenes/sparkasse_freiburg.jpg',
+    autopsyBackdropUrl: '/assets/scenes/handy_shop.jpg',
+    startingEuros: 400.43,
+    startingKultur: 92,
+    nextEpisodeTeaser:
+      'German IBAN & +49 number live! Next up in Episode 10: a yellow DHL Abholkarte is waiting in your mailbox — „Paket für Zimmer 204!“',
   },
 };
 

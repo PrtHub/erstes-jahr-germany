@@ -21,8 +21,10 @@ import {
   PropInspector,
   type ApothekePayResult,
   type BakeryCheckoutResult,
+  type BankAccountChoiceResult,
   type MarketPurchaseResult,
   type MensaOrderResult,
+  type SimTariffResult,
   type TicketPurchaseResult,
   type UebergabeSubmitResult,
 } from './components/mechanics/PropInspector';
@@ -495,6 +497,33 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleBankSelect = (result: BankAccountChoiceResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('picked_campus_konto', result.pickedCampus);
+    setStoryFlag('picked_campus_konto', result.pickedCampus);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleSimSelect = (result: SimTariffResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('picked_prepaid_sim', result.pickedPrepaid);
+    setStoryFlag('picked_prepaid_sim', result.pickedPrepaid);
+    adjustEuros(-result.cost, result.label, '11:25');
+    soundEngine.playEuro();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -600,6 +629,8 @@ export default function App() {
           onMensaSelect={handleMensaSelect}
           onMarketBuy={handleMarketBuy}
           onApothekePay={handleApothekePay}
+          onBankSelect={handleBankSelect}
+          onSimSelect={handleSimSelect}
         />
       )}
 

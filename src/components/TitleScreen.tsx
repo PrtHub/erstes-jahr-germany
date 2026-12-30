@@ -176,7 +176,7 @@ export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) 
                   />
                   <div className="absolute inset-0 bg-gradient-to-r from-transparent to-[#171411]/80 hidden md:block" />
                   <span className="absolute left-4 top-4 rounded-full bg-[#110f0d]/80 backdrop-blur-md border border-[#f5efe3]/15 px-3 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#e6c589]">
-                    {isDone ? 'Completed' : ep.number === 8 ? 'New Episode' : 'Playable'}
+                    {isDone ? 'Completed' : ep.number === 9 ? 'New Episode' : 'Playable'}
                   </span>
                 </div>
 
