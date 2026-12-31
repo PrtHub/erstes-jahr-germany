@@ -29,6 +29,8 @@ export type MusicThemeId =
   | 'apotheke_freiburg'
   | 'sparkasse_freiburg'
   | 'handy_shop'
+  | 'stusie_mailboxes'
+  | 'dhl_paketshop'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -164,6 +166,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Ankunft in der StuSie',
     subtitle: 'Freiburger Handy-Shop',
     audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  stusie_mailboxes: {
+    id: 'stusie_mailboxes',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'StuSie · Briefkästen',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  dhl_paketshop: {
+    id: 'dhl_paketshop',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Kiosk & DHL-Paketshop',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
   },
   autopsy: {
     id: 'autopsy',

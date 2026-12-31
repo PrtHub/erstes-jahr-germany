@@ -416,3 +416,53 @@ export const EP09_TYPED: Record<string, TypedReplyChallenge> = {
     kulturBonus: 6,
   },
 };
+
+export const EP10_TYPED: Record<string, TypedReplyChallenge> = {
+  ep10_type_paket: {
+    id: 'ep10_type_paket',
+    promptEn:
+      'Tell Herr Demir politely in German: “Good morning! I would like to pick up a parcel (Paket). Here is my card.”',
+    contextDe: 'Herr Demir steht freundlich hinter der Kiosk-Theke:',
+    placeholderDe: 'z. B. Guten Morgen! Ich möchte gern ein Paket abholen.',
+    modelAnswerDe: 'Guten Morgen! Ich möchte gern ein Paket abholen.',
+    acceptedAnswers: [
+      'Guten Morgen! Ich möchte gern ein Paket abholen.',
+      'Ich möchte gern ein Paket abholen.',
+      'Ich möchte ein Paket abholen, bitte.',
+      'Ich möchte ein Paket abholen.',
+      'Guten Tag! Ich möchte ein Paket abholen.',
+      'Ich möchte mein Paket abholen, bitte.',
+      'Kann ich hier mein Paket abholen?',
+    ],
+    requiredKeywordGroups: [
+      ['moechte', 'kann', 'haette', 'will'],
+      ['paket', 'paeckchen'],
+      ['abholen', 'holen'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bich will\\b',
+        feedbackDe:
+          'Im deutschen Kiosk und Paketshop klingt „Ich möchte gern ein Paket abholen“ viel höflicher als „Ich will“!',
+      },
+      {
+        pattern: '\\b(parcel|package|pick up)\\b',
+        feedbackDe:
+          'Versuch es auf Deutsch! „parcel“ = Paket, „to pick up“ = abholen!',
+      },
+      {
+        pattern: '\\b(du|kannst du)\\b',
+        feedbackDe:
+          'Bei Herr Demir im Paketshop immer formelles „Sie“ nutzen — oder „Ich möchte ein Paket abholen, bitte.“',
+      },
+    ],
+    grammarTip:
+      'Separable verb with modal verb: „abholen“ stays glued together as one word at the very END → „Ich möchte gern ein Paket abholen.“!',
+    freezeHints: [
+      'Use modal „Ich möchte gern“ + „ein Paket“ + separable infinitive „abholen“ at the end!',
+      'Guten Morgen! Ich möchte gern ein ___ ___.',
+      'Guten Morgen! Ich möchte gern ein Paket abholen.',
+    ],
+    kulturBonus: 6,
+  },
+};

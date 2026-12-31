@@ -15,6 +15,8 @@ import {
   CreditCard,
   FileText,
   Landmark,
+  Mail,
+  Package,
   Pill,
   Receipt,
   Recycle,
@@ -74,6 +76,14 @@ export interface SimTariffResult {
   label: string;
 }
 
+export interface DhlCardResult {
+  broughtPassport: boolean;
+}
+
+export interface DhlLabelResult {
+  checkedLabelCarefully: boolean;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -90,6 +100,8 @@ interface PropInspectorProps {
   onApothekePay?: (result: ApothekePayResult) => void;
   onBankSelect?: (result: BankAccountChoiceResult) => void;
   onSimSelect?: (result: SimTariffResult) => void;
+  onDhlCardDecision?: (result: DhlCardResult) => void;
+  onDhlLabelSign?: (result: DhlLabelResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -206,6 +218,8 @@ export function PropInspector({
   onApothekePay,
   onBankSelect,
   onSimSelect,
+  onDhlCardDecision,
+  onDhlLabelSign,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -2687,6 +2701,222 @@ export function PropInspector({
                   className="w-full rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
                 >
                   24-Monate-Vertrag wählen
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 10 PROP 1: Yellow German DHL Benachrichtigungskarte      */}
+        {/* ================================================================ */}
+        {propId === 'dhl_abholkarte' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#2b2410] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#e8b931]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#e8b931]/50 bg-[#e8b931]/16">
+                  <Mail className="w-5 h-5 text-[#f5cf5b]" strokeWidth={1.8} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f5cf5b]">
+                    DHL · Benachrichtigungskarte
+                  </p>
+                  <InteractiveText
+                    text="Leider konnten wir Sie nicht antreffen!"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#faf6ee]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#e8b931]/35 bg-[#1e1a10] p-4 space-y-2.5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#f5efe3]/10 pb-2">
+                  <span className="font-mono text-[11px] uppercase tracking-[0.14em] text-[#f5cf5b]">
+                    Empfänger: {playerName} · Zimmer 204
+                  </span>
+                  <span className="font-mono text-[11px] text-[#c8bca8]">
+                    Zustellversuch: Donnerstag
+                  </span>
+                </div>
+
+                <InteractiveText
+                  text="Ihr Paket liegt ab sofort zur Abholung bereit: Kiosk & DHL-Paketshop Demir, Sundgauallee 42 (Mo–Sa 08:00–19:00 Uhr)."
+                  sceneTitle={sceneLabel}
+                  onWordSelect={handleWordSelect}
+                  activeExternalWordId={decodedWord?.id}
+                  className="text-sm text-[#f5efe3] leading-relaxed"
+                />
+
+                <div className="grid gap-2 sm:grid-cols-2 pt-1">
+                  <div className="rounded-lg border border-[#f5efe3]/10 bg-[#14110d] px-3 py-2">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#d4a353]">
+                      Abholfrist
+                    </p>
+                    <InteractiveText
+                      text="Lagerfrist: 7 Werktage — danach geht das Paket zurück an den Absender."
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs text-[#e6dccb] mt-0.5"
+                    />
+                  </div>
+                  <div className="rounded-lg border border-[#7bc99f]/25 bg-[#121a15] px-3 py-2">
+                    <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#8fd8b0]">
+                      Wichtiger Hinweis
+                    </p>
+                    <InteractiveText
+                      text="Bitte diese Karte und Ihren gültigen Ausweis (Reisepass) mitbringen!"
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs text-[#e6dccb] mt-0.5"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onDhlCardDecision?.({ broughtPassport: true })}
+                  className="rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2.5 px-4 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  Gelbe Karte + Reisepass einpacken
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDhlCardDecision?.({ broughtPassport: false })}
+                  className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  Nur mit der gelben Karte loslaufen
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 10 PROP 2: DHL Shipping Label & Scanner Signature Check  */}
+        {/* ================================================================ */}
+        {propId === 'dhl_paket_etikett' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#1c1813] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4a353]/40 bg-[#d4a353]/14">
+                  <Package className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                    Kiosk & Paketshop Demir · Paket-Etikett
+                  </p>
+                  <InteractiveText
+                    text="Sendungsnummer prüfen & unterschreiben"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#f5efe3]/15 bg-[#1b1815] p-5 font-mono text-xs space-y-3">
+                <div className="flex items-center justify-between border-b border-dashed border-[#f5efe3]/15 pb-2.5">
+                  <span className="text-[#e6c589] font-semibold">DHL PAKET INTERNATIONAL</span>
+                  <span className="text-[#9c907f]">Nr. 0034 0434 2048 91</span>
+                </div>
+
+                <div className="grid gap-3 sm:grid-cols-2">
+                  <div className="space-y-1">
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#9c907f]">
+                      Absender
+                    </p>
+                    <InteractiveText
+                      text="Familie aus der Heimat · Heimatadresse"
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs text-[#c8bca8]"
+                    />
+                  </div>
+                  <div className="space-y-1">
+                    <p className="text-[10px] uppercase tracking-[0.14em] text-[#8fd8b0]">
+                      Empfänger
+                    </p>
+                    <InteractiveText
+                      text={`${playerName} · Studentensiedlung Sundgauallee 36 · Zimmer 204 · 79114 Freiburg`}
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className="text-xs text-[#f5efe3]"
+                    />
+                  </div>
+                </div>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onDhlLabelSign?.({ checkedLabelCarefully: true })}
+                  className="rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2.5 px-4 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  Empfänger & Zimmer 204 prüfen → unterschreiben
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onDhlLabelSign?.({ checkedLabelCarefully: false })}
+                  className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  Sofort blind auf dem Scanner unterschreiben
                 </button>
               </div>
             </div>

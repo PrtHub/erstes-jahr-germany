@@ -7,6 +7,7 @@ import ep06InkSource from './ep06.ink?raw';
 import ep07InkSource from './ep07.ink?raw';
 import ep08InkSource from './ep08.ink?raw';
 import ep09InkSource from './ep09.ink?raw';
+import ep10InkSource from './ep10.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -54,6 +55,11 @@ import {
   EP09_UPGRADES,
 } from './ep09.meta';
 import {
+  EP10_PHONE_MESSAGES,
+  EP10_SATZBAU,
+  EP10_UPGRADES,
+} from './ep10.meta';
+import {
   EP01_TYPED,
   EP02_TYPED,
   EP03_TYPED,
@@ -63,6 +69,7 @@ import {
   EP07_TYPED,
   EP08_TYPED,
   EP09_TYPED,
+  EP10_TYPED,
 } from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
@@ -232,6 +239,22 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 92,
     nextEpisodeTeaser:
       'German IBAN & +49 number live! Next up in Episode 10: a yellow DHL Abholkarte is waiting in your mailbox — „Paket für Zimmer 204!“',
+  },
+  10: {
+    number: 10,
+    inkSource: ep10InkSource,
+    meta: SEASON_1_EPISODES[9],
+    phoneMessages: EP10_PHONE_MESSAGES,
+    satzbau: EP10_SATZBAU,
+    typedReplies: EP10_TYPED,
+    upgrades: EP10_UPGRADES,
+    defaultScene: 'stusie_mailboxes',
+    heroBackdropUrl: '/assets/scenes/dhl_paketshop.jpg',
+    autopsyBackdropUrl: '/assets/scenes/stusie_mailboxes.jpg',
+    startingEuros: 390.44,
+    startingKultur: 94,
+    nextEpisodeTeaser:
+      'Yellow DHL slip decoded & parcel rescued! Next up in Episode 11 (Tag 16): Uni Freiburg’s International Office for your Immatrikulation, Semesterticket & Stundenplan.',
   },
 };
 

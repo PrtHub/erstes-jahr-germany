@@ -150,4 +150,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/frau_keller.jpg',
     bio: 'Poised, helpful Freiburg bank advisor who guides international students through Girokonto, IBAN & Sperrkonto.',
   },
+  herr_demir: {
+    id: 'herr_demir',
+    name: 'Herr Kemal Demir',
+    role: 'Inhaber · Kiosk & DHL-Paketshop',
+    defaultRegister: 'Sie',
+    accentColor: '#d4a353',
+    portraitUrl: '/assets/portraits/herr_demir.jpg',
+    bio: 'Warm, witty Freiburg Kiosk & Paketshop owner on Sundgauallee who knows every StuSie student by room number.',
+  },
 };

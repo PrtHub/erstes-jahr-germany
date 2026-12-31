@@ -22,6 +22,8 @@ import {
   type ApothekePayResult,
   type BakeryCheckoutResult,
   type BankAccountChoiceResult,
+  type DhlCardResult,
+  type DhlLabelResult,
   type MarketPurchaseResult,
   type MensaOrderResult,
   type SimTariffResult,
@@ -524,6 +526,30 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleDhlCardDecision = (result: DhlCardResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('brought_passport', result.broughtPassport);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleDhlLabelSign = (result: DhlLabelResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('checked_label_carefully', result.checkedLabelCarefully);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -631,6 +657,8 @@ export default function App() {
           onApothekePay={handleApothekePay}
           onBankSelect={handleBankSelect}
           onSimSelect={handleSimSelect}
+          onDhlCardDecision={handleDhlCardDecision}
+          onDhlLabelSign={handleDhlLabelSign}
         />
       )}
 

@@ -165,10 +165,16 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     titleEn: 'Parcel for Room 204!',
     setting: 'StuSie Briefkasten & DHL-Paketshop',
     day: 13,
-    playable: false,
-    grammarGoals: ['Perfekt (haben & sein)', 'Adressen & Ausweis', 'Nachbar-Smalltalk'],
-    a1Skills: ['Decode a yellow DHL Abholkarte & recount past events in Perfekt'],
-    description: 'You missed a DHL delivery while sick—decode the yellow Abholkarte and pick up your parcel.',
+    playable: true,
+    grammarGoals: ['Perfekt mit sein & haben', 'Trennbare Verben im Perfekt (abgeholt)', 'Abholkarte & Ausweis', 'Nachbar-Smalltalk'],
+    a1Skills: [
+      'Decode a real yellow German DHL Benachrichtigungskarte (Abholort, 7 Werktage, Ausweis)',
+      'Master Perfekt with sein vs. haben („Ich bin zur Bank gegangen“, „Ich habe mein Paket abgeholt“)',
+      'Pick up a parcel in polite formal German at a Freiburg Kiosk-Paketshop & sign the scanner',
+      'Handle German neighbor parcel etiquette („beim Nachbarn abgegeben“) & check your Girocard mail',
+    ],
+    description:
+      'Your new Sparkasse Girocard is in your StuSie mailbox — right next to a mythic yellow DHL Abholkarte! Decode the card, bring your passport, and rescue your care package at Kiosk Demir.',
   },
   {
     number: 11,

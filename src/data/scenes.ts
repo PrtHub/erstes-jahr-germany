@@ -161,4 +161,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/handy_shop.jpg',
     defaultLighting: 'morning_gold',
   },
+  stusie_mailboxes: {
+    id: 'stusie_mailboxes',
+    title: 'StuSie · Eingang & Briefkästen',
+    subtitle: 'Tag 13 · Samstag · 10:20 Uhr',
+    locationDe: 'Sundgauallee · Briefkasten 204',
+    backdropUrl: '/assets/scenes/stusie_mailboxes.jpg',
+    defaultLighting: 'morning_gold',
+  },
+  dhl_paketshop: {
+    id: 'dhl_paketshop',
+    title: 'Kiosk & DHL-Paketshop Demir',
+    subtitle: 'Tag 13 · Samstag · 10:50 Uhr',
+    locationDe: 'Sundgauallee 42 · Paketausgabe',
+    backdropUrl: '/assets/scenes/dhl_paketshop.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
 };
