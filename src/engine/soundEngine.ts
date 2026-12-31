@@ -31,6 +31,8 @@ export type MusicThemeId =
   | 'handy_shop'
   | 'stusie_mailboxes'
   | 'dhl_paketshop'
+  | 'international_office'
+  | 'kg1_hallway'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -178,6 +180,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Freiburg im Licht',
     subtitle: 'Kiosk & DHL-Paketshop',
     audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  international_office: {
+    id: 'international_office',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Uni Freiburg · Service Center',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  kg1_hallway: {
+    id: 'kg1_hallway',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'Kollegiengebäude I · Campus',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
   },
   autopsy: {
     id: 'autopsy',

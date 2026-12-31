@@ -466,3 +466,48 @@ export const EP10_TYPED: Record<string, TypedReplyChallenge> = {
     kulturBonus: 6,
   },
 };
+
+export const EP11_TYPED: Record<string, TypedReplyChallenge> = {
+  ep11_type_immatrikulation: {
+    id: 'ep11_type_immatrikulation',
+    promptEn:
+      'Tell Frau Schulz politely in German: “Good morning! I have an appointment at 10 o’clock for my enrollment (Immatrikulation).”',
+    contextDe: 'Frau Schulz lächelt freundlich am Schreibtisch im International Office:',
+    placeholderDe: 'z. B. Guten Morgen! Ich habe um 10 Uhr einen Termin für meine Immatrikulation.',
+    modelAnswerDe: 'Guten Morgen! Ich habe um zehn Uhr einen Termin für meine Immatrikulation.',
+    acceptedAnswers: [
+      'Guten Morgen! Ich habe um zehn Uhr einen Termin für meine Immatrikulation.',
+      'Guten Morgen! Ich habe um 10 Uhr einen Termin für meine Immatrikulation.',
+      'Ja, ich habe um 10 Uhr einen Termin für die Immatrikulation.',
+      'Ja, ich habe um zehn Uhr einen Termin.',
+      'Ich habe um 10 Uhr einen Termin für meine Immatrikulation.',
+      'Ich habe heute einen Termin für meine Immatrikulation.',
+      'Ich habe um 10 Uhr einen Termin, bitte.',
+    ],
+    requiredKeywordGroups: [
+      ['habe'],
+      ['termin'],
+      ['10', 'zehn', 'immatrikulation', 'heute', 'anmeldung', 'studium'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bein termin\\b',
+        feedbackDe:
+          'Fast perfekt! „der Termin“ ist maskulin im Akkusativ → „Ich habe einen Termin“ (mit „einen“)!',
+      },
+      {
+        pattern: '\\b(appointment|enrollment|ten)\\b',
+        feedbackDe:
+          'Probier es direkt auf Deutsch! „appointment“ = Termin, „enrollment“ = Immatrikulation, „ten“ = zehn!',
+      },
+    ],
+    grammarTip:
+      'Masculine Accusative + time phrase: „Ich habe um zehn Uhr einen Termin.“ (Time „um 10 Uhr“ sits naturally right after „Ich habe“!)',
+    freezeHints: [
+      'Use „Ich habe“ + „um 10 Uhr“ + Accusative „einen Termin“ (+ „für meine Immatrikulation“)!',
+      'Guten Morgen! Ich habe um 10 Uhr ___ ___ für meine ___.',
+      'Guten Morgen! Ich habe um 10 Uhr einen Termin für meine Immatrikulation.',
+    ],
+    kulturBonus: 6,
+  },
+};

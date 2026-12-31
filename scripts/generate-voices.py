@@ -37,6 +37,7 @@ SPEAKER_VOICES = {
     "apotheker_kramer": ("de-DE-ChristophNeural", "-3%"),
     "frau_keller": ("de-DE-TanjaNeural", "-2%"),
     "herr_demir": ("de-DE-ConradNeural", "-1%"),
+    "frau_schulz": ("de-DE-KatjaNeural", "-1%"),
     "pa": ("de-DE-TanjaNeural", "-4%"),
     "narrator": ("de-DE-AmalaNeural", "-3%"),
 }

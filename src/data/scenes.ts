@@ -177,4 +177,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/dhl_paketshop.jpg',
     defaultLighting: 'daylight_crisp',
   },
+  international_office: {
+    id: 'international_office',
+    title: 'Uni Freiburg · International Office',
+    subtitle: 'Tag 16 · Dienstag · 10:00 Uhr',
+    locationDe: 'Service Center · Sedanstraße 6',
+    backdropUrl: '/assets/scenes/international_office.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
+  kg1_hallway: {
+    id: 'kg1_hallway',
+    title: 'Kollegiengebäude I (KG I)',
+    subtitle: 'Tag 16 · Dienstag · 11:05 Uhr',
+    locationDe: '1. OG · Hörsaal-Flur',
+    backdropUrl: '/assets/scenes/kg1_hallway.jpg',
+    defaultLighting: 'morning_gold',
+  },
 };

@@ -180,12 +180,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 11,
     titleDe: 'International Office & Stundenplan',
     titleEn: 'International Office & Timetable',
-    setting: 'Uni Freiburg Service Center',
+    setting: 'Uni Freiburg Service Center & KG I',
     day: 16,
-    playable: false,
-    grammarGoals: ['Perfekt Vertiefung', 'Uhrzeiten & Kurse', 'Formelles Sie im Büro'],
-    a1Skills: ['Complete university enrollment paperwork, Semesterticket & class schedule'],
-    description: 'Connect with the Uni Freiburg International Office to finalize your student enrollment and Semesterticket.',
+    playable: true,
+    grammarGoals: ['Konnektoren (und/aber/oder/denn)', 'Ordinalzahlen & Datum (am 16. Oktober)', 'c.t. vs. s.t. & 1. OG', 'Formelles Sie im Büro'],
+    a1Skills: [
+      'Complete your Immatrikulation, receive your Studienbescheinigung & activate your Semesterticket',
+      'Master Position-0 connector „denn“ („Ich brauche das Ticket, denn ich fahre täglich Tram“)',
+      'Decode Germany’s legendary „c.t.“ (+15 min academic quarter!) vs. „s.t.“ (sharp) university timetable',
+      'Use German ordinal numbers & dates („am sechzehnten Oktober“, „im ersten Obergeschoss“)',
+    ],
+    description:
+      'Step into Uni Freiburg’s Service Center to complete your Immatrikulation and activate your Semesterticket — then decode the cryptic „c.t.“ timetable inside historic Kollegiengebäude I!',
   },
   {
     number: 12,

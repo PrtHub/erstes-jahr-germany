@@ -29,6 +29,8 @@ import {
   type SimTariffResult,
   type TicketPurchaseResult,
   type UebergabeSubmitResult,
+  type UniEnrollmentResult,
+  type UniTimetableResult,
 } from './components/mechanics/PropInspector';
 import { SatzbauModal } from './components/mechanics/SatzbauModal';
 import { TypedReplyModal } from './components/mechanics/TypedReplyModal';
@@ -550,6 +552,31 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleUniEnroll = (result: UniEnrollmentResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('activated_semesterticket', result.activatedSemesterticket);
+    setStoryFlag('has_semesterticket', result.activatedSemesterticket);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleUniTimetable = (result: UniTimetableResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('decoded_ct_correctly', result.decodedCtCorrectly);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -659,6 +686,8 @@ export default function App() {
           onSimSelect={handleSimSelect}
           onDhlCardDecision={handleDhlCardDecision}
           onDhlLabelSign={handleDhlLabelSign}
+          onUniEnroll={handleUniEnroll}
+          onUniTimetable={handleUniTimetable}
         />
       )}
 

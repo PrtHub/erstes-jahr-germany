@@ -1510,5 +1510,125 @@
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
+  },
+  "narrator::Tag 16, Dienstag, 10:00 Uhr. Helles Oktoberlicht fällt in das Service Center der Uni Freiburg an der Sedanstraße 6. Heute wird dein Studium offiziell!": {
+    "url": "/assets/voices/ep11/ep11_narrator_5722972c43.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_schulz::Guten Morgen! Herzlich willkommen im International Office — ich bin Anja Schulz. Haben Sie heute einen Termin?": {
+    "url": "/assets/voices/ep11/ep11_frau_schulz_2f3e5b1eb9.mp3",
+    "speaker": "frau_schulz",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Sag Frau Schulz selbst auf Deutsch, dass du um zehn Uhr einen Termin für deine Immatrikulation hast!": {
+    "url": "/assets/voices/ep11/ep11_narrator_5052bdabe6.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_schulz::Wunderbar! Ich sehe Ihren Namen auf der Liste. Prüfen wir kurz Ihre Unterlagen zusammen — möchten Sie das Semesterticket auf Ihrer UniCard sofort aktivieren?": {
+    "url": "/assets/voices/ep11/ep11_frau_schulz_111158edb5.mp3",
+    "speaker": "frau_schulz",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Du prüfst deine Unterlagen zur Immatrikulation und entscheidest über dein Semesterticket.": {
+    "url": "/assets/voices/ep11/ep11_narrator_3a72d89d60.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_schulz::Einen Moment! Ohne Semesterticket kostet jede Einzelfahrt zwei Euro achtzig — das Aktivieren spart Ihnen jeden Monat viel Geld! Ich schalte es sofort für Sie frei!": {
+    "url": "/assets/voices/ep11/ep11_frau_schulz_a1e517aa72.mp3",
+    "speaker": "frau_schulz",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "frau_schulz::Sehr klug! Ihr Semesterticket ist ab sofort aktiv — Sie fahren jetzt frei mit jeder Straßenbahn in Freiburg! Warum ist das Ticket für Sie besonders praktisch?": {
+    "url": "/assets/voices/ep11/ep11_frau_schulz_30157023e3.mp3",
+    "speaker": "frau_schulz",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Antworte Frau Schulz mit dem Konnektor „denn“!": {
+    "url": "/assets/voices/ep11/ep11_narrator_0d927a5921.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_schulz::Genau — besonders von der StuSie aus! Hier ist Ihre offizielle Studienbescheinigung mit Stempel. Herzlich willkommen an der Uni Freiburg — ich wünsche Ihnen ein tolles erstes Semester!": {
+    "url": "/assets/voices/ep11/ep11_frau_schulz_66a38c77cd.mp3",
+    "speaker": "frau_schulz",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::11:05 Uhr. Du gehst über den sonnigen Campus in die hohen Sandstein-Flure vom Kollegiengebäude I. Mina und Lukas warten schon neben der großen Übersichtstafel.": {
+    "url": "/assets/voices/ep11/ep11_narrator_44ad32a6d8.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Offiziell immatrikuliert — herzlichen Glückwunsch!! Jetzt schauen wir zusammen auf deinen echten deutschen Stundenplan! Achte gut auf zwei kleine Buchstaben: „c.t.“ und „s.t.“!": {
+    "url": "/assets/voices/ep11/ep11_mina_745bbd3824.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Klassische Erstsemester-Falle! An deutschen Unis bedeutet „c.t.“ akademisches Viertel — also fünfzehn Minuten später! Und pass bei den Etagen auf: „EG“ ist das Erdgeschoss, und „1. OG“ ist eine Treppe höher!": {
+    "url": "/assets/voices/ep11/ep11_lukas_1f7d833e9b.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "narrator::Du entschlüsselst deinen deutschen Stundenplan an der Uni Freiburg.": {
+    "url": "/assets/voices/ep11/ep11_narrator_1093e09a51.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Haha, fast! Um zwölf Uhr sitzt du allein im leeren Raum — denn „12:00 c.t.“ beginnt erst um zwölf Uhr fünfzehn! Nur „s.t.“ bedeutet ganz pünktlich!": {
+    "url": "/assets/voices/ep11/ep11_lukas_9705861971.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "lukas::Volltreffer!! Zwölf Uhr fünfzehn in Raum 1015 im ersten Obergeschoss — du liest deutsche Stundenpläne schon wie im vierten Semester!": {
+    "url": "/assets/voices/ep11/ep11_lukas_264efb26a3.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "narrator::Sag Lukas sauber auf Deutsch, wann dein erster Deutschkurs beginnt!": {
+    "url": "/assets/voices/ep11/ep11_narrator_58c11c2ccb.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Wir haben noch fast eine Stunde bis zwölf Uhr fünfzehn! Wollen wir unten schnell einen Espresso trinken, oder schauen wir zuerst Raum 1015 im ersten Obergeschoss an?": {
+    "url": "/assets/voices/ep11/ep11_mina_6fd8c4e1fb.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Sehr deutsch und super organisiert — erst suchen wir Raum 1015, und dann gibt es Kaffee!": {
+    "url": "/assets/voices/ep11/ep11_mina_ab3e83466a.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Haha, „denn mit Kaffee lerne ich viel besser“ — bester deutscher Satz der Woche! Los geht es!": {
+    "url": "/assets/voices/ep11/ep11_lukas_be015a6010.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "mina::Offiziell an der Uni Freiburg mit Semesterticket und Stundenplan in der Hand! Schau auf dein Handy — am Samstag feiern wir mit Kaffee und Kuchen an der Dreisam!": {
+    "url": "/assets/voices/ep11/ep11_mina_4dcd43585b.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
   }
 }

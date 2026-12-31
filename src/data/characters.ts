@@ -159,4 +159,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/herr_demir.jpg',
     bio: 'Warm, witty Freiburg Kiosk & Paketshop owner on Sundgauallee who knows every StuSie student by room number.',
   },
+  frau_schulz: {
+    id: 'frau_schulz',
+    name: 'Frau Anja Schulz',
+    role: 'Studienberaterin · International Office',
+    defaultRegister: 'Sie',
+    accentColor: '#7bc99f',
+    portraitUrl: '/assets/portraits/frau_schulz.jpg',
+    bio: 'Clear, encouraging Uni Freiburg International Office advisor who helps newcomers finalize enrollment, Semesterticket & timetable.',
+  },
 };

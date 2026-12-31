@@ -8,6 +8,7 @@ import ep07InkSource from './ep07.ink?raw';
 import ep08InkSource from './ep08.ink?raw';
 import ep09InkSource from './ep09.ink?raw';
 import ep10InkSource from './ep10.ink?raw';
+import ep11InkSource from './ep11.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -60,6 +61,11 @@ import {
   EP10_UPGRADES,
 } from './ep10.meta';
 import {
+  EP11_PHONE_MESSAGES,
+  EP11_SATZBAU,
+  EP11_UPGRADES,
+} from './ep11.meta';
+import {
   EP01_TYPED,
   EP02_TYPED,
   EP03_TYPED,
@@ -70,6 +76,7 @@ import {
   EP08_TYPED,
   EP09_TYPED,
   EP10_TYPED,
+  EP11_TYPED,
 } from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
@@ -255,6 +262,22 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 94,
     nextEpisodeTeaser:
       'Yellow DHL slip decoded & parcel rescued! Next up in Episode 11 (Tag 16): Uni Freiburg’s International Office for your Immatrikulation, Semesterticket & Stundenplan.',
+  },
+  11: {
+    number: 11,
+    inkSource: ep11InkSource,
+    meta: SEASON_1_EPISODES[10],
+    phoneMessages: EP11_PHONE_MESSAGES,
+    satzbau: EP11_SATZBAU,
+    typedReplies: EP11_TYPED,
+    upgrades: EP11_UPGRADES,
+    defaultScene: 'international_office',
+    heroBackdropUrl: '/assets/scenes/kg1_hallway.jpg',
+    autopsyBackdropUrl: '/assets/scenes/international_office.jpg',
+    startingEuros: 390.44,
+    startingKultur: 96,
+    nextEpisodeTeaser:
+      'Officially enrolled at Uni Freiburg with Semesterticket & timetable! Next up in Episode 12 (Tag 20): Saturday „Kaffee & Kuchen an der Dreisam“ with Mina, Jonas & Lukas!',
   },
 };
 
