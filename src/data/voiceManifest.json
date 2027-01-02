@@ -509,8 +509,8 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "frau_becker::Und? Haben Sie schon gewählt? Was darf's heute sein?": {
-    "url": "/assets/voices/ep03/ep03_frau_becker_4e8c74db68.mp3",
+  "frau_becker::Und? Sind Sie so weit? Was darf's heute sein?": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_2ecefc3790.mp3",
     "speaker": "frau_becker",
     "voice": "de-DE-KatjaNeural",
     "isPA": false
@@ -521,8 +521,8 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "frau_becker::Haha, das heißt einfach: „Was möchten Sie?“ Schön, dass Sie fragen! Ein Kaffee sofort — und einen Moment…": {
-    "url": "/assets/voices/ep03/ep03_frau_becker_e260ae334b.mp3",
+  "frau_becker::Haha, das heißt einfach: „Was möchten Sie?“ Sehr gut — fragen Sie immer gern! Ein Kaffee sofort — und einen Moment…": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_d4c70b4cff.mp3",
     "speaker": "frau_becker",
     "voice": "de-DE-KatjaNeural",
     "isPA": false
@@ -543,6 +543,12 @@
     "url": "/assets/voices/ep03/ep03_narrator_47caf8e26c.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_becker::Entschuldigung, die Kaffeemaschine ist gerade so laut — sagen Sie Ihre Bestellung noch einmal ganz deutlich!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_bdad5a5d1a.mp3",
+    "speaker": "frau_becker",
+    "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
   "narrator::Schreib deine höfliche Bestellung an Frau Becker selbst!": {
@@ -569,10 +575,16 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "frau_becker::Kommt sofort! (Die Brotschneidemaschine surrt — dein frisches Vollkornbrot landet ordentlich geschnitten in der Papiertüte.)": {
-    "url": "/assets/voices/ep03/ep03_frau_becker_d7ecdb563a.mp3",
+  "frau_becker::Kommt sofort!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_b81bf4f568.mp3",
     "speaker": "frau_becker",
     "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Die Brotschneidemaschine surrt — dein frisches Vollkornbrot landet ordentlich geschnitten in der Papiertüte.": {
+    "url": "/assets/voices/ep03/ep03_narrator_1fbf03d0fa.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
   "frau_becker::Am Stück, bitte schön! Ich hoffe, Sie haben im Wohnheim schon ein gutes Brotmesser!": {
@@ -605,8 +617,8 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "frau_becker::Direkt bar bezahlt — wie ein echter Freiburger! Hier ist Ihr Wechselgeld und Ihre warme Tüte!": {
-    "url": "/assets/voices/ep03/ep03_frau_becker_dda05ec19d.mp3",
+  "frau_becker::Direkt bar bezahlt — wie ein Profi aus Freiburg! Hier ist Ihr Wechselgeld und Ihre warme Tüte!": {
+    "url": "/assets/voices/ep03/ep03_frau_becker_a13a1789b9.mp3",
     "speaker": "frau_becker",
     "voice": "de-DE-KatjaNeural",
     "isPA": false
@@ -623,8 +635,8 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "mina::Boom! Ausverkaufte Croissants, „Nur Barzahlung“ — und du hast alles auf Deutsch geschafft! Probier mal: Nichts schmeckt besser als eine warme Freiburger Laugenbrezel.": {
-    "url": "/assets/voices/ep03/ep03_mina_129e6146b3.mp3",
+  "mina::Boom! Ausverkaufte Croissants, „Nur Barzahlung“ — und du meisterst alles auf Deutsch! Probier mal: Nichts schmeckt besser als eine warme Freiburger Laugenbrezel.": {
+    "url": "/assets/voices/ep03/ep03_mina_805d85ec36.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -683,8 +695,8 @@
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
   },
-  "jonas::Das ist der heilige Warentrenner! Den legst du immer hinter deine Sachen, damit der Kassierer die Einkäufe trennt.": {
-    "url": "/assets/voices/ep04/ep04_jonas_91d1708e5f.mp3",
+  "jonas::Das ist der heilige Warentrenner! Den legst du immer hinter deine Sachen — so trennt der Kassierer deine Einkäufe sauber!": {
+    "url": "/assets/voices/ep04/ep04_jonas_c433a69ee9.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -705,6 +717,12 @@
     "url": "/assets/voices/ep04/ep04_narrator_46409f5b18.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kevin::Wie bitte? Die Kasse piept gerade so laut — noch einmal kurz?": {
+    "url": "/assets/voices/ep04/ep04_kevin_a95223f9cd.mp3",
+    "speaker": "kevin",
+    "voice": "de-DE-ChristophNeural",
     "isPA": false
   },
   "narrator::Antworte Kevin selbst auf Deutsch mit „keine“!": {
@@ -743,8 +761,8 @@
     "voice": "de-DE-ChristophNeural",
     "isPA": false
   },
-  "narrator::Sag Kevin, dass du keine Tüte brauchst und mit Karte zahlst!": {
-    "url": "/assets/voices/ep04/ep04_narrator_f299c814e8.mp3",
+  "narrator::Sag Kevin: Du brauchst keine Tüte und zahlst mit Karte!": {
+    "url": "/assets/voices/ep04/ep04_narrator_5d52e087a5.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -803,8 +821,8 @@
     "voice": "de-DE-ChristophNeural",
     "isPA": false
   },
-  "jonas::Legende! Pfandautomat, Warentrenner, Payback und Kevins Turbo-Kasse — dein Rucksack ist voll und unser Kühlschrank ist gerettet! Moment… hat Herr Hoffmann gerade unserem Flur geschrieben?!": {
-    "url": "/assets/voices/ep04/ep04_jonas_c3af7ae176.mp3",
+  "jonas::Legende! Pfandautomat, Warentrenner, Payback und Kevins Turbo-Kasse — dein Rucksack ist voll und unser Kühlschrank ist gerettet! Moment… eine neue Nachricht von Herr Hoffmann kommt gerade an unseren ganzen Flur?!": {
+    "url": "/assets/voices/ep04/ep04_jonas_c00c84bb92.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -821,8 +839,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Hey, die Milchtüte ist nicht meine — vielleicht ist das seine aus Zimmer 206! Los, wir haben nur fünf Minuten, bevor Herr Hoffmann um Punkt 18 Uhr kommt!": {
-    "url": "/assets/voices/ep05/ep05_jonas_dc1a199436.mp3",
+  "jonas::Hey, die Milchtüte ist nicht meine — vielleicht ist das seine aus Zimmer 206! Los, wir haben nur fünf Minuten — um Punkt 18 Uhr kommt Herr Hoffmann!": {
+    "url": "/assets/voices/ep05/ep05_jonas_afbd9028ff.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -863,8 +881,8 @@
     "voice": "de-DE-ConradNeural",
     "isPA": false
   },
-  "mina::Genug Hausordnung für heute — du wohnst in Freiburg, um die Stadt zu erleben, nicht nur um Müll zu trennen! Die Sonne geht gleich unter: Gehen wir um halb sieben in die Altstadt!": {
-    "url": "/assets/voices/ep05/ep05_mina_3740f1dc20.mp3",
+  "mina::Genug Hausordnung für heute — du wohnst in Freiburg und möchtest die Stadt erleben, nicht nur Müll trennen! Die Sonne geht gleich unter: Gehen wir um halb sieben in die Altstadt!": {
+    "url": "/assets/voices/ep05/ep05_mina_6c79c3f085.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -881,21 +899,27 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "mina::Gut, dass du fragst! Auf Deutsch heißt „halb sieben“ immer halb auf dem Weg zur Sieben — also 18:30 Uhr! In fünfundzwanzig Minuten! Frag Jonas auch!": {
-    "url": "/assets/voices/ep05/ep05_mina_5a04ae28eb.mp3",
+  "mina::Super — gut gefragt! Auf Deutsch heißt „halb sieben“ immer halb auf dem Weg zur Sieben — also 18:30 Uhr! In fünfundzwanzig Minuten! Frag Jonas auch!": {
+    "url": "/assets/voices/ep05/ep05_mina_4280e8a79a.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "mina::Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Gut, dass ich es sage! Frag jetzt noch Jonas!": {
-    "url": "/assets/voices/ep05/ep05_mina_ae9c1c0dad.mp3",
+  "mina::Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Zum Glück sage ich es jetzt! Frag jetzt noch Jonas!": {
+    "url": "/assets/voices/ep05/ep05_mina_6bc1f75e61.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "narrator::Schreib selbst auf Deutsch, dass du um halb sieben mitkommst!": {
-    "url": "/assets/voices/ep05/ep05_narrator_bbbee2161a.mp3",
+  "narrator::Schreib selbst auf Deutsch: Du kommst um halb sieben mit!": {
+    "url": "/assets/voices/ep05/ep05_narrator_d6c0ec452f.mp3",
     "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Super! Und jetzt frag noch Jonas: „Kommst du um halb sieben mit?“ — los!": {
+    "url": "/assets/voices/ep05/ep05_mina_fcb6f78a08.mp3",
+    "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
@@ -905,8 +929,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Klar komme ich mit! Ich hole nur schnell meine Jacke — warte ab, bis du das Freiburger Münster im Abendlicht siehst!": {
-    "url": "/assets/voices/ep05/ep05_jonas_1a6792c876.mp3",
+  "jonas::Klar komme ich mit! Ich hole nur schnell meine Jacke — gleich siehst du das Freiburger Münster im Abendlicht!": {
+    "url": "/assets/voices/ep05/ep05_jonas_ad1ff86e6b.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false

@@ -114,8 +114,8 @@ Wie ein echter Profi! Schau — sie nickt sofort und legt ihren Käse dahinter.
 # register: du
 # kultur: +4 :: Nachgefragt & Warentrenner gelernt
 # vocab: der_warentrenner, trennen
-# english: That is the sacred Warentrenner! Always drop it behind your groceries so the cashier separates your items from the next customer.
-Das ist der heilige Warentrenner! Den legst du immer hinter deine Sachen, damit der Kassierer die Einkäufe trennt.
+# english: That is the sacred Warentrenner! You always drop it behind your groceries — that way the cashier separates your items cleanly!
+Das ist der heilige Warentrenner! Den legst du immer hinter deine Sachen — so trennt der Kassierer deine Einkäufe sauber!
 
 -> kevin_greeting
 
@@ -151,6 +151,14 @@ BEEP! BEEP! BEEP! Kevin is scanning items at 40 miles an hour! And remember the 
 # vocab: kein, die_karte
 # english: Answer Kevin cleanly with „keine“ (not „nicht“)!
 Antworte Kevin höflich mit „keine“!
+
+# speaker: kevin
+# mood: friendly
+# register: Sie
+# xray: v2=piept
+# vocab: die_kasse, laut, noch
+# english: Sorry, the scanner is beeping so loudly — once more briefly?
+Wie bitte? Die Kasse piept gerade so laut — noch einmal kurz?
 
 # speaker: narrator
 # register: narrator
@@ -230,7 +238,7 @@ Here comes the famous rapid-fire checkout combo! Unlike Bäckerei Becker, REWE a
 # satzbau: ep04_keine_tuete_karte
 # vocab: die_tuete, zahlen, die_kartenzahlung
 # english: Tell Kevin you don't need a bag and will pay by card!
-Sag Kevin, dass du keine Tüte brauchst und mit Karte zahlst!
+Sag Kevin: Du brauchst keine Tüte und zahlst mit Karte!
 
 # speaker: kevin
 # mood: friendly
@@ -325,6 +333,7 @@ Spart Papier — und super Deutsch!
 # speaker: kevin
 # mood: amused
 # register: Sie
+# kultur: -2 :: „keinen den Bon“ statt „den Bon nicht“
 # upgrade: nicht_vs_kein_bon
 # vocab: der_kassenbon, nicht
 # english: Haha, almost! With „den Bon“ we say „ich brauche den Bon nicht“ — no problem, I will skip the receipt for you!
@@ -360,10 +369,10 @@ Haha, fast! Bei „den Bon“ sagt man „ich brauche den Bon nicht“ — kein 
 # mood: warm
 # register: du
 # phone_ping: hoffmann_ep4_muell_teaser
-# xray: v2=ist;v1=hat
+# xray: v2=ist;v2=kommt
 # vocab: der_rucksack, voll, der_kuehlschrank, geschafft
-# english: Legend! Pfandautomat, Warentrenner, Payback, and Kevin's turbo checkout — your backpack is full and our dorm fridge is saved! Wait… did Herr Hoffmann just text our floor?!
-Legende! Pfandautomat, Warentrenner, Payback und Kevins Turbo-Kasse — dein Rucksack ist voll und unser Kühlschrank ist gerettet! Moment… hat Herr Hoffmann gerade unserem Flur geschrieben?!
+# english: Legend! Pfandautomat, Warentrenner, Payback, and Kevin's turbo checkout — your backpack is full and our dorm fridge is saved! Wait… a new message from Herr Hoffmann to our whole floor?!
+Legende! Pfandautomat, Warentrenner, Payback und Kevins Turbo-Kasse — dein Rucksack ist voll und unser Kühlschrank ist gerettet! Moment… eine neue Nachricht von Herr Hoffmann kommt gerade an unseren ganzen Flur?!
 
 # speaker: thought
 # register: thought

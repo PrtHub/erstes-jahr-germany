@@ -447,10 +447,33 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Added 4-attempt exponential backoff retry to `scripts/generate-voices.py` and generated the 5 updated/new pure `de-DE` Episode 2 clips (**354 total cached clips**).
   - Visually inspected all 3 Episode 2 artworks (`herr_hoffmann.jpg`, `stusie_corridor.jpg`, `stusie_room.jpg` — 10/10 cohesive quality, 0 defects), smoke-tested all 3 Episode 2 full-matrix branches (3/3 PASS), and verified clean `npm run build` (`tsc -b && vite build` → `0` errors).
 
+### 37. Season 1 Episode-by-Episode QA Polish — Episodes 03–05 (*Bäckerei Becker*, *REWE*, *Mülltrennung & Altstadt*)
+- **Engine-Wide Fixes Unlocked During Ep 03–05 Audit:**
+  - **Hyphenated Compound Grammar X-Ray (`src/engine/tokenizer.ts`):** Updated `# xray:` target token splitting to `/[\s-]+/` so hyphenated German compounds (e.g., `Payback-Punkte`) highlight properly in Grammar X-Ray mode.
+  - **Complete 30-Prop Scene Labels (`src/components/mechanics/PropInspector.tsx`):** Expanded `sceneLabelMap` to cover all 30 interactive props across Episodes 01–15 so every word saved to *Notizbuch* from a prop records its exact Freiburg location.
+  - **Global Dictionary Form-Collision Fixes (`src/data/dictionary.ts`):** Caught and fixed three sneaky prefix collisions where tapping common words returned separable verbs instead (`Ein` → `einsteigen`, `auf` → `aufpassen`, `An` → `anmelden`), expanded `klarkommen` to cover both *„Alles klar!“* and *„klarkommen“*, and added core missing entries (`Frau`, `von`/`vom`, `es`, `Ihrem`/`Ihrer`/`Ihren`, `einem`/`einer`, `ihn`, `das_protokoll`, `darf's`, plus 25+ individual Ep 03–05 A1 entries like `Bestellung`, `Kaffeemaschine`, `piepen`, `wessen`, `begeistert`, `herzlich`, `vorn`, `los`, `weg`, `Neuling`).
+- **Episode 03 (*„Einmal Brötchen, bitte!“*, Tag 2 · Dienstag — `ep03.ink`, `ep03.meta.ts`):**
+  - Removed spoken stage direction inside Frau Becker's *„Kommt sofort!“* beat (split bread-slicer description cleanly onto `narrator`).
+  - Removed premature Day-2 *Perfekt* / *Präteritum* / *dass*-clauses (`Haben Sie schon gewählt?` → `Sind Sie so weit?`, `hast geschafft` → `meisterst`, `Schön, dass Sie fragen!` → `Sehr gut — fragen Sie immer gern!`, and `Wie war Bäckerei Becker?!` in `jonas_ep3_rewe_teaser` → `Na, wie schmeckt die Brezel von Bäckerei Becker?!`).
+  - Fixed Day 2 → Day 3 timeline consistency across both Alex's closing thought and Jonas's REWE teaser SMS (`Heute Nachmittag` → `Morgen Nachmittag`).
+  - Added a natural diegetic beat from Frau Becker (*espresso machine too loud*) bridging `ep03_pivot_order` Satzbau and `ep03_type_order` typed reply so the two challenges flow seamlessly.
+- **Episode 04 (*„Kasse 2 öffnet!“*, Tag 3 · Mittwoch — `ep04.ink`):**
+  - Replaced premature *damit*-Nebensatz, *dass*-Nebensatz, and *Perfekt* (`hat geschrieben` → `eine neue Nachricht… kommt`) with strict A1 clauses.
+  - Added a natural diegetic beat from Kevin (*loud checkout scanner beep*) between `ep04_kein_payback` Satzbau and `ep04_type_negation` typed reply.
+  - Added a real `-2 Kultur` nudge on `wrong_negation_bon` (*„keinen den Bon“*).
+- **Episode 05 (*„Mülltrennung & Abendlicht“*, Tag 4 · Donnerstag — `ep05.ink`, `PropInspector.tsx`):**
+  - Fixed broken `# xray: v2=bleibt` tag on the `duzed_hoffmann` branch, fixed Tag 4 timeline references (`Five days` → `Four days`, `seit einer Woche` → `seit vier Tagen`), and replaced all premature `bevor` / `um…zu` / `bis` / `ob` / `dass` subordinate clauses with strict Goethe A1.
+  - Added a warm Mina bridge beat (*„Super! Und jetzt frag noch Jonas: ‚Kommst du um halb sieben mit?‘ — los!“*) separating `ep05_type_time` and `ep05_time_mitkommen`.
+  - Fixed two prop immersion & A1 spots in `PropInspector.tsx` (`stusie_muelltrennung` completion text and removing the anachronistic *„Treffpunkt morgen um halb eins!“* from the municipal `freiburg_altstadt_karte` street signpost).
+- **Art, Voices, Full-Matrix Tests & Build:**
+  - Visually inspected all **10/10** Episode 03–05 portraits & scene backdrops (10/10 cohesive watercolor quality, 0 defects).
+  - Generated **18 updated/new pure `de-DE` studio neural voice clips** via `scripts/generate-voices.py` (**358 total cached pure `de-DE` clips** in `src/data/voiceManifest.json`).
+  - Verified **9/9** full-matrix Ink branches across Episodes 03–05 (`completed=true`, `0` empty beats, `0` missing `# vocab:` IDs, `0` bad `# xray:` targets, `100%` verified pure `de-DE` MP3 files on disk) and confirmed clean `npm run build` (`tsc -b && vite build` → `0` errors).
+
 ---
 
 ## Season 1 Complete — What’s Next
-- **Episode-by-Episode QA Polish:** Episodes 01–02 **DONE** → Next up: **Episode 03 (*„Einmal Brötchen, bitte!“*)** forensic audit & polish!
-- **Optional Art Polish (after image quota resets in ~4.5h):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors to replace the temporary cohesive stand-ins.
+- **Episode-by-Episode QA Polish:** Episodes 01–05 **DONE** → Next up: **Episodes 06–08** (*Mensa*, *Münstermarkt & Schlossberg*, *Hausarzt & Apotheke*) forensic audit & polish!
+- **Optional Art Polish (after image quota resets):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors during the Episode 15 QA pass.
 - **Playtest & Learn Full Season 1 (Episodes 01–15):** Run `npm run dev` and play through all 30 days in Freiburg using **Listening-First (`Hören`)**, **Typed German Replies**, and ***Notizbuch Üben*** active recall!
 - **Future Season 2 (Goethe A2 · Leipzig):** Ready to plan whenever you finish conquering Freiburg!

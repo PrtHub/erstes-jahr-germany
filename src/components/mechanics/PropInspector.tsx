@@ -331,6 +331,30 @@ export function PropInspector({
     uebergabe_form: 'Übergabeprotokoll · Zimmer 204',
     baeckerei_speisekarte: 'Bäckerei Becker · Preistafel',
     baeckerei_kasse: 'Bäckerei Becker · Kasse',
+    rewe_pfandautomat: 'REWE · Pfandautomat',
+    rewe_kassenbon: 'REWE · Kassenbon',
+    stusie_muelltrennung: 'StuSie · Mülltrennung',
+    freiburg_altstadt_karte: 'Freiburg Altstadt · Wegweiser',
+    mensa_speiseplan: 'Uni-Mensa · Speiseplan',
+    uni_wochenplan: 'Uni Freiburg · Schwarzes Brett',
+    muenstermarkt_stand: 'Freiburger Münstermarkt',
+    freiburg_wetter_app: 'Wetterbericht · Freiburg',
+    praxis_sprechstunde: 'Hausarztpraxis Dr. Lindner',
+    apotheke_dosierung: 'Löwen-Apotheke · Dosierung',
+    sparkasse_konto_info: 'Sparkasse Freiburg · Girokonto',
+    sim_tarif_karte: 'Handy-Shop · Prepaid-Tarife',
+    dhl_abholkarte: 'DHL · Benachrichtigungskarte',
+    dhl_paket_etikett: 'DHL-Paketshop Demir · Etikett',
+    uni_immatrikulation_check: 'Uni Freiburg · Service Center',
+    uni_stundenplan_ct: 'Kollegiengebäude I · Stundenplan',
+    cafe_kuchen_karte: 'Café Dreisamblick · Karte',
+    cafe_rechnung_split: 'Café Dreisamblick · Rechnung',
+    kleinanzeigen_fahrrad: 'Kleinanzeigen · Fahrrad-Check',
+    fahrrad_verhandlung: 'Stühlinger Kirchplatz · VB',
+    wohnungsgeber_bestaetigung: 'Hausmeisterbüro · § 19 BMG',
+    anmeldeformular_prep: 'Bürgeramt · Anmeldeformular',
+    meldebestaetigung_check: 'Rathaus im Stühlinger · Schalter 4',
+    db_gleiswechsel_tafel: 'Freiburg Hbf · Abfahrtstafel',
   };
   const sceneLabel = sceneLabelMap[propId] ?? 'Freiburg';
 
@@ -1634,7 +1658,7 @@ export function PropInspector({
                       Alle vier Tonnen perfekt sortiert!
                     </p>
                     <p className="font-editorial text-lg text-[#f5efe3]">
-                      Herr Hoffmann wird seinen Augen kaum trauen.
+                      Herr Hoffmann ist heute sicher stolz auf unseren Flur!
                     </p>
                   </div>
                 ) : (
@@ -1773,7 +1797,7 @@ export function PropInspector({
                 {
                   title: 'Uni-Mensa Rempartstraße',
                   dist: '4 Min. westlich',
-                  desc: 'Studenten-Küche und sonniger Innenhof — Treffpunkt morgen um halb eins!',
+                  desc: 'Studenten-Mensa und sonniger Innenhof mitten im Uni-Viertel — täglicher Mittagstisch.',
                 },
               ].map((spot) => (
                 <div

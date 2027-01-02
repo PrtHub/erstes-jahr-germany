@@ -73,13 +73,13 @@ Here it is — „Was darf's sein?“ (textbooks NEVER taught me that!). Three l
 # speaker: frau_becker
 # mood: friendly
 # register: Sie
-# xray: v1=Haben;v2=darf's
-# vocab: waehlen, duerfen, heute
+# xray: v1=Sind;v2=darf's
+# vocab: duerfen, heute
 # freeze_hint_1: Never say „Ich will…“ at a German bakery! Use „Ich hätte gern…“ or „Ich möchte…“.
 # freeze_hint_2: Masculine „der Kaffee“ takes Accusative „einen Kaffee“ („Ich hätte gern ein Buttercroissant und einen Kaffee“).
 # freeze_hint_3: „Guten Morgen! Ich hätte gern ein Buttercroissant und einen Kaffee zum Mitnehmen, bitte.“
-# english: Well? Have you already decided? What can I get for you today?
-Und? Haben Sie schon gewählt? Was darf's heute sein?
+# english: Well? Are you ready to order? What can I get for you today?
+Und? Sind Sie so weit? Was darf's heute sein?
 
 + [„Guten Morgen! Ich hätte gern ein Buttercroissant und einen Kaffee zum Mitnehmen, bitte.“]
     -> order_polite
@@ -108,7 +108,7 @@ Sehr gern — einen Kaffee zum Mitnehmen mache ich sofort! Einen kleinen Moment�
 # kultur: +5 :: Echtes Nachfragen im Alltag
 # vocab: duerfen, moechte, langsamer
 # english: Haha, that just means: „What would you like?“ Nice that you ask! One coffee right away — and just a second…
-Haha, das heißt einfach: „Was möchten Sie?“ Schön, dass Sie fragen! Ein Kaffee sofort — und einen Moment…
+Haha, das heißt einfach: „Was möchten Sie?“ Sehr gut — fragen Sie immer gern! Ein Kaffee sofort — und einen Moment…
 
 -> croissant_sold_out
 
@@ -149,6 +149,14 @@ REAL GERMANY CURVEBALL! „Leider gerade aus“ = just sold out! No memorized sc
 # vocab: dann, nehmen, die_brezel
 # english: Pivot smoothly and order a pretzel and a coffee instead!
 Bestell stattdessen höflich eine Brezel und einen Kaffee!
+
+# speaker: frau_becker
+# mood: friendly
+# register: Sie
+# xray: v2=ist;v1=Sagen
+# vocab: laut, noch, bitte
+# english: Excuse me, the espresso machine is so loud right now — please repeat your order clearly one more time!
+Entschuldigung, die Kaffeemaschine ist gerade so laut — sagen Sie Ihre Bestellung noch einmal ganz deutlich!
 
 # speaker: narrator
 # register: narrator
@@ -201,8 +209,12 @@ Geschnitten oder am Stück?
     # mood: warm
     # register: Sie
     # kultur: +5 :: „Geschnitten, bitte!“ gemeistert
-    # english: Coming right up! The slicer hums neatly as your warm whole-grain loaf drops into a crisp paper bag.
-    Kommt sofort! (Die Brotschneidemaschine surrt — dein frisches Vollkornbrot landet ordentlich geschnitten in der Papiertüte.)
+    # english: Coming right up!
+    Kommt sofort!
+    # speaker: narrator
+    # register: narrator
+    # english: The slicer hums neatly as your warm whole-grain loaf drops into a crisp paper bag.
+    Die Brotschneidemaschine surrt — dein frisches Vollkornbrot landet ordentlich geschnitten in der Papiertüte.
     -> checkout_moment
 + [„Äh… am Stück, bitte!“]
     ~ bread_sliced = false
@@ -267,7 +279,7 @@ Du stehst an der Kasse der Bäckerei Becker.
     # kultur: +6 :: Direkt bar bezahlt (unter 10 €)
     # vocab: die_barzahlung, das_wechselgeld
     # english: Paying directly in cash — like a real Freiburg local! Here is your change and your warm bag!
-    Direkt bar bezahlt — wie ein echter Freiburger! Hier ist Ihr Wechselgeld und Ihre warme Tüte!
+    Direkt bar bezahlt — wie ein Profi aus Freiburg! Hier ist Ihr Wechselgeld und Ihre warme Tüte!
 }
 
 # speaker: thought
@@ -298,13 +310,13 @@ Ihnen auch vielen Dank — guten Appetit und bis bald!
 # mood: warm
 # register: du
 # phone_ping: jonas_ep3_rewe_teaser
-# xray: v2=hast;v2=schmeckt
+# xray: v2=meisterst;v2=schmeckt
 # vocab: schmecken, lecker, der_appetit
-# english: Boom! Sold-out croissants, cash-only checkout, and you handled it all in German! Take a bite — nothing beats a warm Freiburg Laugenbrezel.
-Boom! Ausverkaufte Croissants, „Nur Barzahlung“ — und du hast alles auf Deutsch geschafft! Probier mal: Nichts schmeckt besser als eine warme Freiburger Laugenbrezel.
+# english: Boom! Sold-out croissants, cash-only checkout, and you handle it all in German! Take a bite — nothing beats a warm Freiburg Laugenbrezel.
+Boom! Ausverkaufte Croissants, „Nur Barzahlung“ — und du meisterst alles auf Deutsch! Probier mal: Nichts schmeckt besser als eine warme Freiburger Laugenbrezel.
 
 # speaker: thought
 # register: thought
 # episode_complete: true
-Warm pretzel in one hand, hot coffee in the other, cobblestones shining in the Freiburg morning sun. Yesterday I panicked at a train sign — today I survived a real German bakery rush! Oh, and Jonas just texted about REWE & Pfand bottles for this afternoon. Episode 3: done!
+Warm pretzel in one hand, hot coffee in the other, cobblestones shining in the Freiburg morning sun. Yesterday I panicked at a train sign — today I survived a real German bakery rush! Oh, and Jonas just texted about REWE & Pfand bottles for tomorrow afternoon. Episode 3: done!
 -> END

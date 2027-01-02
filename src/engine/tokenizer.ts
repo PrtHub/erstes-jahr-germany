@@ -35,7 +35,7 @@ export function tokenizeGermanText(text: string, xrayRules: XrayRule[] = []): Te
 
     const matchedXray = xrayRules.find((rule) => {
       const ruleWords = rule.match
-        .split(/\s+/)
+        .split(/[\s-]+/)
         .map((w) => w.replace(/^[^\p{L}]+|[^\p{L}]+$/gu, '').toLowerCase())
         .filter(Boolean);
       return ruleWords.includes(lowerRaw) || ruleWords.includes(baseLower);

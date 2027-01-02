@@ -21,9 +21,9 @@ export const EP03_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
     senderName: 'Jonas Weber (StuSie)',
     time: '08:40',
     german:
-      'Wie war Bäckerei Becker?! Heute Nachmittag müssen wir zu REWE einkaufen — bring deine leeren Flaschen für den Pfandautomat mit!',
+      'Na, wie schmeckt die Brezel von Bäckerei Becker?! Morgen Nachmittag müssen wir zu REWE einkaufen — bring deine leeren Flaschen für den Pfandautomat mit!',
     englishHint:
-      'How was Bäckerei Becker?! This afternoon we need to go shopping at REWE — bring your empty bottles for the Pfandautomat!',
+      'So, how does the pretzel from Bäckerei Becker taste?! Tomorrow afternoon we need to go shopping at REWE — bring your empty bottles for the Pfandautomat!',
   },
 };
 

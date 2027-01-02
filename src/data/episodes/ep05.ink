@@ -30,8 +30,8 @@ Jonas — ehrlich, ist das deine leere Milchtüte im Biomüll?! Und wessen kaput
 # register: du
 # xray: v2=ist;v2=haben
 # vocab: mein, sein, aufraeumen, schnell
-# english: Hey, the milk carton is NOT mine — maybe it is his from Room 206! Come on, we only have five minutes before Herr Hoffmann arrives at 6:00 sharp!
-Hey, die Milchtüte ist nicht meine — vielleicht ist das seine aus Zimmer 206! Los, wir haben nur fünf Minuten, bevor Herr Hoffmann um Punkt 18 Uhr kommt!
+# english: Hey, the milk carton is NOT mine — maybe it is his from Room 206! Come on, we only have five minutes — at 6:00 sharp Herr Hoffmann arrives!
+Hey, die Milchtüte ist nicht meine — vielleicht ist das seine aus Zimmer 206! Los, wir haben nur fünf Minuten — um Punkt 18 Uhr kommt Herr Hoffmann!
 
 # speaker: thought
 # register: thought
@@ -68,7 +68,7 @@ Benutze das trennbare Verb „aufräumen“ und „unsere Küche“!
     # register: Sie
     # kultur: +3 :: Mülltrennung rettet Eindruck bei Herr Hoffmann
     # rel: hoffmann +5
-    # xray: v2=sind;v2=bleibt
+    # xray: v2=sind
     # vocab: ordentlich, die_muelltrennung
     # english: Aha! You are the newcomer who used „du“ with me on Day 1… Well: today all four bins are spotless. At least you learn fast! Good evening.
     Aha! Sie sind ja der Neuling vom ersten Tag — „nicht per Du“! Nun gut: Heute sind alle vier Tonnen sauber getrennt. Immerhin! Schönen Abend noch.
@@ -96,7 +96,7 @@ Benutze das trennbare Verb „aufräumen“ und „unsere Küche“!
 
 # speaker: thought
 # register: thought
-WHOA — Herr Hoffmann actually SMILED and praised our floor!! Five days in Germany and I just passed the ultimate German Mülltrennung inspection!
+WHOA — Herr Hoffmann actually SMILED and praised our floor!! Four days in Germany and I just passed the ultimate German Mülltrennung inspection!
 
 -> sunset_invitation
 
@@ -106,8 +106,8 @@ WHOA — Herr Hoffmann actually SMILED and praised our floor!! Five days in Germ
 # register: du
 # xray: v2=geht;sep=unter
 # vocab: die_sonne, untergehen, halb, die_altstadt
-# english: Enough dorm rules for one day — you moved to Freiburg to LIVE here, not just sort trash! The sun sets soon: come with us into the Old Town at „halb sieben“!
-Genug Hausordnung für heute — du wohnst in Freiburg, um die Stadt zu erleben, nicht nur um Müll zu trennen! Die Sonne geht gleich unter: Gehen wir um halb sieben in die Altstadt!
+# english: Enough dorm rules for one day — you live in Freiburg and want to experience the city, not only sort trash! The sun sets soon: let us go into the Old Town at „halb sieben“!
+Genug Hausordnung für heute — du wohnst in Freiburg und möchtest die Stadt erleben, nicht nur Müll trennen! Die Sonne geht gleich unter: Gehen wir um halb sieben in die Altstadt!
 
 # speaker: thought
 # register: thought
@@ -151,7 +151,7 @@ Stark — du kennst „halb sieben“ schon! Die Hälfte der neuen Studierenden 
 # kultur: +5 :: Uhrzeit clever nachgefragt
 # vocab: halb, die_stunde, verstehen
 # english: Good thing you asked! In German, „halb sieben“ always means halfway TO seven — so 18:30! In twenty-five minutes! Invite Jonas too!
-Gut, dass du fragst! Auf Deutsch heißt „halb sieben“ immer halb auf dem Weg zur Sieben — also 18:30 Uhr! In fünfundzwanzig Minuten! Frag Jonas auch!
+Super — gut gefragt! Auf Deutsch heißt „halb sieben“ immer halb auf dem Weg zur Sieben — also 18:30 Uhr! In fünfundzwanzig Minuten! Frag Jonas auch!
 
 -> invite_jonas_satzbau
 
@@ -163,7 +163,7 @@ Gut, dass du fragst! Auf Deutsch heißt „halb sieben“ immer halb auf dem Weg
 # upgrade: halb_sieben_time
 # vocab: halb, die_stunde, spaet
 # english: Haha, stop! By 19:30 the sun is completely gone! In German, „halb sieben“ means 18:30 — halfway TO seven! Luckily I caught you. Now invite Jonas!
-Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Gut, dass ich es sage! Frag jetzt noch Jonas!
+Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb sieben“ 18:30 Uhr — halb auf dem Weg zur Sieben! Zum Glück sage ich es jetzt! Frag jetzt noch Jonas!
 
 -> invite_jonas_satzbau
 
@@ -173,7 +173,15 @@ Haha, stopp! Um 19:30 Uhr ist die Sonne schon weg! Auf Deutsch heißt „halb si
 # type: ep05_type_time
 # vocab: mitkommen, halb
 # english: Confirm your 6:30 PM plan yourself by typing a sentence with „halb sieben“ and „mitkommen“!
-Schreib selbst auf Deutsch, dass du um halb sieben mitkommst!
+Schreib selbst auf Deutsch: Du kommst um halb sieben mit!
+
+# speaker: mina
+# mood: warm
+# register: du
+# xray: v1=Kommst;sep=mit
+# vocab: mitkommen, halb
+# english: Awesome! Now invite Jonas too: „Are you coming along at 6:30?“ — go on!
+Super! Und jetzt frag noch Jonas: „Kommst du um halb sieben mit?“ — los!
 
 # speaker: narrator
 # register: narrator
@@ -187,8 +195,8 @@ Lade Jonas um halb sieben mit „mitkommen“ in die Altstadt ein!
 # register: du
 # xray: v2=komme;sep=mit
 # vocab: die_jacke, mitkommen, die_altstadt
-# english: Of course I am coming along! Let me grab my jacket — wait until you see the Freiburger Münster glowing in sunset light!
-Klar komme ich mit! Ich hole nur schnell meine Jacke — warte ab, bis du das Freiburger Münster im Abendlicht siehst!
+# english: Of course I am coming along! Let me grab my jacket quickly — in a moment you see the Freiburger Münster glowing in sunset light!
+Klar komme ich mit! Ich hole nur schnell meine Jacke — gleich siehst du das Freiburger Münster im Abendlicht!
 
 -> altstadt_roaming
 
@@ -230,11 +238,11 @@ Wait — a friendly silver-haired local sitting on the warm stone steps just str
 # xray: v1=Wohnen;v1=sind
 # freeze_hint_1: Warm polite „Sie“ fits perfectly with an older Freiburg local! Ask about the cathedral („Wie alt ist das Münster?“) or the green hills („Wie heißt der Berg dort hinten?“).
 # freeze_hint_2: Express genuine wonder: „Freiburg ist wirklich wunderschön!“
-# freeze_hint_3: „Guten Abend! Ja, ich wohne erst seit einer Woche hier — Freiburg ist wirklich wunderschön! Wie alt ist das Münster?“
+# freeze_hint_3: „Guten Abend! Ja, ich wohne erst seit vier Tagen hier — Freiburg ist wirklich wunderschön! Wie alt ist das Münster?“
 # english: Are you living newly here in Freiburg, or are you visiting?
 Wohnen Sie neu hier in Freiburg, oder sind Sie zu Besuch?
 
-+ [„Guten Abend! Ja, ich wohne erst seit einer Woche hier — Freiburg ist wunderschön! Wie alt ist das Münster?“]
++ [„Guten Abend! Ja, ich wohne erst seit vier Tagen hier — Freiburg ist wunderschön! Wie alt ist das Münster?“]
     ~ bergmann_topic = "muenster"
     -> bergmann_muenster
 + [„Guten Abend! Freiburg ist fantastisch! Wie heißt der grüne Berg dort hinten — kann man dort spazieren gehen?“]
