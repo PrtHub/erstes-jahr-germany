@@ -29,7 +29,9 @@ import {
   type CafeOrderChoiceResult,
   type DhlCardResult,
   type DhlLabelResult,
+  type GleiswechselResult,
   type MarketPurchaseResult,
+  type MeldebestaetigungResult,
   type MensaOrderResult,
   type SimTariffResult,
   type TicketPurchaseResult,
@@ -659,6 +661,30 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleMeldebestaetigungCheck = (result: MeldebestaetigungResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('caught_street_swap', result.caughtStreetSwap);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleGleiswechselSelect = (result: GleiswechselResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('caught_gleiswechsel', result.caughtGleiswechsel);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -776,6 +802,8 @@ export default function App() {
           onBikeBuy={handleBikeBuy}
           onWohnungsgeberCheck={handleWohnungsgeberCheck}
           onAnmeldeformularSubmit={handleAnmeldeformularSubmit}
+          onMeldebestaetigungCheck={handleMeldebestaetigungCheck}
+          onGleiswechselSelect={handleGleiswechselSelect}
         />
       )}
 

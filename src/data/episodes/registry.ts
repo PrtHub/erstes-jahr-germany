@@ -12,6 +12,7 @@ import ep11InkSource from './ep11.ink?raw';
 import ep12InkSource from './ep12.ink?raw';
 import ep13InkSource from './ep13.ink?raw';
 import ep14InkSource from './ep14.ink?raw';
+import ep15InkSource from './ep15.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -84,6 +85,11 @@ import {
   EP14_UPGRADES,
 } from './ep14.meta';
 import {
+  EP15_PHONE_MESSAGES,
+  EP15_SATZBAU,
+  EP15_UPGRADES,
+} from './ep15.meta';
+import {
   EP01_TYPED,
   EP02_TYPED,
   EP03_TYPED,
@@ -98,6 +104,7 @@ import {
   EP12_TYPED,
   EP13_TYPED,
   EP14_TYPED,
+  EP15_TYPED,
 } from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
@@ -347,6 +354,22 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 98,
     nextEpisodeTeaser:
       'Blue Bürgeramt folder 100% ready! Next up — the Season 1 Finale: Episode 15 (Tag 29) „Die Anmeldung & Schwarzwald-Fahrt“ at Rathaus im Stühlinger!',
+  },
+  15: {
+    number: 15,
+    inkSource: ep15InkSource,
+    meta: SEASON_1_EPISODES[14],
+    phoneMessages: EP15_PHONE_MESSAGES,
+    satzbau: EP15_SATZBAU,
+    typedReplies: EP15_TYPED,
+    upgrades: EP15_UPGRADES,
+    defaultScene: 'buergeramt_schalter',
+    heroBackdropUrl: '/assets/scenes/schwarzwald_train.jpg',
+    autopsyBackdropUrl: '/assets/scenes/schwarzwald_train.jpg',
+    startingEuros: 291.54,
+    startingKultur: 98,
+    nextEpisodeTeaser:
+      'STAFFEL 1 ABGESCHLOSSEN! Amtliche Meldebestätigung stamped, DB Gleiswechsel mastered, and Black Forest train boarded — Goethe A1 in Freiburg is yours. Season 2 (Leipzig · Goethe A2) awaits!',
   },
 };
 

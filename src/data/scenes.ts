@@ -241,4 +241,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/stusie_dinner.jpg',
     defaultLighting: 'dusk_warm',
   },
+  buergeramt_schalter: {
+    id: 'buergeramt_schalter',
+    title: 'Rathaus im Stühlinger · Bürgeramt',
+    subtitle: 'Tag 29 · Montag · 09:00 Uhr',
+    locationDe: 'Schalter 4 · Anmeldung',
+    backdropUrl: '/assets/scenes/buergeramt_schalter.jpg',
+    defaultLighting: 'daylight_crisp',
+  },
+  schwarzwald_train: {
+    id: 'schwarzwald_train',
+    title: 'Höllentalbahn · Fahrt in den Schwarzwald',
+    subtitle: 'Tag 29 · Montag · 10:42 Uhr',
+    locationDe: 'S1 Richtung Titisee · Schwarzwald',
+    backdropUrl: '/assets/scenes/schwarzwald_train.jpg',
+    defaultLighting: 'morning_gold',
+  },
 };

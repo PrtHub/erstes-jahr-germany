@@ -248,12 +248,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 15,
     titleDe: 'Die Anmeldung & Schwarzwald-Fahrt',
     titleEn: 'The Registration (Season 1 Finale)',
-    setting: 'Rathaus im Stühlinger & Freiburg Hbf',
+    setting: 'Rathaus im Stühlinger, Hbf & Schwarzwald',
     day: 29,
-    playable: false,
-    grammarGoals: ['Kompletter Goethe-A1-Mix', 'Formelles Sie', 'Gleiswechsel-Durchsage'],
-    a1Skills: ['Survive Desk #4 with Frau Dr. Vogel, win your Meldebestätigung & catch your celebration train'],
-    description: 'Month 1 Finale: win your official Meldebestätigung stamp at Desk #4 and board the Black Forest celebration train with your friends.',
+    playable: true,
+    grammarGoals: ['Kompletter Goethe-A1-Mix', 'Formelles Sie am Schalter 4', 'Gleiswechsel-Durchsage', 'Perfekt-Finale & Rückblick'],
+    a1Skills: [
+      'Survive the German Bürgeramt Boss Fight at Schalter 4 with Frau Dr. Vogel in confident formal „Sie“',
+      'Spot a swapped street number („63“ vs. „36“) on your Amtliche Meldebestätigung & correct it politely',
+      'Decode a live DB „Gleiswechsel“ PA announcement & departure board at Freiburg Hbf (full-circle Ep 1 callback!)',
+      'Celebrate Month 1 aboard the Black Forest Höllentalbahn with Mina, Jonas & Lukas + unlock Season 2 (Leipzig A2) teaser!',
+    ],
+    description:
+      'Season 1 Finale: face Frau Dr. Vogel at Desk #4, win your stamped Amtliche Meldebestätigung, conquer a live DB Gleiswechsel at Freiburg Hbf, and ride the Höllentalbahn into the Black Forest!',
   },
 ];
 

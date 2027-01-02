@@ -122,6 +122,14 @@ export interface AnmeldeformularResult {
   filledCleanly: boolean;
 }
 
+export interface MeldebestaetigungResult {
+  caughtStreetSwap: boolean;
+}
+
+export interface GleiswechselResult {
+  caughtGleiswechsel: boolean;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -148,6 +156,8 @@ interface PropInspectorProps {
   onBikeBuy?: (result: BikeBuyResult) => void;
   onWohnungsgeberCheck?: (result: WohnungsgeberResult) => void;
   onAnmeldeformularSubmit?: (result: AnmeldeformularResult) => void;
+  onMeldebestaetigungCheck?: (result: MeldebestaetigungResult) => void;
+  onGleiswechselSelect?: (result: GleiswechselResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -274,6 +284,8 @@ export function PropInspector({
   onBikeBuy,
   onWohnungsgeberCheck,
   onAnmeldeformularSubmit,
+  onMeldebestaetigungCheck,
+  onGleiswechselSelect,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -3754,6 +3766,198 @@ export function PropInspector({
                   className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
                 >
                   [×] verheiratet → Formular fertig!
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 15 PROP 1: Amtliche Meldebestätigung Boss Check          */}
+        {/* ================================================================ */}
+        {propId === 'meldebestaetigung_check' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#1c1812] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4a353]/45 bg-[#d4a353]/15">
+                  <Landmark className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                    Stadt Freiburg im Breisgau · Amtliche Meldebestätigung
+                  </p>
+                  <InteractiveText
+                    text="Letzte Prüfung vor dem Dienstsiegel (Schalter 4)"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#d4a353]/30 bg-[#1b1815] p-5 font-mono text-xs space-y-2.5">
+                <div className="flex justify-between border-b border-dashed border-[#f5efe3]/12 pb-2">
+                  <span className="text-[#9c907f]">Familien- & Vorname</span>
+                  <span className="text-[#faf6ee] font-semibold">{playerName}</span>
+                </div>
+                <div className="flex justify-between border-b border-dashed border-[#f5efe3]/12 pb-2">
+                  <span className="text-[#9c907f]">Familienstand</span>
+                  <span className="text-[#faf6ee]">ledig</span>
+                </div>
+                <div className="flex justify-between border-b border-dashed border-[#f5efe3]/12 pb-2">
+                  <span className="text-[#9c907f]">Einzugsdatum</span>
+                  <span className="text-[#faf6ee]">01.10. · Alleinige Wohnung</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#9c907f]">Gemeldete Anschrift</span>
+                  <span className="text-[#f2b3a7] font-semibold">
+                    Sundgauallee 63 · Zi. 204 · 79114 Freiburg
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onMeldebestaetigungCheck?.({ caughtStreetSwap: true })}
+                  className="rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2.5 px-4 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  „Halt — Sundgauallee 36, nicht 63!“
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onMeldebestaetigungCheck?.({ caughtStreetSwap: false })}
+                  className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  „Alles stimmt — bitte stempeln!“
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 15 PROP 2: Live DB Departure Board + Gleiswechsel        */}
+        {/* ================================================================ */}
+        {propId === 'db_gleiswechsel_tafel' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#0f2347] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#f5cf5b]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#f5cf5b]/45 bg-[#f5cf5b]/15">
+                  <TrainFront className="w-5 h-5 text-[#f5cf5b]" strokeWidth={1.8} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#f5cf5b]">
+                    DB · Freiburg (Breisgau) Hbf · Abfahrt
+                  </p>
+                  <InteractiveText
+                    text="Achtung, Gleiswechsel! Welches Gleis fährt nach Titisee?"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#faf6ee]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#0b162c]">
+              <div className="space-y-2 font-mono text-xs">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-[#f5cf5b]/55 bg-[#15284c] p-3.5">
+                  <div>
+                    <span className="text-[#f5cf5b] font-bold mr-2">10:25 · S1</span>
+                    <span className="text-[#faf6ee] font-semibold">Titisee-Neustadt · Schwarzwald</span>
+                    <p className="text-[11px] text-[#f5cf5b] mt-1">
+                      +++ GLEISWECHSEL: Heute von Gleis 5 (statt Gleis 7)! +++
+                    </p>
+                  </div>
+                  <span className="rounded-md bg-[#f5cf5b] px-2.5 py-1 text-xs font-bold text-[#0b162c]">
+                    Gleis 5
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/12 bg-[#10203d] p-3.5">
+                  <div>
+                    <span className="text-[#9cb6df] font-bold mr-2">10:28 · RE 7</span>
+                    <span className="text-[#d6e4fa]">Basel Bad Bf · Schweiz</span>
+                  </div>
+                  <span className="rounded-md border border-white/20 px-2.5 py-1 text-xs text-[#d6e4fa]">
+                    Gleis 7
+                  </span>
+                </div>
+
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/12 bg-[#10203d] p-3.5">
+                  <div>
+                    <span className="text-[#9cb6df] font-bold mr-2">10:34 · ICE 204</span>
+                    <span className="text-[#d6e4fa]">Karlsruhe · Frankfurt · Hamburg</span>
+                  </div>
+                  <span className="rounded-md border border-white/20 px-2.5 py-1 text-xs text-[#d6e4fa]">
+                    Gleis 3
+                  </span>
+                </div>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onGleiswechselSelect?.({ caughtGleiswechsel: true })}
+                  className="rounded-full bg-[#f5cf5b] hover:bg-[#ffe184] py-2.5 px-4 text-xs font-semibold text-[#0b162c] transition cursor-pointer"
+                >
+                  Schnell zu Gleis 5 (S1 nach Titisee!)
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onGleiswechselSelect?.({ caughtGleiswechsel: false })}
+                  className="rounded-full border border-white/20 bg-white/8 hover:bg-white/14 py-2.5 px-4 text-xs font-semibold text-[#e6effc] transition cursor-pointer"
+                >
+                  Auf Gleis 7 bleiben
                 </button>
               </div>
             </div>

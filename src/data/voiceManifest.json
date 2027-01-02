@@ -1972,5 +1972,131 @@
     "speaker": "lukas",
     "voice": "de-DE-KillianNeural",
     "isPA": false
+  },
+  "narrator::Tag 29, Montag, 09:00 Uhr. Helles Morgenlicht füllt die moderne Holzhalle vom Rathaus im Stühlinger. Ein klarer Gong ertönt über den Bildschirmen: Wartemarke A-042 — bitte zu Schalter 4!": {
+    "url": "/assets/voices/ep15/ep15_narrator_5591432ec4.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_vogel::Guten Morgen! Ich bin Doktor Ingrid Vogel. Nehmen Sie bitte Platz. Was führt Sie heute an Schalter 4 — und haben Sie alle Unterlagen dabei?": {
+    "url": "/assets/voices/ep15/ep15_frau_vogel_b07f757ca5.mp3",
+    "speaker": "frau_vogel",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::Finale-Prüfung: Sag Frau Dr. Vogel selbst auf Deutsch, dass du dich heute in Freiburg anmelden möchtest!": {
+    "url": "/assets/voices/ep15/ep15_narrator_edbb5e49bf.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_vogel::Sehr klares Deutsch — und alle Papiere liegen sauber vor mir! Eine letzte Prüfung vor dem offiziellen Stempel: Schauen Sie bitte genau auf diesen Ausdruck Ihrer Meldebestätigung. Stimmt jedes Detail?": {
+    "url": "/assets/voices/ep15/ep15_frau_vogel_11185b17a5.mp3",
+    "speaker": "frau_vogel",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::Du prüfst den Ausdruck der Amtlichen Meldebestätigung an Schalter 4.": {
+    "url": "/assets/voices/ep15/ep15_narrator_7561a24369.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_vogel::Moment! Schauen Sie genau auf meinen Bildschirm — ich habe versehentlich Sundgauallee 63 statt 36 getippt! Zum Glück prüfe ich doppelt, sonst geht Ihre Steuer-ID an das falsche Haus! Sagen Sie mir Ihre Adresse noch einmal sauber auf Deutsch!": {
+    "url": "/assets/voices/ep15/ep15_frau_vogel_ffa03ed56b.mp3",
+    "speaker": "frau_vogel",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "frau_vogel::Bravo — Adleraugen! Ich habe auf meiner Tastatur versehentlich 36 zu 63 verdreht! Sagen Sie die Korrektur einmal klar für das Protokoll, und ich stemple sofort Ihr echtes Dokument!": {
+    "url": "/assets/voices/ep15/ep15_frau_vogel_b8558aa36e.mp3",
+    "speaker": "frau_vogel",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::Nenne deine genaue Hausnummer und dein Einzugsdatum sauber auf Deutsch!": {
+    "url": "/assets/voices/ep15/ep15_narrator_7f0d9da95e.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_vogel::Klack! Hier ist der offizielle Stempel der Stadt Freiburg auf Ihrer Amtlichen Meldebestätigung! Heben Sie dieses Blatt gut auf — Ihre deutsche Steuer-ID kommt in zwei Wochen automatisch per Post. Herzlich willkommen offiziell in Freiburg!": {
+    "url": "/assets/voices/ep15/ep15_frau_vogel_92e9cf035d.mp3",
+    "speaker": "frau_vogel",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
+  "narrator::10:15 Uhr. Ein voller Kreis! Achtundzwanzig Tage nach deiner nervösen Ankunft gehst du stolz über den Freiburger Hauptbahnhof zu Mina, Jonas und Lukas — da knackt plötzlich der Lautsprecher der Deutschen Bahn!": {
+    "url": "/assets/voices/ep15/ep15_narrator_e6cde6e40d.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "pa::Achtung, Gleiswechsel! Die S-Bahn S1 nach Titisee-Neustadt über Himmelreich fährt heute nicht von Gleis sieben, sondern von Gleis fünf! Ich wiederhole: heute von Gleis fünf!": {
+    "url": "/assets/voices/ep15/ep15_pa_84e793c0bc.mp3",
+    "speaker": "pa",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": true
+  },
+  "jonas::Warte — hast du diese Durchsage verstanden?! Das war viel zu schnell — von welchem Gleis fährt unsere S-Bahn in den Schwarzwald jetzt ab?!": {
+    "url": "/assets/voices/ep15/ep15_jonas_535ffee169.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Du liest die echte deutsche Abfahrtstafel und führst deine Freunde zum richtigen Gleis!": {
+    "url": "/assets/voices/ep15/ep15_narrator_cc1df345b8.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Stopp — schau auf das gelbe Band! Gleis sieben fährt nach Basel! Heute fährt die S1 nach Titisee von Gleis fünf — lauf, wir schaffen sie noch!": {
+    "url": "/assets/voices/ep15/ep15_mina_cde6e98f03.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Schau dich an!! An Tag eins warst du genau hier total nervös — und heute entschlüsselst du einen echten Gleiswechsel schneller als Jonas! Einsteigen Richtung Schwarzwald!": {
+    "url": "/assets/voices/ep15/ep15_mina_bb7f07697b.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::10:42 Uhr. Die rote Höllentalbahn klettert aus Freiburg hinaus in hohe grüne Tannen, goldene Herbstfelsen und sonnige Täler im Schwarzwald. Warmes Licht fällt durch die großen Zugfenster.": {
+    "url": "/assets/voices/ep15/ep15_narrator_5394a04cf6.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Schau mal aus dem Fenster — und denk an alles in dreißig Tagen: Straßenbahn, Wohnheim, Bäckerei, REWE, Arzt, Konto, SIM-Karte, Fahrrad, Freunde und deine gestempelte Anmeldung! Wie fühlt sich dein erster Monat in Deutschland an?": {
+    "url": "/assets/voices/ep15/ep15_lukas_a9797b726e.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "narrator::Dein großer Abschluss-Satz für Staffel 1: Fass deinen ersten Monat in Deutschland stolz im Perfekt zusammen!": {
+    "url": "/assets/voices/ep15/ep15_narrator_544f5d7b6b.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Wir sind SO stolz auf dich!! Von „Langsamer, bitte?“ an Tag eins bis zur echten Anmeldung an Tag neunundzwanzig — oh, und schau auf dein Handy: Eine Einladung nach Leipzig für den Frühling ist gerade angekommen!": {
+    "url": "/assets/voices/ep15/ep15_mina_278fe91902.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Auf einen unvergesslichen ersten Monat — Freiburg ist jetzt offiziell dein Zuhause!": {
+    "url": "/assets/voices/ep15/ep15_jonas_c1813f1f70.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "lukas::Erst feiern wir heute im Schwarzwald — und bald wartet Leipzig in Staffel zwei!": {
+    "url": "/assets/voices/ep15/ep15_lukas_0810b84c58.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
   }
 }

@@ -39,6 +39,8 @@ export type MusicThemeId =
   | 'fahrrad_laden'
   | 'hoffmann_office'
   | 'stusie_dinner'
+  | 'buergeramt_schalter'
+  | 'schwarzwald_train'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -233,6 +235,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     id: 'stusie_dinner',
     titleDe: 'Abendlicht über Freiburg',
     subtitle: 'StuSie · WG-Abendessen',
+    audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
+  },
+  buergeramt_schalter: {
+    id: 'buergeramt_schalter',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Rathaus im Stühlinger · Schalter 4',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  schwarzwald_train: {
+    id: 'schwarzwald_train',
+    titleDe: 'Abendlicht über Freiburg',
+    subtitle: 'Höllentalbahn · Schwarzwald-Finale',
     audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
   },
   autopsy: {

@@ -9,9 +9,11 @@ interface EpisodeAutopsyProps {
 }
 
 export function EpisodeAutopsy({ onReplay, onPlayNextEpisode }: EpisodeAutopsyProps) {
-  const { currentEpisode, euros, kulturMeter, notizbuch, upgrades, setScreen } = useGameStore();
+  const { currentEpisode, completedEpisodes, euros, kulturMeter, notizbuch, upgrades, setScreen } =
+    useGameStore();
   const bundle = getEpisodeBundle(currentEpisode);
   const nextBundle = EPISODE_REGISTRY[currentEpisode + 1];
+  const isSeasonFinale = currentEpisode === 15;
   const spent = Math.max(0, Number((bundle.startingEuros - euros).toFixed(2)));
 
   const kulturRank =
@@ -165,7 +167,7 @@ export function EpisodeAutopsy({ onReplay, onPlayNextEpisode }: EpisodeAutopsyPr
             </button>
           </div>
 
-          {nextBundle && onPlayNextEpisode && (
+          {nextBundle && onPlayNextEpisode ? (
             <button
               type="button"
               onClick={() => onPlayNextEpisode(nextBundle.number)}
@@ -175,7 +177,12 @@ export function EpisodeAutopsy({ onReplay, onPlayNextEpisode }: EpisodeAutopsyPr
               {nextBundle.meta.titleDe}“
               <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
             </button>
-          )}
+          ) : isSeasonFinale ? (
+            <div className="inline-flex items-center gap-2 rounded-full border border-[#d4a353]/50 bg-[#d4a353]/15 px-5 py-2.5 text-xs font-semibold tracking-wide text-[#f5efe3]">
+              <Award className="w-4 h-4 text-[#e6c589]" strokeWidth={1.9} />
+              Staffel 1 abgeschlossen · Goethe A1 ({completedEpisodes.length}/15 Ep.) · Staffel 2: Leipzig A2
+            </div>
+          ) : null}
         </div>
       </motion.div>
     </div>

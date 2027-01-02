@@ -650,3 +650,48 @@ export const EP14_TYPED: Record<string, TypedReplyChallenge> = {
     kulturBonus: 6,
   },
 };
+
+export const EP15_TYPED: Record<string, TypedReplyChallenge> = {
+  ep15_type_anmeldung: {
+    id: 'ep15_type_anmeldung',
+    promptEn:
+      'Final Boss Opening at Desk 4: tell Frau Dr. Vogel yourself in polite German: “Good morning! I would like to register in Freiburg today. Here are my documents.”',
+    contextDe: 'Frau Dr. Vogel sitzt an Schalter 4 im Rathaus im Stühlinger — eröffne deine Anmeldung selbst:',
+    placeholderDe: 'z. B. Guten Morgen! Ich möchte mich heute in Freiburg anmelden. Hier sind meine Unterlagen.',
+    modelAnswerDe: 'Guten Morgen! Ich möchte mich heute in Freiburg anmelden. Hier sind meine Unterlagen.',
+    acceptedAnswers: [
+      'Guten Morgen! Ich möchte mich heute in Freiburg anmelden. Hier sind meine Unterlagen.',
+      'Guten Morgen! Ich möchte mich heute anmelden. Hier sind meine Unterlagen.',
+      'Guten Morgen! Ich möchte mich in Freiburg anmelden.',
+      'Ich möchte mich heute anmelden, bitte.',
+      'Guten Tag! Ich möchte meine Anmeldung machen. Hier ist mein Reisepass.',
+      'Ich habe heute einen Termin für meine Anmeldung.',
+      'Ich möchte mich anmelden. Hier sind mein Reisepass und mein Formular.',
+    ],
+    requiredKeywordGroups: [
+      ['moechte', 'habe', 'bin', 'bitte'],
+      ['anmelden', 'anmeldung'],
+      ['freiburg', 'heute', 'unterlagen', 'reisepass', 'formular', 'termin', 'mich', 'bitte'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\b(du|kannst du)\\b',
+        feedbackDe:
+          'Im deutschen Bürgeramt an Schalter 4 IMMER formelles „Sie“ nutzen!',
+      },
+      {
+        pattern: '\\b(register|registration|documents|passport)\\b',
+        feedbackDe:
+          'Finale auf Deutsch! „register“ = anmelden, „registration“ = Anmeldung, „documents“ = Unterlagen!',
+      },
+    ],
+    grammarTip:
+      'Reflexive modal bracket: „Ich möchte mich heute in Freiburg anmelden.“ („möchte“ in Pos 2, „mich“ right after, separable infinitive „anmelden“ at the END!)',
+    freezeHints: [
+      'Use „Ich möchte mich“ + „heute in Freiburg“ + „anmelden“ at the end! (Or add „Hier sind meine Unterlagen.“)',
+      'Guten Morgen! Ich möchte mich heute in Freiburg ___. Hier sind meine ___.',
+      'Guten Morgen! Ich möchte mich heute in Freiburg anmelden. Hier sind meine Unterlagen.',
+    ],
+    kulturBonus: 8,
+  },
+};

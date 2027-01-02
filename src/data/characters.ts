@@ -186,4 +186,13 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/tobi_berger.jpg',
     bio: 'Laid-back 5th-semester Freiburg student heading to Spain on Erasmus and selling his trusty dark-green Stadtrad.',
   },
+  frau_vogel: {
+    id: 'frau_vogel',
+    name: 'Frau Dr. Ingrid Vogel',
+    role: 'Sachbearbeiterin · Bürgeramt · Schalter 4',
+    defaultRegister: 'Sie',
+    accentColor: '#d4a353',
+    portraitUrl: '/assets/portraits/frau_vogel.jpg',
+    bio: 'Sharp, by-the-book senior registrar at Freiburg’s Rathaus im Stühlinger — secretly proud whenever a newcomer handles Anmeldung in clear German.',
+  },
 };
