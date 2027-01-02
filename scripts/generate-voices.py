@@ -38,6 +38,8 @@ SPEAKER_VOICES = {
     "frau_keller": ("de-DE-TanjaNeural", "-2%"),
     "herr_demir": ("de-DE-ConradNeural", "-1%"),
     "frau_schulz": ("de-DE-KatjaNeural", "-1%"),
+    "kellnerin_lena": ("de-DE-KatjaNeural", "+6%"),
+    "tobi": ("de-DE-ChristophNeural", "+4%"),
     "pa": ("de-DE-TanjaNeural", "-4%"),
     "narrator": ("de-DE-AmalaNeural", "-3%"),
 }

@@ -168,4 +168,22 @@ export const CHARACTERS: Record<string, CharacterProfile> = {
     portraitUrl: '/assets/portraits/frau_schulz.jpg',
     bio: 'Clear, encouraging Uni Freiburg International Office advisor who helps newcomers finalize enrollment, Semesterticket & timetable.',
   },
+  kellnerin_lena: {
+    id: 'kellnerin_lena',
+    name: 'Lena Vogt',
+    role: 'Service · Café Dreisamblick',
+    defaultRegister: 'Sie',
+    accentColor: '#e6c589',
+    portraitUrl: '/assets/portraits/kellnerin_lena.jpg',
+    bio: 'Cheerful Freiburg café waitress serving Schwarzwälder Kirschtorte, Cappuccino, and classic German „Zusammen oder getrennt?“ bills.',
+  },
+  tobi: {
+    id: 'tobi',
+    name: 'Tobi Berger',
+    role: 'Student (5. Sem. · Fahrrad-Verkäufer)',
+    defaultRegister: 'du',
+    accentColor: '#7bc99f',
+    portraitUrl: '/assets/portraits/tobi_berger.jpg',
+    bio: 'Laid-back 5th-semester Freiburg student heading to Spain on Erasmus and selling his trusty dark-green Stadtrad.',
+  },
 };

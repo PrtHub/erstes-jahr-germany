@@ -1630,5 +1630,125 @@
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
+  },
+  "narrator::Tag 20, Samstag, 14:30 Uhr. Warme Nachmittagssonne glitzert auf der Dreisam direkt vor den Fenstern vom Café Dreisamblick. Mina, Jonas und Lukas winken dir von einem Tisch am Fenster zu.": {
+    "url": "/assets/voices/ep12/ep12_narrator_80aa5b67f5.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Hey — genau pünktlich zu echtem deutschen Kaffee und Kuchen! Schau zuerst auf die Karte: Du musst unbedingt Schwarzwälder Kirschtorte oder warmen Apfelstrudel probieren!": {
+    "url": "/assets/voices/ep12/ep12_mina_5f24185bf4.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Du liest die Tafelkarte im Café Dreisamblick und wählst deinen Kaffee und Kuchen.": {
+    "url": "/assets/voices/ep12/ep12_narrator_46a9f3bf6f.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kellnerin_lena::Guten Tag! Haben Sie schon etwas an unserer Kuchentheke ausgesucht? Was darf ich Ihnen bringen?": {
+    "url": "/assets/voices/ep12/ep12_kellnerin_lena_27887677f7.mp3",
+    "speaker": "kellnerin_lena",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Bestell deinen Kuchen und dein Getränk selbst höflich auf Deutsch!": {
+    "url": "/assets/voices/ep12/ep12_narrator_e60f785fc0.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kellnerin_lena::Wunderbare Wahl — heute Morgen ganz frisch aus der Backstube! Kommt sofort, guten Appetit!": {
+    "url": "/assets/voices/ep12/ep12_kellnerin_lena_cd43777cf3.mp3",
+    "speaker": "kellnerin_lena",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "jonas::Mmm, dieser Kuchen ist himmlisch! Hey, schon drei Wochen in Freiburg — hast du schon mit deiner Familie zu Hause telefoniert? Was hast du über Deutschland erzählt?": {
+    "url": "/assets/voices/ep12/ep12_jonas_3703ca4c03.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::Erzähl deinen Freunden im Perfekt von deinem Telefonat mit deiner Familie!": {
+    "url": "/assets/voices/ep12/ep12_narrator_0823be7741.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Ach, deine Eltern sind bestimmt super stolz! Meine Schwester hat mich im Winter besucht und Freiburg sofort geliebt — manchmal vermisst man die Heimat noch ein bisschen, und gleichzeitig fühlt sich Freiburg jede Woche mehr nach Zuhause an!": {
+    "url": "/assets/voices/ep12/ep12_mina_c04b2cd1d3.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kellnerin_lena::Hat es Ihnen geschmeckt? Möchten Sie zusammen oder getrennt zahlen?": {
+    "url": "/assets/voices/ep12/ep12_kellnerin_lena_81af4ddf09.mp3",
+    "speaker": "kellnerin_lena",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Du klärst „Zusammen oder getrennt?“ und das Trinkgeld am Tisch.": {
+    "url": "/assets/voices/ep12/ep12_narrator_42848d0fe4.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "kellnerin_lena::Vielen lieben Dank — das ist sehr nett! Ich wünsche Ihnen allen einen sonnigen Nachmittag an der Dreisam!": {
+    "url": "/assets/voices/ep12/ep12_kellnerin_lena_899e7bf1b3.mp3",
+    "speaker": "kellnerin_lena",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "kellnerin_lena::Genau acht Euro vierzig — passt auf den Cent! Einen schönen Nachmittag noch!": {
+    "url": "/assets/voices/ep12/ep12_kellnerin_lena_03b51cb047.mp3",
+    "speaker": "kellnerin_lena",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "jonas::Oha — du hast für uns ALLE vier bezahlt?! Haha, nächstes Mal einfach „Getrennt, bitte!“ sagen — nächste Woche laden wir dich zum Essen ein!": {
+    "url": "/assets/voices/ep12/ep12_jonas_0b91b7cbe9.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "narrator::16:00 Uhr. Goldenes Nachmittagslicht liegt über dem Dreisam-Ufer. Fahrräder rollen am Fluss entlang unter goldenen Weiden, und im Hintergrund leuchten die Berge vom Schwarzwald.": {
+    "url": "/assets/voices/ep12/ep12_narrator_d7a9690a6f.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Ich liebe diesen Platz am Fluss — schau mal, wie viele Menschen in Freiburg an der Dreisam Fahrrad fahren! Wie hat dir der Samstag gefallen?": {
+    "url": "/assets/voices/ep12/ep12_lukas_04bb1a0e48.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "jonas::Hundert Prozent! Mit dem Fahrrad bist du von der StuSie in zehn Minuten an der Uni — und mein Kumpel Tobi verkauft am Montag ein super gebrauchtes Stadtrad!": {
+    "url": "/assets/voices/ep12/ep12_jonas_778a3be059.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "mina::Das freut uns riesig! Und mit einem eigenen Fahrrad machen wir nächste Woche zusammen eine Tour bis ins Dreisamtal!": {
+    "url": "/assets/voices/ep12/ep12_mina_d263d815f2.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Fass diesen goldenen Samstagnachmittag im Perfekt zusammen!": {
+    "url": "/assets/voices/ep12/ep12_narrator_fe6c6b07d1.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Ich habe dir gerade die Anzeige von Tobi geschickt — fünfundneunzig Euro Verhandlungsbasis, mit Licht und Schloss! Am Montag testen wir es zusammen am Stühlinger Kirchplatz!": {
+    "url": "/assets/voices/ep12/ep12_jonas_02eded4177.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
   }
 }

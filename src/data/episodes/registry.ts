@@ -9,6 +9,8 @@ import ep08InkSource from './ep08.ink?raw';
 import ep09InkSource from './ep09.ink?raw';
 import ep10InkSource from './ep10.ink?raw';
 import ep11InkSource from './ep11.ink?raw';
+import ep12InkSource from './ep12.ink?raw';
+import ep13InkSource from './ep13.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -66,6 +68,16 @@ import {
   EP11_UPGRADES,
 } from './ep11.meta';
 import {
+  EP12_PHONE_MESSAGES,
+  EP12_SATZBAU,
+  EP12_UPGRADES,
+} from './ep12.meta';
+import {
+  EP13_PHONE_MESSAGES,
+  EP13_SATZBAU,
+  EP13_UPGRADES,
+} from './ep13.meta';
+import {
   EP01_TYPED,
   EP02_TYPED,
   EP03_TYPED,
@@ -77,6 +89,8 @@ import {
   EP09_TYPED,
   EP10_TYPED,
   EP11_TYPED,
+  EP12_TYPED,
+  EP13_TYPED,
 } from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
@@ -278,6 +292,38 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 96,
     nextEpisodeTeaser:
       'Officially enrolled at Uni Freiburg with Semesterticket & timetable! Next up in Episode 12 (Tag 20): Saturday „Kaffee & Kuchen an der Dreisam“ with Mina, Jonas & Lukas!',
+  },
+  12: {
+    number: 12,
+    inkSource: ep12InkSource,
+    meta: SEASON_1_EPISODES[11],
+    phoneMessages: EP12_PHONE_MESSAGES,
+    satzbau: EP12_SATZBAU,
+    typedReplies: EP12_TYPED,
+    upgrades: EP12_UPGRADES,
+    defaultScene: 'cafe_dreisam',
+    heroBackdropUrl: '/assets/scenes/dreisam_ufer.jpg',
+    autopsyBackdropUrl: '/assets/scenes/cafe_dreisam.jpg',
+    startingEuros: 390.44,
+    startingKultur: 98,
+    nextEpisodeTeaser:
+      'Kaffee & Kuchen by the Dreisam conquered! Next up in Episode 13 (Tag 22): test-riding & negotiating your own used Freiburg student bicycle!',
+  },
+  13: {
+    number: 13,
+    inkSource: ep13InkSource,
+    meta: SEASON_1_EPISODES[12],
+    phoneMessages: EP13_PHONE_MESSAGES,
+    satzbau: EP13_SATZBAU,
+    typedReplies: EP13_TYPED,
+    upgrades: EP13_UPGRADES,
+    defaultScene: 'stuehlinger_kirchplatz',
+    heroBackdropUrl: '/assets/scenes/stuehlinger_kirchplatz.jpg',
+    autopsyBackdropUrl: '/assets/scenes/fahrrad_laden.jpg',
+    startingEuros: 381.44,
+    startingKultur: 98,
+    nextEpisodeTeaser:
+      'Your own dark-green Freiburg bicycle is road-legal & ready! Next up in Episode 14 (Tag 25): WG dinner, Herr Hoffmann’s Wohnungsgeberbestätigung & filling your real Anmeldeformular!',
   },
 };
 

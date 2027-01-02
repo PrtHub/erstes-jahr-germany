@@ -22,6 +22,8 @@ import {
   type ApothekePayResult,
   type BakeryCheckoutResult,
   type BankAccountChoiceResult,
+  type CafeBillResult,
+  type CafeOrderChoiceResult,
   type DhlCardResult,
   type DhlLabelResult,
   type MarketPurchaseResult,
@@ -577,6 +579,31 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleCafeOrderSelect = (result: CafeOrderChoiceResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('cafe_order', result.orderId);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleCafeBillPay = (result: CafeBillResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('bill_choice', result.billChoice);
+    adjustEuros(-result.cost, result.label, '15:45');
+    soundEngine.playEuro();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -688,6 +715,8 @@ export default function App() {
           onDhlLabelSign={handleDhlLabelSign}
           onUniEnroll={handleUniEnroll}
           onUniTimetable={handleUniTimetable}
+          onCafeOrderSelect={handleCafeOrderSelect}
+          onCafeBillPay={handleCafeBillPay}
         />
       )}
 

@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   ArrowUp,
   Banknote,
+  Bike,
   CalendarDays,
   Check,
   ClipboardCheck,
@@ -93,6 +94,26 @@ export interface UniTimetableResult {
   decodedCtCorrectly: boolean;
 }
 
+export interface CafeOrderChoiceResult {
+  orderId: 'kirschtorte' | 'apfelstrudel';
+}
+
+export interface CafeBillResult {
+  billChoice: 'getrennt_tip' | 'getrennt_exact' | 'zusammen_all';
+  cost: number;
+  label: string;
+}
+
+export interface BikeInspectResult {
+  spottedLightDefect: boolean;
+}
+
+export interface BikeBuyResult {
+  negotiated: boolean;
+  cost: number;
+  label: string;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -113,6 +134,10 @@ interface PropInspectorProps {
   onDhlLabelSign?: (result: DhlLabelResult) => void;
   onUniEnroll?: (result: UniEnrollmentResult) => void;
   onUniTimetable?: (result: UniTimetableResult) => void;
+  onCafeOrderSelect?: (result: CafeOrderChoiceResult) => void;
+  onCafeBillPay?: (result: CafeBillResult) => void;
+  onBikeInspect?: (result: BikeInspectResult) => void;
+  onBikeBuy?: (result: BikeBuyResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -233,6 +258,10 @@ export function PropInspector({
   onDhlLabelSign,
   onUniEnroll,
   onUniTimetable,
+  onCafeOrderSelect,
+  onCafeBillPay,
+  onBikeInspect,
+  onBikeBuy,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -3125,6 +3154,415 @@ export function PropInspector({
                   className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
                 >
                   Um 12:00 Uhr pünktlich im Erdgeschoss
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 12 PROP 1: Café Dreisamblick Cake & Coffee Menu          */}
+        {/* ================================================================ */}
+        {propId === 'cafe_kuchen_karte' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#211813] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4a353]/40 bg-[#d4a353]/15">
+                  <Coffee className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                    Café Dreisamblick · Hausgemachte Kuchen
+                  </p>
+                  <InteractiveText
+                    text="Kaffee & Kuchen · Samstags-Tafel"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 grid gap-3 sm:grid-cols-2 bg-[#14110f]">
+              <div className="flex flex-col justify-between rounded-xl border border-[#d4a353]/40 bg-[#1d1712] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#faf6ee]">
+                      Schwarzwälder Kirschtorte
+                    </span>
+                    <span className="font-mono text-sm font-bold text-[#e6c589]">
+                      8,40 €
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="Ein Stück frische Schwarzwälder Kirschtorte (4,80 €) plus ein großer Cappuccino (3,60 €)."
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#e6dccb] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onCafeOrderSelect?.({ orderId: 'kirschtorte' })}
+                  className="w-full rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  Kirschtorte + Cappuccino aussuchen
+                </button>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[#f5efe3]/16 bg-[#1a1714] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#faf6ee]">
+                      Warmer Apfelstrudel
+                    </span>
+                    <span className="font-mono text-sm font-bold text-[#e6c589]">
+                      8,40 €
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="Warmer Apfelstrudel mit Vanillesoße (4,80 €) plus eine große Apfelschorle oder Cappuccino (3,60 €)."
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#c8bca8] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() => onCafeOrderSelect?.({ orderId: 'apfelstrudel' })}
+                  className="w-full rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2 text-xs font-semibold text-[#f5efe3] transition cursor-pointer"
+                >
+                  Apfelstrudel + Getränk aussuchen
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 12 PROP 2: „Zusammen oder getrennt?“ & German Tipping    */}
+        {/* ================================================================ */}
+        {propId === 'cafe_rechnung_split' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#1c1713] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7bc99f]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7bc99f]/35 bg-[#7bc99f]/15">
+                  <Receipt className="w-5 h-5 text-[#8fd8b0]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8fd8b0]">
+                    Café Dreisamblick · Tischrechnung
+                  </p>
+                  <InteractiveText
+                    text="Zusammen oder getrennt zahlen?"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#f5efe3]/14 bg-[#1b1815] p-4 font-mono text-xs space-y-2">
+                <div className="flex justify-between text-[#c8bca8]">
+                  <span>Dein Anteil (Kuchen + Getränk)</span>
+                  <span className="text-[#faf6ee] font-semibold">8,40 €</span>
+                </div>
+                <div className="flex justify-between text-[#9c907f] border-t border-dashed border-[#f5efe3]/12 pt-2">
+                  <span>Ganzer Tisch (4 Personen zusammen)</span>
+                  <span>32,60 €</span>
+                </div>
+              </div>
+
+              <div className="grid gap-2.5">
+                <button
+                  type="button"
+                  onClick={() =>
+                    onCafeBillPay?.({
+                      billChoice: 'getrennt_tip',
+                      cost: 9.0,
+                      label: 'Café Dreisamblick (getrennt + Trinkgeld · Stimmt so!)',
+                    })
+                  }
+                  className="rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2.5 px-4 text-xs font-semibold text-[#110f0d] transition cursor-pointer text-left sm:text-center"
+                >
+                  „Getrennt, bitte! Machen Sie 9,00 Euro — stimmt so!“ (9,00 €)
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onCafeBillPay?.({
+                      billChoice: 'getrennt_exact',
+                      cost: 8.4,
+                      label: 'Café Dreisamblick (getrennt · genau)',
+                    })
+                  }
+                  className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  „Getrennt, bitte — hier genau 8,40 Euro.“ (ohne Trinkgeld)
+                </button>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onCafeBillPay?.({
+                      billChoice: 'zusammen_all',
+                      cost: 32.6,
+                      label: 'Café Dreisamblick (ganzer Tisch zusammen!)',
+                    })
+                  }
+                  className="rounded-full border border-[#e88c7d]/30 bg-[#1e1413] hover:bg-[#2a1a18] py-2.5 px-4 text-xs font-semibold text-[#f0a092] transition cursor-pointer"
+                >
+                  „Zusammen, bitte!“ (32,60 € für alle vier)
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 13 PROP 1: Kleinanzeigen Ad & 5-Point Bike Safety Check  */}
+        {/* ================================================================ */}
+        {propId === 'kleinanzeigen_fahrrad' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#15241c] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7bc99f]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7bc99f]/40 bg-[#7bc99f]/15">
+                  <Bike className="w-5 h-5 text-[#8fd8b0]" strokeWidth={1.8} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8fd8b0]">
+                    Freiburg Kleinanzeigen · 95 € VB
+                  </p>
+                  <InteractiveText
+                    text="Dunkelgrünes Stadtrad · Sicherheits-Check"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#f5efe3]/14 bg-[#1b1815] p-4 space-y-2.5">
+                {[
+                  { ok: true, text: 'Bremsen (vorn & hinten): greifen stark und sicher' },
+                  { ok: true, text: 'Reifen & Gangschaltung: gutes Profil, 7 Gänge laufen leicht' },
+                  { ok: true, text: 'Klingel & schweres Schloss: inklusive!' },
+                  { ok: false, text: 'Rücklicht hinten: leuchtet nicht (kaputt — neues Licht kostet ~10 €!)' },
+                ].map((item) => (
+                  <div key={item.text} className="flex items-start gap-2.5">
+                    {item.ok ? (
+                      <Check className="w-4 h-4 text-[#7bc99f] mt-0.5 shrink-0" strokeWidth={2.2} />
+                    ) : (
+                      <AlertTriangle className="w-4 h-4 text-[#e88c7d] mt-0.5 shrink-0" strokeWidth={2} />
+                    )}
+                    <InteractiveText
+                      text={item.text}
+                      sceneTitle={sceneLabel}
+                      onWordSelect={handleWordSelect}
+                      activeExternalWordId={decodedWord?.id}
+                      className={`text-xs sm:text-sm ${item.ok ? 'text-[#f5efe3]' : 'text-[#f2b3a7] font-medium'}`}
+                    />
+                  </div>
+                ))}
+              </div>
+
+              <button
+                type="button"
+                onClick={() => onBikeInspect?.({ spottedLightDefect: true })}
+                className="w-full rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2.5 px-4 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+              >
+                Check gemerkt (Rücklicht defekt!) → Weiter zur Probefahrt
+              </button>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 13 PROP 2: Polite „VB“ Bike Bargaining & Purchase        */}
+        {/* ================================================================ */}
+        {propId === 'fahrrad_verhandlung' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#1e1a12] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4a353]/40 bg-[#d4a353]/15">
+                  <Banknote className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                    Stühlinger Kirchplatz · Verhandlungsbasis (95 € VB)
+                  </p>
+                  <InteractiveText
+                    text="Höflich verhandeln oder vollen Preis zahlen?"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 grid gap-3 sm:grid-cols-2 bg-[#14110f]">
+              <div className="flex flex-col justify-between rounded-xl border border-[#7bc99f]/40 bg-[#15201a] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#8fd8b0]">
+                      Fair verhandeln
+                    </span>
+                    <span className="font-mono text-base font-bold text-[#8fd8b0]">
+                      80,00 € (+ 9,90 € Licht)
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="„Das Fahrrad läuft super, aber das Rücklicht ist kaputt — gehen 80 Euro inklusive Schloss?“"
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#e6dccb] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onBikeBuy?.({
+                      negotiated: true,
+                      cost: 89.9,
+                      label: 'Stadtrad (80 € VB verhandelt) + Rücklicht (9,90 €)',
+                    })
+                  }
+                  className="w-full rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  Auf 80 € einigen & kaufen
+                </button>
+              </div>
+
+              <div className="flex flex-col justify-between rounded-xl border border-[#f5efe3]/16 bg-[#1a1714] p-4 space-y-3">
+                <div className="space-y-2">
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="font-editorial text-lg font-medium text-[#f5efe3]">
+                      Vollen VB-Preis zahlen
+                    </span>
+                    <span className="font-mono text-base font-bold text-[#e6c589]">
+                      95,00 € (+ 9,90 € Licht)
+                    </span>
+                  </div>
+                  <InteractiveText
+                    text="„Super, ich nehme es direkt für 95 Euro — hier ist das Geld!“ (ohne Rücklicht-Hinweis)"
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-xs sm:text-sm text-[#c8bca8] leading-relaxed"
+                  />
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    onBikeBuy?.({
+                      negotiated: false,
+                      cost: 104.9,
+                      label: 'Stadtrad (95 € voll gezahlt) + Rücklicht (9,90 €)',
+                    })
+                  }
+                  className="w-full rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  Direkt 95 € bezahlen
                 </button>
               </div>
             </div>

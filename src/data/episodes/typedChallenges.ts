@@ -511,3 +511,98 @@ export const EP11_TYPED: Record<string, TypedReplyChallenge> = {
     kulturBonus: 6,
   },
 };
+
+export const EP12_TYPED: Record<string, TypedReplyChallenge> = {
+  ep12_type_cafe_order: {
+    id: 'ep12_type_cafe_order',
+    promptEn:
+      'Order your cake & drink yourself politely from Lena: “I would like a piece of Schwarzwälder Kirschtorte (or Apfelstrudel) and a Cappuccino (or Apfelschorle), please.”',
+    contextDe: 'Lena steht mit dem Notizblock an eurem Tisch am Fenster:',
+    placeholderDe: 'z. B. Ich hätte gern ein Stück Kirschtorte und einen Cappuccino, bitte.',
+    modelAnswerDe: 'Ich hätte gern ein Stück Kirschtorte und einen Cappuccino, bitte.',
+    acceptedAnswers: [
+      'Ich hätte gern ein Stück Kirschtorte und einen Cappuccino, bitte.',
+      'Ich hätte gern ein Stück Schwarzwälder Kirschtorte und einen Cappuccino, bitte.',
+      'Ich möchte ein Stück Kirschtorte und einen Cappuccino, bitte.',
+      'Ich hätte gern einen Apfelstrudel und eine Apfelschorle, bitte.',
+      'Ich möchte einen Apfelstrudel und einen Kaffee, bitte.',
+      'Ich hätte gern ein Stück Kuchen und einen Kaffee, bitte.',
+      'Ein Stück Kirschtorte und einen Cappuccino, bitte.',
+    ],
+    requiredKeywordGroups: [
+      ['haette', 'moechte', 'nehme', 'bitte'],
+      ['kirschtorte', 'torte', 'kuchen', 'apfelstrudel', 'strudel'],
+      ['cappuccino', 'kaffee', 'apfelschorle', 'schorle', 'espresso', 'tee'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bein cappuccino\\b|\\bein kaffee\\b',
+        feedbackDe:
+          'Fast perfekt! „der Cappuccino / der Kaffee“ sind maskulin im Akkusativ → „einen Cappuccino“ / „einen Kaffee“!',
+      },
+      {
+        pattern: '\\bich will\\b',
+        feedbackDe:
+          'Im deutschen Café klingt „Ich hätte gern…“ oder „Ich möchte…“ viel freundlicher als „Ich will“!',
+      },
+      {
+        pattern: '\\b(cake|coffee|please)\\b',
+        feedbackDe:
+          'Bestell direkt auf Deutsch! „cake“ = Kuchen / Kirschtorte, „coffee“ = Kaffee / Cappuccino, „please“ = bitte!',
+      },
+    ],
+    grammarTip:
+      'Polite German café order: „Ich hätte gern ein Stück Kirschtorte (neut.) und einen Cappuccino (masc. Acc.), bitte!“',
+    freezeHints: [
+      'Start with „Ich hätte gern“ + „ein Stück Kirschtorte“ (or „einen Apfelstrudel“) + „und einen Cappuccino, bitte.“',
+      'Ich hätte gern ein Stück ___ und einen ___, bitte.',
+      'Ich hätte gern ein Stück Kirschtorte und einen Cappuccino, bitte.',
+    ],
+    kulturBonus: 6,
+  },
+};
+
+export const EP13_TYPED: Record<string, TypedReplyChallenge> = {
+  ep13_type_probefahrt: {
+    id: 'ep13_type_probefahrt',
+    promptEn:
+      'Ask Tobi naturally in German for a quick test ride: “Can I do a quick test ride (Probefahrt)?” or “May I test the bicycle?”',
+    contextDe: 'Tobi hält das dunkelgrüne Stadtrad bereit — frag ihn nach einer Probefahrt:',
+    placeholderDe: 'z. B. Kann ich kurz eine Probefahrt machen?',
+    modelAnswerDe: 'Kann ich kurz eine Probefahrt machen?',
+    acceptedAnswers: [
+      'Kann ich kurz eine Probefahrt machen?',
+      'Kann ich eine Probefahrt machen?',
+      'Darf ich eine Probefahrt machen?',
+      'Darf ich kurz eine Probefahrt machen?',
+      'Kann ich das Fahrrad kurz testen?',
+      'Darf ich das Fahrrad kurz fahren?',
+      'Kann ich eine Runde fahren?',
+    ],
+    requiredKeywordGroups: [
+      ['kann', 'darf', 'koennte'],
+      ['ich'],
+      ['probefahrt', 'testen', 'fahren', 'runde', 'ausprobieren'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\bein probefahrt\\b',
+        feedbackDe:
+          'Fast perfekt! „die Probefahrt“ ist feminin → „eine Probefahrt machen“!',
+      },
+      {
+        pattern: '\\b(test ride|bike|try)\\b',
+        feedbackDe:
+          'Frag Tobi direkt auf Deutsch! „test ride“ = Probefahrt, „to test“ = testen / fahren!',
+      },
+    ],
+    grammarTip:
+      'Modal Ja/Nein question: „Kann ich kurz eine Probefahrt machen?“ („Kann“ in Position 1, infinitive „machen“ at the very END!)',
+    freezeHints: [
+      'Start with modal „Kann ich“ (or „Darf ich“) + „eine Probefahrt“ + „machen?“ at the end!',
+      'Kann ich kurz eine ___ ___?',
+      'Kann ich kurz eine Probefahrt machen?',
+    ],
+    kulturBonus: 6,
+  },
+};

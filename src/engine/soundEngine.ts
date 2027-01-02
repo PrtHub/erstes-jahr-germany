@@ -33,6 +33,10 @@ export type MusicThemeId =
   | 'dhl_paketshop'
   | 'international_office'
   | 'kg1_hallway'
+  | 'cafe_dreisam'
+  | 'dreisam_ufer'
+  | 'stuehlinger_kirchplatz'
+  | 'fahrrad_laden'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -191,6 +195,30 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     id: 'kg1_hallway',
     titleDe: 'Ankunft in der StuSie',
     subtitle: 'Kollegiengebäude I · Campus',
+    audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  cafe_dreisam: {
+    id: 'cafe_dreisam',
+    titleDe: 'Morgen am Gleis',
+    subtitle: 'Café Dreisamblick · Kuchen',
+    audioUrl: '/assets/audio/01_morgen_am_gleis.mp3',
+  },
+  dreisam_ufer: {
+    id: 'dreisam_ufer',
+    titleDe: 'Abendlicht über Freiburg',
+    subtitle: 'Dreisam-Ufer · Spaziergang',
+    audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
+  },
+  stuehlinger_kirchplatz: {
+    id: 'stuehlinger_kirchplatz',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Stühlinger Kirchplatz · Radkauf',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  fahrrad_laden: {
+    id: 'fahrrad_laden',
+    titleDe: 'Ankunft in der StuSie',
+    subtitle: 'Freiburger Fahrradwerkstatt',
     audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
   },
   autopsy: {
