@@ -35,12 +35,6 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "narrator::Schreib selbst den wichtigsten Überlebenssatz für Tag 1 in Deutschland!": {
-    "url": "/assets/voices/ep01/ep01_narrator_6ca295cdfa.mp3",
-    "speaker": "narrator",
-    "voice": "de-DE-AmalaNeural",
-    "isPA": false
-  },
   "frau_sommer::Die Straßenbahn ist oben auf der Stadtbahnbrücke. Nehmen Sie dort links den Aufzug — mit zwei Koffern ist das viel leichter!": {
     "url": "/assets/voices/ep01/ep01_frau_sommer_f17970464d.mp3",
     "speaker": "frau_sommer",
@@ -53,10 +47,16 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "frau_sommer::Oh… natürlich! (Sie blinzelt kurz überrascht über das „du“, bleibt aber freundlich beim „Sie“.)": {
-    "url": "/assets/voices/ep01/ep01_frau_sommer_af14ba2f95.mp3",
+  "frau_sommer::Oh… natürlich!": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_ec74c66d26.mp3",
     "speaker": "frau_sommer",
     "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Sie blinzelt kurz überrascht über das „du“, bleibt aber freundlich beim „Sie“.": {
+    "url": "/assets/voices/ep01/ep01_narrator_8866cda616.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
   "frau_sommer::Die Straßenbahn ist oben auf der Stadtbahnbrücke. Sie finden den Aufzug dort links.": {
@@ -83,8 +83,26 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "narrator::Eine rot-weiße VAG-Straßenbahn fährt ein. Frag kurz eine Person an der Haltestelle, ob diese Linie wirklich zur StuSie fährt!": {
-    "url": "/assets/voices/ep01/ep01_narrator_12c8eb3427.mp3",
+  "frau_sommer::Ach, hallo nochmal! Die Vier fährt in zwei Minuten — holen Sie schnell Ihr Ticket am roten Automaten!": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_0e2636a69b.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Schreib selbst den wichtigsten Überlebenssatz für Tag 1 in Deutschland!": {
+    "url": "/assets/voices/ep01/ep01_narrator_6ca295cdfa.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_sommer::Entschuldigung, ich spreche langsamer! Die Linie 4 fährt in zwei Minuten — kaufen Sie Ihr Ticket dort am roten Automaten!": {
+    "url": "/assets/voices/ep01/ep01_frau_sommer_bfbf407503.mp3",
+    "speaker": "frau_sommer",
+    "voice": "de-DE-KatjaNeural",
+    "isPA": false
+  },
+  "narrator::Eine rot-weiße VAG-Straßenbahn fährt ein. Frag Frau Sommer schnell: Fährt diese Linie wirklich zur StuSie?": {
+    "url": "/assets/voices/ep01/ep01_narrator_0004fd7157.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -179,14 +197,14 @@
     "voice": "de-DE-KillianNeural",
     "isPA": false
   },
-  "herr_richter::Das kostet normalerweise sechzig Euro. Warum haben Sie nicht gestempelt?": {
-    "url": "/assets/voices/ep01/ep01_herr_richter_773ca00537.mp3",
+  "herr_richter::Das kostet normalerweise sechzig Euro. Warum ist kein Stempel auf Ihrer Karte?": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_c49ffbbdc4.mp3",
     "speaker": "herr_richter",
     "voice": "de-DE-KillianNeural",
     "isPA": false
   },
-  "herr_richter::Hm… ich sehe die zwei riesigen Koffer. Also gut: Weil heute Ihr erster Tag ist und Sie höflich sind, stemple ich die Karte ausnahmsweise jetzt für Sie.": {
-    "url": "/assets/voices/ep01/ep01_herr_richter_1ce0956f82.mp3",
+  "herr_richter::Hm… ich sehe die zwei riesigen Koffer. Also gut: Heute ist Ihr erster Tag und Sie sind sehr höflich — also stemple ich die Karte ausnahmsweise für Sie!": {
+    "url": "/assets/voices/ep01/ep01_herr_richter_4feeab0c8f.mp3",
     "speaker": "herr_richter",
     "voice": "de-DE-KillianNeural",
     "isPA": false

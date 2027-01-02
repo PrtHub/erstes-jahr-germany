@@ -37,6 +37,7 @@ const XRAY_RING_CLASSES: Record<XrayRule['role'], string> = {
   v2: 'bg-[#d4a353]/18 ring-1 ring-[#d4a353]/55 text-[#f5e3ba] px-1 rounded',
   v1: 'bg-[#d4a353]/22 ring-1 ring-[#e6c589]/65 text-[#f5efe3] px-1 rounded',
   sep: 'bg-[#c4a0e8]/18 ring-1 ring-[#c4a0e8]/55 text-[#e8d5fa] px-1 rounded',
+  end: 'bg-[#e88c7d]/18 ring-1 ring-[#e88c7d]/55 text-[#f7c8c0] px-1 rounded',
   acc: 'border-b-2 border-[#7db4e8] pb-0.5',
   nom: 'border-b-2 border-[#7bc99f] pb-0.5',
 };

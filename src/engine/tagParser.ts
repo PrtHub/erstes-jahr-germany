@@ -4,6 +4,7 @@ const XRAY_LABELS: Record<XrayRule['role'], string> = {
   v2: 'Verb (Pos 2)',
   v1: 'Verb (Pos 1 · Frage)',
   sep: 'Trennbares Präfix (Ende)',
+  end: 'Verb-Ende (Satzklammer)',
   acc: 'Akkusativ',
   nom: 'Nominativ',
 };

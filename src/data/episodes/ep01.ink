@@ -16,7 +16,7 @@ VAR used_slowdown = false
 
 # speaker: thought
 # register: thought
-Okay… breathe. The ICE doors just slid open. Two giant suitcases, €450 until my bank account unlocks, 14 days to finish Anmeldung — and a language app that only taught me „Der Apfel ist rot“. Everything out here is in real German. Let's survive Day 1.
+Okay… breathe. The ICE doors just slid open. Two giant suitcases, €450 until my bank account unlocks, one full month to get settled (bank, SIM, uni & Anmeldung!) — and a language app that only taught me „Der Apfel ist rot“. Everything out here is in real German. Let's survive Day 1.
 
 # speaker: frau_sommer
 # mood: friendly
@@ -52,6 +52,7 @@ Na, soll ich kurz helfen?
 # mood: warm
 # register: Sie
 # kultur: +6 :: Echtes Überlebens-Deutsch („Langsamer, bitte!“)
+# flag: used_slowdown=true
 # xray: v2=spreche;v1=Brauchen;acc=Hilfe
 # vocab: entschuldigen, langsamer, brauchen, die_hilfe
 # english: Oh, excuse me! I will speak more slowly: Do you need help with your suitcase?
@@ -86,12 +87,6 @@ Aber natürlich! Ich zeige Ihnen gern den Weg.
 -> station_directions
 
 === station_directions ===
-# speaker: narrator
-# register: narrator
-# type: ep01_type_slow
-# english: Practice Germany's #1 survival phrase by typing it yourself!
-Schreib selbst den wichtigsten Überlebenssatz für Tag 1 in Deutschland!
-
 # speaker: frau_sommer
 # mood: warm
 # register: Sie
@@ -116,8 +111,13 @@ Willkommen in Freiburg — einen guten Start und viel Erfolg beim Studium!
 # register: Sie
 # kultur: -4 :: „du“ bei einer fremden Person
 # upgrade: sie_vs_du_stranger
-# english: Oh... of course! She blinks briefly at the casual 'du', then smiles kindly and answers back in formal 'Sie'.
-Oh… natürlich! (Sie blinzelt kurz überrascht über das „du“, bleibt aber freundlich beim „Sie“.)
+# english: Oh… of course!
+Oh… natürlich!
+
+# speaker: narrator
+# register: narrator
+# english: She blinks briefly at the casual „du“, then smiles kindly and answers back in formal „Sie“.
+Sie blinzelt kurz überrascht über das „du“, bleibt aber freundlich beim „Sie“.
 
 # speaker: thought
 # register: thought
@@ -172,12 +172,39 @@ Frische Luft auf der Stühlingerbrücke! Dein Handy vibriert: eine neue Nachrich
 # register: thought
 8% battery?! Open DeutschPhone (top right) right now before it dies! Jonas texted in real casual student German — tap the words in his message to check which tram line goes to StuSie, and what on earth an „Entwerter“ is.
 
+# speaker: frau_sommer
+# mood: friendly
+# register: Sie
+# xray: v2=fährt;v1=holen
+# vocab: die_linie, der_automat, das_ticket, schnell
+# english: Oh, hello again! Watch out — Line 4 leaves in two minutes, grab your ticket quickly at the red machine over there!
+Ach, hallo nochmal! Die Vier fährt in zwei Minuten — holen Sie schnell Ihr Ticket am roten Automaten!
+
+# speaker: thought
+# register: thought
+Whoa — fast German over the bridge wind! Let's type Germany's #1 survival phrase ourselves so she slows down and confirms clearly!
+
+# speaker: narrator
+# register: narrator
+# type: ep01_type_slow
+# vocab: langsamer, entschuldigen, bitte
+# english: Practice Germany's #1 Day-1 survival phrase by typing it yourself!
+Schreib selbst den wichtigsten Überlebenssatz für Tag 1 in Deutschland!
+
+# speaker: frau_sommer
+# mood: warm
+# register: Sie
+# xray: v2=spreche;v2=fährt
+# vocab: langsamer, die_linie, der_automat, das_ticket
+# english: Excuse me, I will speak more slowly! Line 4 leaves in two minutes — buy your ticket at the red machine right there!
+Entschuldigung, ich spreche langsamer! Die Linie 4 fährt in zwei Minuten — kaufen Sie Ihr Ticket dort am roten Automaten!
+
 # speaker: narrator
 # register: narrator
 # satzbau: ep01_ask_tram
 # vocab: die_linie, fahren, die_studentensiedlung
-# english: A red-and-white VAG tram rolls onto the bridge. Confirm quickly with a local commuter before buying your ticket!
-Eine rot-weiße VAG-Straßenbahn fährt ein. Frag kurz eine Person an der Haltestelle, ob diese Linie wirklich zur StuSie fährt!
+# english: A red-and-white VAG tram rolls onto the bridge. Confirm quickly with Frau Sommer: does Line 4 really go to StuSie?
+Eine rot-weiße VAG-Straßenbahn fährt ein. Frag Frau Sommer schnell: Fährt diese Linie wirklich zur StuSie?
 
 # speaker: frau_sommer
 # mood: warm
@@ -328,6 +355,7 @@ Herr Richter hält seinen Scanner bereit und wartet auf deine entwertete Fahrkar
     # mood: warm
     # register: Sie
     # kultur: +5 :: Alles korrekt bei der Kontrolle
+    # flag: fined_on_tram=false
     # xray: v2=wünsche;acc=einen schönen Tag
     # vocab: ordentlich, die_ordnung, wuenschen
     # english: Thank you very much! Properly bought and stamped — everything is in order. Have a lovely day!
@@ -365,18 +393,19 @@ WAIT WHAT?! „Ungültig“?! My heart just dropped — I literally paid for it!
 # freeze_hint_1: Stay calm and polite with „Sie“ — explain you arrived today and didn't understand the stamper!
 # freeze_hint_2: „Entschuldigung! Ich bin heute neu in Freiburg. Ich verstehe nicht ganz…“
 # freeze_hint_3: „Äh… Entschuldigung! Ich bin heute neu in Freiburg. Ich verstehe nicht ganz — muss ich das stempeln?“
-# english: Normally that costs 60 Euros. Why did you not stamp it?
-Das kostet normalerweise sechzig Euro. Warum haben Sie nicht gestempelt?
+# english: Normally that costs 60 Euros. Why is there no stamp on your ticket?
+Das kostet normalerweise sechzig Euro. Warum ist kein Stempel auf Ihrer Karte?
 
 + [„Äh… Entschuldigung! Ich bin heute neu in Freiburg. Ich verstehe nicht ganz — muss ich das stempeln?“]
     # speaker: herr_richter
     # mood: neutral
     # register: Sie
     # kultur: -2 :: Stempel vergessen (Verwarnung)
+    # flag: fined_on_tram=false
     # upgrade: always_entwerten
     # vocab: ausnahmsweise, hoeflich
-    # english: Hmm — I see those two giant suitcases. Alright: because today is your first day and you are polite, I will stamp it for you as a one-time exception.
-    Hm… ich sehe die zwei riesigen Koffer. Also gut: Weil heute Ihr erster Tag ist und Sie höflich sind, stemple ich die Karte ausnahmsweise jetzt für Sie.
+    # english: Hmm — I see those two giant suitcases. Alright: today is your first day and you are very polite — so I will stamp the ticket for you as a one-time exception!
+    Hm… ich sehe die zwei riesigen Koffer. Also gut: Heute ist Ihr erster Tag und Sie sind sehr höflich — also stemple ich die Karte ausnahmsweise für Sie!
     # speaker: herr_richter
     # mood: warm
     # register: Sie
@@ -392,6 +421,7 @@ Das kostet normalerweise sechzig Euro. Warum haben Sie nicht gestempelt?
     # register: Sie
     # euro: -60.00 :: VAG Erhöhtes Beförderungsentgelt (Strafe)
     # kultur: -8 :: Unhöflich bei der Kontrolle
+    # flag: fined_on_tram=true
     # upgrade: always_entwerten
     # vocab: die_regel, der_ausweis
     # english: Rules are rules: an unstamped ticket is invalid. Your ID, please — that will be 60 Euros.
@@ -415,6 +445,7 @@ Keine Fahrkarte? Dann brauche ich leider Ihren Ausweis. Fahren ohne gültiges Ti
     # register: Sie
     # euro: -60.00 :: VAG Erhöhtes Beförderungsentgelt (Ohne Ticket)
     # kultur: -10 :: Schwarzfahren (€60 Strafe)
+    # flag: fined_on_tram=true
     # vocab: die_lektion, teuer
     # english: An expensive lesson on Day 1. Please always buy and validate a ticket before riding.
     Eine teure Lektion am ersten Tag. Kaufen und entwerten Sie bitte immer ein Ticket vor der Fahrt.
@@ -468,6 +499,7 @@ Stell dich Jonas auf Deutsch vor!
 # mood: warm
 # register: du
 # kultur: +6 :: Erster Kontakt im Wohnheim („du“)
+# rel: jonas +10
 # vocab: freuen, der_hausmeister, der_schluessel, unbedingt
 # english: Nice to meet you! Come on, I will grab one suitcase. Caretaker Herr Hoffmann has your room key — quick tip: definitely use formal 'Sie' with him!
 Freut mich total! Komm, ich nehme einen Koffer. Hausmeister Herr Hoffmann hat deinen Zimmerschlüssel — kleiner Tipp: Sag bei ihm unbedingt „Sie“!

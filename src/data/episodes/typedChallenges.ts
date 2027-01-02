@@ -5,7 +5,7 @@ export const EP01_TYPED: Record<string, TypedReplyChallenge> = {
     id: 'ep01_type_slow',
     promptEn:
       'Type Germany’s #1 Day-1 survival phrase yourself: ask Frau Sommer politely to speak slower! (e.g., „Entschuldigung, langsamer, bitte!“)',
-    contextDe: 'Frau Sommer spricht schnell auf Gleis 3 — du antwortest selbst auf Deutsch:',
+    contextDe: 'Frau Sommer spricht auf der windigen Brücke schnell — antworte selbst auf Deutsch:',
     placeholderDe: 'z. B. Entschuldigung, langsamer, bitte!',
     modelAnswerDe: 'Entschuldigung, langsamer, bitte!',
     acceptedAnswers: [

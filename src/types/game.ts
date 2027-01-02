@@ -97,7 +97,7 @@ export interface PhrasingUpgrade {
 }
 
 export interface XrayRule {
-  role: 'v2' | 'v1' | 'sep' | 'acc' | 'nom';
+  role: 'v2' | 'v1' | 'sep' | 'end' | 'acc' | 'nom';
   match: string;
   label: string;
 }

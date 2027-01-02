@@ -425,9 +425,23 @@ A chronological log of everything built, decided, fixed, and verified as we brin
 - Generated **21 new pure `de-DE` studio neural voice clips** (Frau Dr. Vogel on `de-DE-TanjaNeural -4%`, plus live DB `Gleiswechsel` PA announcement!) via `scripts/generate-voices.py` — **350 total cached pure `de-DE` voice clips** across all 15 Season 1 episodes in `src/data/voiceManifest.json`!
 - Verified **15/15 Ink scripts** compile cleanly via `inkjs/full`, smoke-tested both Episode 15 Finale branches (`Flawless Finale` & `Recovery Finale` — 22 beats, `completed=true`, 0 errors), confirmed **50/50** portrait & backdrop files exist on disk, and verified final production build (`tsc -b && vite build` → `0` errors).
 
+### 35. Season 1 Episode-by-Episode QA Polish — Episode 01 (*„Endlich in Freiburg“*)
+- **Engine-Wide Grammar X-Ray Fix (`end` Verb-End Bracket Role):** Discovered `XrayRule['role']` in `src/types/game.ts`, `XRAY_LABELS` in `src/engine/tagParser.ts`, and `XRAY_RING_CLASSES` in `src/components/dialogue/InteractiveText.tsx` did not yet support `end` (`Verb-Ende · Satzklammer`). Added full support so Perfekt participles and modal end-infinitives highlight cleanly across the entire season.
+- **Episode 1 Script, Pacing & Strict Day-1 A1 Fixes (`src/data/episodes/ep01.ink`, `typedChallenges.ts`):**
+  - Updated opening inner thought from `14 days` to the full 30-day Freiburg calendar (`one full month to get settled — bank, SIM, uni & Anmeldung!`).
+  - Removed parenthetical third-person stage narration from Frau Sommer's speech bubble in `station_too_casual` (split cleanly onto `narrator`).
+  - Relocated `# type: ep01_type_slow` from `station_directions` (where it previously fired awkwardly right after Frau Sommer already slowed down AND got skipped entirely on `station_too_casual`!) to a new expanded beat on **Stühlingerbrücke** (`tram_bridge`): Frau Sommer warmly recognizes you (`Ach, hallo nochmal!`) and speaks fast over the bridge wind → EVERY branch now hits the typed survival challenge naturally and earns an authentic `-15%` slowed voice reply!
+  - Replaced premature *Perfekt* / *weil*-Nebensatz / *ob*-Nebensatz lines (`Warum haben Sie nicht gestempelt?`, `Weil heute Ihr erster Tag ist…`) with strictly natural Day-1 Goethe A1 German.
+  - Wired cross-episode flags (`used_slowdown`, `fined_on_tram`) and `# rel: jonas +10` into Episode 1.
+- **Dictionary & Voice Polish (`src/data/dictionary.ts`, `src/data/voiceManifest.json`):**
+  - Added missing `# vocab:` entry `aussteigen` plus 30 uncovered Day-1 tap-to-decode words (`Datum`, `Stange`, `Uniform`, `Mann`, `entwertete`, `VAG`, `Bertoldsbrunnen`, `blinzelt`, `nochmal`, `Minuten`, etc.) — verified **0 missing `# vocab:` IDs** and **0 bad `# xray:` targets**.
+  - Regenerated 7 updated/new pure `de-DE` voice clips (including Frau Sommer's `-15%` slowed bridge reply — **353 total cached clips**).
+  - Visually inspected all 7 Episode 1 portraits & scene backdrops (10/10 cohesive watercolor quality, 0 artifacts), ran an exhaustive 5-scenario all-branch Ink matrix check (all 5 paths PASS), and verified clean `npm run build` (`tsc -b && vite build` → `0` errors).
+
 ---
 
 ## Season 1 Complete — What’s Next
+- **Episode-by-Episode QA Polish:** Episode 01 **DONE** → Next up: **Episode 02 (*„Willkommen im Wohnheim“*)** forensic audit & polish!
 - **Optional Art Polish (after image quota resets in ~4.5h):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors to replace the temporary cohesive stand-ins.
 - **Playtest & Learn Full Season 1 (Episodes 01–15):** Run `npm run dev` and play through all 30 days in Freiburg using **Listening-First (`Hören`)**, **Typed German Replies**, and ***Notizbuch Üben*** active recall!
 - **Future Season 2 (Goethe A2 · Leipzig):** Ready to plan whenever you finish conquering Freiburg!

@@ -7244,6 +7244,26 @@ export const DICTIONARY: LexiconEntry[] = [
     english: 'to climb / to lead („Die Höllentalbahn klettert…“; „Was führt Sie heute her?“ = What brings you here today?)',
     cefr: 'A1',
   },
+  // ── Episode 1 QA Polish Additions ──
+  {
+    id: 'aussteigen',
+    lemma: 'aussteigen / Ausstieg',
+    forms: ['aussteigen', 'steige', 'steigt', 'Ausstieg'],
+    partOfSpeech: 'verb',
+    gender: null,
+    english: 'to get off / exit a train or tram („Ausstieg rechts“ = Exit on the right!)',
+    breakdown: 'aus (out) + steigen (step/climb)',
+    cefr: 'A1',
+  },
+  {
+    id: 'ep01_polish_words',
+    lemma: 'Datum / Stange / Uniform',
+    forms: ['Datum', 'Stange', 'Uniform', 'dunkelblauer', 'Mann', 'entwertete', 'blauen', 'roten', 'beiden', 'seinen', 'ihm', 'heraus', 'wichtigsten', 'Überlebenssatz', 'Mission', 'Erste', 'Fall', 'Technisches', 'Berliner', 'Allee', 'Bertoldsbrunnen', 'VAG', 'Regio', 'blinzelt', 'nochmal', 'Minuten', 'KLICK', 'Na', 'Hm', 'ca'],
+    partOfSpeech: 'noun',
+    gender: null,
+    english: 'Day-1 station & tram details (Datum = date; Stange = grab pole; Mann = man; Uniform = uniform; entwertet = stamped/validated; nochmal = again; VAG = Freiburg transit!)',
+    cefr: 'A1',
+  },
 ];
 
 const exactFormMap = new Map<string, LexiconEntry>();
