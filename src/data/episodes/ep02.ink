@@ -1,4 +1,5 @@
 VAR player_name = "Alex"
+VAR fined_on_tram = false
 VAR duzed_hoffmann = false
 VAR passed_ruhezeit = false
 VAR noted_lamp_defect = false
@@ -135,11 +136,12 @@ Awesome — real Goethe A1 Präsens basics! Notice the verb endings: with „Sie
 # speaker: herr_hoffmann
 # mood: neutral
 # register: Sie
+# xray: v2=heißen;v2=studieren
 # freeze_hint_1: Answer with „ich komme aus…“ and „ich studiere…“ (verb in Position 2!).
 # freeze_hint_2: „Ich heiße {player_name} und ich studiere in Freiburg.“
 # freeze_hint_3: „Ich heiße {player_name}, ich komme aus dem Ausland und ich studiere Informatik in Freiburg.“
-# english: He poises his pen over the mailbox label sheet.
-Er hält seinen Stift über das Etikett für den Briefkasten.
+# english: Well then — what is your name, and what do you study here in Freiburg?
+Also — wie heißen Sie genau, und was studieren Sie hier in Freiburg?
 
 + [„Ich heiße {player_name} und ich studiere hier in Freiburg. Ich lerne jetzt Deutsch!“]
     # speaker: herr_hoffmann
@@ -165,8 +167,8 @@ Er hält seinen Stift über das Etikett für den Briefkasten.
 # register: Sie
 # xray: v1=Lesen;acc=die Hausordnung
 # vocab: die_hausordnung, lesen, wichtig
-# english: Before I hand over your key: read the Hausordnung on the hallway board! Every resident here must know the rules.
-Bevor Sie den Schlüssel bekommen: Lesen Sie zuerst die Hausordnung am Brett! Jeder Bewohner hier muss die Regeln kennen.
+# english: First the rules, then the key! Read the Hausordnung on the hallway board first! Every resident here must know the rules.
+Erst die Regeln, dann der Schlüssel! Lesen Sie zuerst die Hausordnung am Brett! Jeder Bewohner hier muss die Regeln kennen.
 
 # speaker: thought
 # register: thought
@@ -293,6 +295,7 @@ Du prüfst das Übergabeprotokoll auf dem Klemmbrett.
     # mood: warm
     # register: Sie
     # kultur: +8 :: Mangel im Übergabeprotokoll gemeldet
+    # rel: hoffmann +8
     # vocab: aufmerksam, reparieren, der_schluessel
     # english: Aha — the desk lamp does not work! Good eye! I will note it right away and repair it tomorrow. Here are your room key and mailbox key!
     Aha — die Schreibtischlampe funktioniert nicht! Sehr aufmerksam! Ich notiere den Mangel sofort und repariere sie morgen. Hier sind Ihr Zimmerschlüssel und Ihr Briefkastenschlüssel!
@@ -304,6 +307,7 @@ Du prüfst das Übergabeprotokoll auf dem Klemmbrett.
     # speaker: herr_hoffmann
     # mood: neutral
     # register: Sie
+    # kultur: -4 :: Kaputte Schreibtischlampe im Übergabeprotokoll übersehen
     # upgrade: missed_lamp_defect
     # vocab: der_schluessel, der_briefkasten
     # english: Everything checked as okay? Alright — signed and filed. Here are your room key and mailbox key. Have a good start!
@@ -335,8 +339,18 @@ Fünf Minuten später klopft es fröhlich an deiner offenen Tür. Jonas schaut m
 # register: du
 # xray: v1=Hast;acc=deinen Schlüssel
 # vocab: der_hausmeister, das_wlan, der_kaffee
-# english: You survived Herr Hoffmann! Did you get your key? And here — I wrote down the dorm Wi-Fi password for you, too!
-Du hast Herr Hoffmann überlebt! Hast du deinen Schlüssel? Und hier — ich habe dir auch gleich das WLAN-Passwort aufgeschrieben!
+# english: You survived Herr Hoffmann! Do you have your key? And here — the dorm Wi-Fi password is right on this slip!
+Du schaffst sogar Herr Hoffmann! Hast du deinen Schlüssel? Und hier — das WLAN-Passwort steht direkt auf diesem Zettel!
+
+{ fined_on_tram:
+    # speaker: jonas
+    # mood: amused
+    # register: du
+    # xray: v2=geht
+    # vocab: die_strassenbahn, der_kaffee, die_strafe
+    # english: Oh, and after that 60-Euro tram fine this morning, this first coffee is on me — welcome to real Germany!
+    Ach, und nach den sechzig Euro Strafe in der Straßenbahn heute Morgen geht dieser Kaffee natürlich auf mich!
+}
 
 # speaker: thought
 # register: thought
@@ -355,8 +369,8 @@ Antworte Jonas auf Deutsch!
 # kultur: +5 :: Einzug geschafft & Nachbarschaft gepflegt
 # phone_ping: mina_ep2_welcome
 # vocab: die_baeckerei, das_fruehstueck, morgen_adv
-# english: Awesome! Oh, Mina from down the hall just texted you too — tomorrow morning she will take you to Bäckerei Becker for your first real German breakfast!
-Mega! Oh, Mina vom Flur hat dir gerade auch geschrieben — morgen früh nimmt sie dich mit zu Bäckerei Becker für dein erstes echtes deutsches Frühstück!
+# english: Awesome! Oh, a message from Mina down the hall — tomorrow morning she is taking you to Bäckerei Becker for your first real German breakfast!
+Mega! Oh, eine Nachricht von Mina vom Flur — morgen früh geht sie mit dir zu Bäckerei Becker für dein erstes echtes deutsches Frühstück!
 
 # speaker: thought
 # register: thought

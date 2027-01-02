@@ -21,9 +21,9 @@ export const EP02_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
     senderName: 'Mina Al-Mansoor (StuSie)',
     time: '10:55',
     german:
-      'Hey! Jonas hat mir geschrieben, dass du neu in Zimmer 204 bist! Willkommen in Freiburg! Morgen früh zeige ich dir Bäckerei Becker — nimm aber unbedingt Bargeld mit!',
+      'Hey! Willkommen in Zimmer 204 und willkommen in Freiburg! Morgen früh zeige ich dir Bäckerei Becker — nimm aber unbedingt Bargeld mit!',
     englishHint:
-      'Hey! Jonas told me you’re new in Room 204! Welcome to Freiburg! Tomorrow morning I’ll show you Bäckerei Becker — definitely bring cash though!',
+      'Hey! Welcome to Room 204 and welcome to Freiburg! Tomorrow morning I’ll show you Bäckerei Becker — definitely bring cash though!',
   },
 };
 

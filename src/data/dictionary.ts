@@ -7264,6 +7264,34 @@ export const DICTIONARY: LexiconEntry[] = [
     english: 'Day-1 station & tram details (Datum = date; Stange = grab pole; Mann = man; Uniform = uniform; entwertet = stamped/validated; nochmal = again; VAG = Freiburg transit!)',
     cefr: 'A1',
   },
+  // ── Episode 2 QA Polish Additions ──
+  {
+    id: 'woher',
+    lemma: 'woher',
+    forms: ['woher', 'Woher'],
+    partOfSpeech: 'adv',
+    gender: null,
+    english: 'where from („Woher kommen Sie?“ = Where are you from?)',
+    cefr: 'A1',
+  },
+  {
+    id: 'nein',
+    lemma: 'nein',
+    forms: ['nein', 'Nein'],
+    partOfSpeech: 'adv',
+    gender: null,
+    english: 'no („Nein, danke!“ = No, thank you!)',
+    cefr: 'A1',
+  },
+  {
+    id: 'ep02_polish_words',
+    lemma: 'Klemmbrett / Schlüsselbund / früh',
+    forms: ['Klemmbrett', 'Schlüsselbund', 'Staubsaugen', 'Mitternacht', 'Bewohner', 'Brett', 'Bürotür', 'Zimmerliste', 'Übergabe', 'Tassen', 'Haar', 'silbergrauem', 'Test', 'Stift', 'früh', 'zweimal', 'lassen', 'Lies', 'strikt', 'fröhlich', 'prüfend', 'vorbereitet', 'notiere', 'Notiert', 'eingetragen', 'abgeheftet', 'gedacht', 'klopfst', 'rollst', 'herein', 'hellen', 'offenen', 'laminierte', 'allererstes', 'kurzer', 'letzter', 'höflichen', 'gleich', 'Gleich', 'diesem', 'was', 'Mega', 'Aha'],
+    partOfSpeech: 'noun',
+    gender: null,
+    english: 'Dorm check-in essentials (Klemmbrett = clipboard; Schlüsselbund = keyring; Staubsaugen = vacuuming; Mitternacht = midnight; früh = early; zweimal = twice; Bewohner = resident)',
+    cefr: 'A1',
+  },
 ];
 
 const exactFormMap = new Map<string, LexiconEntry>();

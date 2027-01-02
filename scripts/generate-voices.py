@@ -161,9 +161,16 @@ async def generate_one(sem: asyncio.Semaphore, item: dict) -> tuple[str, dict]:
 
     if not out_file.exists() or out_file.stat().st_size == 0:
         async with sem:
-            communicate = edge_tts.Communicate(tts_text, voice=voice, rate=rate)
-            await communicate.save(str(out_file))
-            print(f"  [GEN] {filename} ({voice}, {rate}) -> {tts_text[:48]}...")
+            for attempt in range(4):
+                try:
+                    communicate = edge_tts.Communicate(tts_text, voice=voice, rate=rate)
+                    await communicate.save(str(out_file))
+                    print(f"  [GEN] {filename} ({voice}, {rate}) -> {tts_text[:48]}...")
+                    break
+                except Exception as exc:
+                    if attempt == 3:
+                        raise
+                    await asyncio.sleep(1.5 * (attempt + 1))
     else:
         print(f"  [CACHED] {filename}")
 

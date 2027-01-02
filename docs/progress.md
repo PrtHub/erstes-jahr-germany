@@ -438,10 +438,19 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Regenerated 7 updated/new pure `de-DE` voice clips (including Frau Sommer's `-15%` slowed bridge reply — **353 total cached clips**).
   - Visually inspected all 7 Episode 1 portraits & scene backdrops (10/10 cohesive watercolor quality, 0 artifacts), ran an exhaustive 5-scenario all-branch Ink matrix check (all 5 paths PASS), and verified clean `npm run build` (`tsc -b && vite build` → `0` errors).
 
+### 36. Season 1 Episode-by-Episode QA Polish — Episode 02 (*„Willkommen im Wohnheim“*)
+- **Fixed Self-Narration Voice Bug (`src/data/episodes/ep02.ink`):** Discovered `# speaker: herr_hoffmann` was speaking third-person stage narration (*„Er hält seinen Stift über das Etikett für den Briefkasten.“*) in his own voice! Replaced with direct in-character formal dialogue (*„Also — wie heißen Sie genau, und was studieren Sie hier in Freiburg?“*).
+- **Strict Day-1 Goethe A1 Polish (`ep02.ink`, `ep02.meta.ts`):** Removed premature *Bevor*-Nebensatz (`Bevor Sie den Schlüssel bekommen…` → `Erst die Regeln, dann der Schlüssel!`) and premature *Perfekt* (`Du hast Herr Hoffmann überlebt / ich habe … aufgeschrieben / hat dir geschrieben`) in favor of crisp, natural Day-1 Präsens.
+- **Cross-Episode Memory & Real Stakes:** Wired Episode 1's `fined_on_tram` flag into Episode 2 so Jonas remembers your €60 VAG fine and treats your first coffee (`geht dieser Kaffee natürlich auf mich!`), added a real `-4 Kultur` penalty for missing the broken desk lamp on the *Übergabeprotokoll*, and added `# rel: hoffmann +8` when catching the defect.
+- **Dictionary, Retry Pipeline & Verification (`src/data/dictionary.ts`, `scripts/generate-voices.py`):**
+  - Added missing `# vocab:` entry `woher`, core A1 word `nein`, plus 44 uncovered dorm check-in words (`Klemmbrett`, `Schlüsselbund`, `Staubsaugen`, `Mitternacht`, `Bewohner`, `früh`, `zweimal`, `lassen`, `Lies`, `strikt`, etc.) — verified **0 missing `# vocab:` IDs** and **0 broken `# xray:` targets**.
+  - Added 4-attempt exponential backoff retry to `scripts/generate-voices.py` and generated the 5 updated/new pure `de-DE` Episode 2 clips (**354 total cached clips**).
+  - Visually inspected all 3 Episode 2 artworks (`herr_hoffmann.jpg`, `stusie_corridor.jpg`, `stusie_room.jpg` — 10/10 cohesive quality, 0 defects), smoke-tested all 3 Episode 2 full-matrix branches (3/3 PASS), and verified clean `npm run build` (`tsc -b && vite build` → `0` errors).
+
 ---
 
 ## Season 1 Complete — What’s Next
-- **Episode-by-Episode QA Polish:** Episode 01 **DONE** → Next up: **Episode 02 (*„Willkommen im Wohnheim“*)** forensic audit & polish!
+- **Episode-by-Episode QA Polish:** Episodes 01–02 **DONE** → Next up: **Episode 03 (*„Einmal Brötchen, bitte!“*)** forensic audit & polish!
 - **Optional Art Polish (after image quota resets in ~4.5h):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors to replace the temporary cohesive stand-ins.
 - **Playtest & Learn Full Season 1 (Episodes 01–15):** Run `npm run dev` and play through all 30 days in Freiburg using **Listening-First (`Hören`)**, **Typed German Replies**, and ***Notizbuch Üben*** active recall!
 - **Future Season 2 (Goethe A2 · Leipzig):** Ready to plan whenever you finish conquering Freiburg!

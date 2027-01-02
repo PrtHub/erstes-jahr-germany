@@ -335,8 +335,8 @@
     "voice": "de-DE-ConradNeural",
     "isPA": false
   },
-  "herr_hoffmann::Er hält seinen Stift über das Etikett für den Briefkasten.": {
-    "url": "/assets/voices/ep02/ep02_herr_hoffmann_a0301da682.mp3",
+  "herr_hoffmann::Also — wie heißen Sie genau, und was studieren Sie hier in Freiburg?": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_e569e231eb.mp3",
     "speaker": "herr_hoffmann",
     "voice": "de-DE-ConradNeural",
     "isPA": false
@@ -353,8 +353,8 @@
     "voice": "de-DE-ConradNeural",
     "isPA": false
   },
-  "herr_hoffmann::Bevor Sie den Schlüssel bekommen: Lesen Sie zuerst die Hausordnung am Brett! Jeder Bewohner hier muss die Regeln kennen.": {
-    "url": "/assets/voices/ep02/ep02_herr_hoffmann_cc3866678f.mp3",
+  "herr_hoffmann::Erst die Regeln, dann der Schlüssel! Lesen Sie zuerst die Hausordnung am Brett! Jeder Bewohner hier muss die Regeln kennen.": {
+    "url": "/assets/voices/ep02/ep02_herr_hoffmann_5587285aec.mp3",
     "speaker": "herr_hoffmann",
     "voice": "de-DE-ConradNeural",
     "isPA": false
@@ -449,8 +449,14 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Du hast Herr Hoffmann überlebt! Hast du deinen Schlüssel? Und hier — ich habe dir auch gleich das WLAN-Passwort aufgeschrieben!": {
-    "url": "/assets/voices/ep02/ep02_jonas_d78d14f092.mp3",
+  "jonas::Du schaffst sogar Herr Hoffmann! Hast du deinen Schlüssel? Und hier — das WLAN-Passwort steht direkt auf diesem Zettel!": {
+    "url": "/assets/voices/ep02/ep02_jonas_c04b0e2a1b.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Ach, und nach den sechzig Euro Strafe in der Straßenbahn heute Morgen geht dieser Kaffee natürlich auf mich!": {
+    "url": "/assets/voices/ep02/ep02_jonas_0923a8394b.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -461,8 +467,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Mega! Oh, Mina vom Flur hat dir gerade auch geschrieben — morgen früh nimmt sie dich mit zu Bäckerei Becker für dein erstes echtes deutsches Frühstück!": {
-    "url": "/assets/voices/ep02/ep02_jonas_eb3fc20c78.mp3",
+  "jonas::Mega! Oh, eine Nachricht von Mina vom Flur — morgen früh geht sie mit dir zu Bäckerei Becker für dein erstes echtes deutsches Frühstück!": {
+    "url": "/assets/voices/ep02/ep02_jonas_dbf2494611.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
