@@ -27,7 +27,7 @@ Guten Morgen! Herzlich willkommen im International Office — ich bin Anja Schul
 # type: ep11_type_immatrikulation
 # vocab: der_termin, die_immatrikulation, um
 # english: Tell Frau Schulz yourself in formal German that you have a 10:00 appointment for your enrollment!
-Sag Frau Schulz selbst auf Deutsch, dass du um zehn Uhr einen Termin für deine Immatrikulation hast!
+Sag Frau Schulz selbst auf Deutsch: Du hast um zehn Uhr einen Termin für deine Immatrikulation!
 
 # speaker: frau_schulz
 # mood: warm
@@ -152,7 +152,7 @@ Now let's lock in **German ordinal dates**! Remember: after `Am`, numbers 1–19
 # satzbau: ep11_ordinal_datum
 # vocab: der_oktober, beginnen, der_kurs
 # english: Tell Lukas in clean German when your first German course starts!
-Sag Lukas sauber auf Deutsch, wann dein erster Deutschkurs beginnt!
+Sag Lukas sauber auf Deutsch: Wann beginnt dein erster Deutschkurs?
 
 # speaker: mina
 # mood: friendly
@@ -161,7 +161,7 @@ Sag Lukas sauber auf Deutsch, wann dein erster Deutschkurs beginnt!
 # freeze_hint_1: Your first Deutschkurs starts at 12:15 (12:00 c.t.) — so you have almost an hour free right now!
 # freeze_hint_2: Answer casually in „du“ using „oder“ or „aber“ — e.g. grab coffee now and find Room 1015 together!
 # freeze_hint_3: „Perfekt! Wir haben noch Zeit — wir können erst einen Kaffee trinken und dann Raum 1015 suchen!“
-# english: We still have almost an hour until 12:15! Do you want to grab a quick espresso downstairs, or explore the historic KG I courtyard first?
+# english: We still have almost an hour until 12:15! Do you want to grab a quick espresso downstairs, or check out Room 1015 on the first floor first?
 Wir haben noch fast eine Stunde bis zwölf Uhr fünfzehn! Wollen wir unten schnell einen Espresso trinken, oder schauen wir zuerst Raum 1015 im ersten Obergeschoss an?
 
 + [„Perfekt! Wir haben noch Zeit — wir können erst Raum 1015 suchen und dann einen Kaffee trinken!“]
@@ -174,6 +174,7 @@ Wir haben noch fast eine Stunde bis zwölf Uhr fünfzehn! Wollen wir unten schne
 # mood: warm
 # register: du
 # kultur: +5 :: Organisierter Uni-Start auf Deutsch
+# rel: mina +6
 # xray: v2=suchen;v2=gibt
 # vocab: das_obergeschoss, suchen, der_kaffee
 # english: Very German and super organized — let us find Room 1015 first and then grab coffee!
@@ -186,6 +187,7 @@ Sehr deutsch und super organisiert — erst suchen wir Raum 1015, und dann gibt 
 # mood: amused
 # register: du
 # kultur: +6 :: Perfekter „denn“-Satz + Studenten-Humor!
+# rel: lukas +6
 # xray: v2=lerne;v2=geht
 # vocab: denn, der_kaffee, lernen
 # english: Haha, „because with coffee I learn much better“ — best German sentence of the week! Let us go!

@@ -7,9 +7,9 @@ export const EP09_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
     senderName: 'Bürgeramt Freiburg (Termin)',
     time: '09:42',
     german:
-      'Terminbestätigung: Ihre Online-Anfrage aus Woche 1 ist bestätigt! Ihr Anmeldungstermin im Rathaus im Stühlinger ist am Montag (Tag 29) um 10:15 Uhr, Schalter 4.',
+      'Terminbestätigung: Ihre Online-Anfrage aus Woche 1 ist bestätigt! Ihr Anmeldungstermin im Rathaus im Stühlinger ist am Montag (Tag 29) um 09:00 Uhr, Schalter 4.',
     englishHint:
-      'Appointment confirmation: Your Week-1 online request is confirmed! Your registration appointment at Rathaus im Stühlinger is Monday (Day 29) at 10:15 AM, Desk 4.',
+      'Appointment confirmation: Your Week-1 online request is confirmed! Your registration appointment at Rathaus im Stühlinger is Monday (Day 29) at 09:00 AM, Desk 4.',
   },
   dhl_ep9_parcel_teaser: {
     id: 'dhl_ep9_parcel_teaser',
@@ -17,9 +17,9 @@ export const EP09_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
     senderName: 'Jonas Weber (StuSie)',
     time: '11:45',
     german:
-      'Glückwunsch zur neuen deutschen Nummer!! 📱 Ach übrigens: In deinem StuSie-Briefkasten steckt eine gelbe DHL-Abholkarte — der Paketbote hat geklingelt, als du beim Arzt warst!',
+      'Glückwunsch zur neuen deutschen Nummer!! 📱 Ach übrigens: In deinem StuSie-Briefkasten steckt eine gelbe DHL-Abholkarte — der Paketbote hat heute Morgen bei uns geklingelt!',
     englishHint:
-      'Congrats on your new German number!! Oh by the way: there is a yellow DHL pickup card in your StuSie mailbox — the delivery driver rang while you were at the doctor!',
+      'Congrats on your new German number!! Oh by the way: there is a yellow DHL pickup card in your StuSie mailbox — the delivery driver rang our doorbell this morning!',
   },
 };
 

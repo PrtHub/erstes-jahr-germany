@@ -66,7 +66,7 @@ Time for **Perfekt with `sein`**! Remember: movement verbs (`gehen → gegangen`
 # satzbau: ep10_perfekt_sein
 # vocab: gegangen, eroeffnen, die_bank
 # english: Explain to Jonas in Perfekt why you missed the parcel on Thursday!
-Erklär Jonas im Perfekt, warum du am Donnerstag nicht im Zimmer warst!
+Erklär Jonas im Perfekt: Du bist am Donnerstag zur Bank gegangen!
 
 # speaker: jonas
 # mood: friendly
@@ -84,8 +84,8 @@ Haha, absolut verständlich — Bank und SIM waren viel wichtiger! Ach, und Mina
 # speaker: narrator
 # register: narrator
 # vocab: der_paketshop, der_kiosk, die_pakete, der_inhaber
-# english: 10:50 AM. A brass bell chimes as you step into Kiosk & DHL-Paketshop Demir on Sundgauallee 42. Shelves of neatly stacked brown parcels line the back wall behind the warm wooden counter.
-10:50 Uhr. Eine kleine Klingel läutet, als du den Kiosk und DHL-Paketshop Demir an der Sundgauallee 42 betrittst. Hinter der Holztheke stapeln sich ordentliche braune Pakete bis zur Decke.
+# english: 10:50 AM. A brass bell chimes at the entrance of Kiosk & DHL-Paketshop Demir on Sundgauallee 42. Shelves of neatly stacked brown parcels line the back wall behind the warm wooden counter.
+10:50 Uhr. Eine kleine Klingel läutet beim Eingang vom Kiosk und DHL-Paketshop Demir an der Sundgauallee 42. Hinter der Holztheke stapeln sich ordentliche braune Pakete bis zur Decke.
 
 # speaker: herr_demir
 # mood: friendly
@@ -100,7 +100,7 @@ Guten Morgen! Willkommen im Kiosk Demir! Wie kann ich Ihnen heute helfen?
 # type: ep10_type_paket
 # vocab: das_paket, abholen, die_abholkarte
 # english: Tell Herr Demir yourself in polite German that you would like to pick up a parcel!
-Sag Herr Demir selbst höflich auf Deutsch, dass du ein Paket abholen möchtest!
+Sag Herr Demir selbst höflich auf Deutsch: Du möchtest ein Paket abholen!
 
 # speaker: herr_demir
 # mood: warm
@@ -195,12 +195,20 @@ Haha, ich freue mich schon auf das nächste Paket! Einen sonnigen Samstag noch!
 # english: Outside in the crisp autumn sunshine, you tear open the cardboard box: favorite snacks from home, a handwritten postcard, and a thick warm wool scarf — right in time after last week's Schlossberg wind!
 Draußen in der klaren Herbstsonne öffnest du den Karton: Lieblingssnacks aus der Heimat, eine Postkarte und ein dicker, warmer Wollschal — genau richtig nach dem Wind am Schlossberg!
 
+# speaker: jonas
+# mood: warm
+# register: du
+# xray: v1=Schreib;v2=freut
+# vocab: der_schal, die_heimat, freuen, riesig
+# english: Whoa, a super warm wool scarf and treats from home! Text Mina right away — she will be thrilled!
+Oha, ein richtig warmer Wollschal und Snacks aus der Heimat! Schreib sofort Mina — sie freut sich riesig!
+
 # speaker: narrator
 # register: narrator
 # satzbau: ep10_paket_abgeholt
 # vocab: abgeholt, gezeigt, der_paketshop, der_ausweis
 # english: Text Mina proudly in Perfekt that you picked up your parcel and showed your passport!
-Schreib Mina stolz im Perfekt, dass du dein Paket abgeholt und deinen Ausweis gezeigt hast!
+Schreib Mina stolz im Perfekt: Paket abgeholt und Ausweis gezeigt!
 
 # speaker: jonas
 # mood: warm

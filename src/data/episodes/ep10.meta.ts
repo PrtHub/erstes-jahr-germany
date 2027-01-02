@@ -13,7 +13,7 @@ export const EP10_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
   },
   intl_office_ep10_teaser: {
     id: 'intl_office_ep10_teaser',
-    senderId: 'mina',
+    senderId: 'frau_schulz',
     senderName: 'Uni Freiburg · International Office',
     time: '11:08',
     german:

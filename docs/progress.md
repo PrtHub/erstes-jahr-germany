@@ -488,10 +488,28 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Generated **19 updated/new pure `de-DE` studio neural voice clips** via `scripts/generate-voices.py` (**368 total cached pure `de-DE` clips** in `src/data/voiceManifest.json`).
   - Verified **9/9** full-matrix Ink branches across Episodes 06–08 (`completed=true`, `0` empty beats, `0` missing `# vocab:`, `0` bad `# xray:`, `0` uncovered words, `100%` verified pure `de-DE` MP3 files on disk) and confirmed clean `npm run build` (`tsc -b && vite build` → `0` errors).
 
+### 39. Season 1 Episode-by-Episode QA Polish — Episodes 09–11 (*Sparkasse & SIM-Karte*, *DHL-Paketshop*, *International Office & Stundenplan*)
+- **Critical Cross-Episode Continuity Fixes (`ep09.meta.ts`, `ep10.meta.ts`):**
+  - **Bürgeramt Time Sync:** Fixed `buergeramt_ep9_confirm` from `10:15 Uhr` → **`09:00 Uhr`** so Episodes 09, 14, and 15 all agree on **`Tag 29 · Montag · 09:00 Uhr · Schalter 4`**.
+  - **DHL Delivery Timeline Sync:** Fixed `dhl_ep9_parcel_teaser` (`als du beim Arzt warst` — Monday Day 8!) → **`hat heute Morgen bei uns geklingelt!`** (Thursday Day 11 — matching Episode 10's `ep10_perfekt_sein` bank-visit timeline AND removing the `als`-Nebensatz!).
+  - Fixed `intl_office_ep10_teaser` `senderId` from `'mina'` → `'frau_schulz'`.
+- **Episode 09 (*„Konto & SIM-Karte!“*, Tag 11 · Donnerstag — `ep09.ink`):**
+  - Fixed broken `# xray: v2=dauert` on `pin_ask` (now `# xray: v2=dauert;v1=steht` with natural A1 wording), removed `dass`-Nebensätze on narrator/Mina/Frau Keller lines, updated `Als Student` → gender-inclusive `Für Studierende`, and added `# rel: mina +6` on smart Prepaid choice.
+- **Episode 10 (*„Paket für Zimmer 204!“*, Tag 13 · Samstag — `ep10.ink`):**
+  - Removed back-to-back `narrator` beats in `parcel_wrapup` by adding a warm **Jonas** bridge beat reacting to your wool scarf & treats from home (`# xray: v1=Schreib;v2=freut`).
+  - Removed `als` / `dass` / `warum` subordinate clauses across narrator prompts and `paketshop_visit`.
+- **Episode 11 (*„International Office & Stundenplan“*, Tag 16 · Dienstag — `ep11.ink`):**
+  - Fixed English-vs-German subtitle mismatch on Mina's `kg1_timetable` choice (`explore the historic KG I courtyard` → `check out Room 1015 on the first floor`), removed `dass` / `wann` clauses on narrator prompts, and added `# rel: mina +6` / `# rel: lukas +6` on the KG I choice.
+- **Dictionary, Art, Voices, Full-Matrix Tests & Build (`dictionary.ts`, `voiceManifest.json`):**
+  - Added missing core global reflexive pronoun **`sich`** (`sich_pron`), **`Straße`** (`die_strasse` covering `Kaiser-Joseph-Straße`, `Sedanstraße`, `Sundgauallee`), and **`Snack`** (`der_snack`) — hitting **0 missing `# vocab:`**, **0 bad `# xray:`**, and **0 uncovered German words**.
+  - Visually verified all **9/9** Episode 09–11 artworks (`frau_keller`, `sparkasse_freiburg`, `handy_shop`, `herr_demir`, `stusie_mailboxes`, `dhl_paketshop`, `frau_schulz`, `international_office`, `kg1_hallway`) — 10/10 cohesive watercolor, 0 defects.
+  - Generated **11 updated/new pure `de-DE` studio neural voice clips** (**369 total cached pure `de-DE` clips** in `src/data/voiceManifest.json`).
+  - Verified **6/6** full-matrix Ink branches across Episodes 09–11 (`completed=true`, `0` missing voices, `0` missing `# vocab:`, `0` bad `# xray:`, `0` uncovered words) and confirmed clean `npm run build` (`tsc -b && vite build` → `0` errors).
+
 ---
 
 ## Season 1 Complete — What’s Next
-- **Episode-by-Episode QA Polish:** Episodes 01–08 **DONE** → Next up: **Episodes 09–11** (*Sparkasse & SIM-Karte*, *DHL-Paketshop*, *International Office & Stundenplan*) forensic audit & polish!
-- **Optional Art Polish (after image quota resets):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors during the Episode 15 QA pass.
+- **Episode-by-Episode QA Polish:** Episodes 01–11 **DONE** → Final QA Sweep: **Episodes 12–15** (*Café Dreisamblick*, *Fahrrad*, *Hausmeisterbüro & WG-Abend*, *Bürgeramt Finale & Schwarzwald*)!
+- **Optional Art Polish (after image quota resets):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors for Episode 15.
 - **Playtest & Learn Full Season 1 (Episodes 01–15):** Run `npm run dev` and play through all 30 days in Freiburg using **Listening-First (`Hören`)**, **Typed German Replies**, and ***Notizbuch Üben*** active recall!
 - **Future Season 2 (Goethe A2 · Leipzig):** Ready to plan whenever you finish conquering Freiburg!

@@ -7801,6 +7801,36 @@ export const DICTIONARY: LexiconEntry[] = [
     english: 'Everyday Freiburg campus, market & clinic words (raus = outside; entgegen = toward/accepting; ins = in das; ans = an das; eurer = your (plural); packen = to pack; Idee = idea; besser = better)',
     cefr: 'A1',
   },
+  // ── Episodes 9–11 QA Polish Additions ──
+  {
+    id: 'sich_pron',
+    lemma: 'sich',
+    forms: ['sich'],
+    partOfSpeech: 'pron',
+    gender: null,
+    english: 'oneself / himself / herself / themselves (reflexive pronoun: „stapeln sich“, „meldet sich“, „freut sich“)',
+    cefr: 'A1',
+  },
+  {
+    id: 'die_strasse',
+    lemma: 'Straße',
+    forms: ['Straße', 'Straßen', 'Sedanstraße', 'Sundgauallee', 'Kaiser', 'Joseph'],
+    partOfSpeech: 'noun',
+    gender: 'die',
+    plural: 'die Straßen',
+    english: 'street / avenue (Kaiser-Joseph-Straße = Freiburg’s main pedestrian boulevard; Sundgauallee = StuSie dorm street)',
+    cefr: 'A1',
+  },
+  {
+    id: 'der_snack',
+    lemma: 'Snack',
+    forms: ['Snack', 'Snacks'],
+    partOfSpeech: 'noun',
+    gender: 'der',
+    plural: 'die Snacks',
+    english: 'snack / treat',
+    cefr: 'A1',
+  },
 ];
 
 const exactFormMap = new Map<string, LexiconEntry>();

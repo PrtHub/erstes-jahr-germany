@@ -31,7 +31,7 @@ Guten Morgen! Herzlich willkommen bei der Sparkasse Freiburg — ich bin Martina
 # type: ep09_type_konto
 # vocab: das_girokonto, eroeffnen, kostenlos
 # english: Tell Frau Keller yourself in formal German that you want to open a student bank account!
-Schreib Frau Keller selbst auf Deutsch, dass du ein Girokonto für Studierende eröffnen möchtest!
+Schreib Frau Keller selbst auf Deutsch: Du möchtest ein Girokonto für Studierende eröffnen!
 
 # speaker: frau_keller
 # mood: warm
@@ -57,8 +57,8 @@ Du vergleichst die zwei Kontomodelle am Tisch von Frau Keller.
     # upgrade: campus_konto_free
     # xray: v2=kostet;v2=ist
     # vocab: kostenlos, die_gebuehr, sparen
-    # english: Wait — stop! The Klassik-Konto costs 6.90 Euros every month! As a university student, our Girokonto Campus is 100% free — let me switch that for you right away!
-    Moment — stopp! Das Klassik-Konto kostet sechs Euro neunzig im Monat! Als Student ist unser Girokonto Campus komplett kostenlos — ich ändere das sofort für Sie!
+    # english: Wait — stop! The Klassik-Konto costs 6.90 Euros every month! For university students, our Girokonto Campus is 100% free — let me switch that for you right away!
+    Moment — stopp! Das Klassik-Konto kostet sechs Euro neunzig im Monat! Für Studierende ist unser Girokonto Campus komplett kostenlos — ich ändere das sofort für Sie!
 }
 { picked_campus_konto:
     # speaker: frau_keller
@@ -112,10 +112,10 @@ Wunderbar, Ihr Konto ist offen! Hier ist Ihr Blatt mit der IBAN. Wichtig: Ihre G
 # mood: warm
 # register: Sie
 # kultur: +5 :: Praktische Rückfrage auf Deutsch
-# xray: v2=dauert
+# xray: v2=dauert;v1=steht
 # vocab: die_post, der_tag, der_briefkasten
-# english: Usually three to five working days — just make sure your name is clearly on your mailbox at StuSie! Have a lovely day!
-Normalerweise drei bis fünf Werktage — achten Sie nur darauf, dass Ihr Name klar am Briefkasten in der StuSie steht! Einen schönen Tag noch!
+# english: Usually that takes three to five working days — is your name clearly on your mailbox at StuSie? Have a lovely day!
+Normalerweise dauert das drei bis fünf Werktage — steht Ihr Name klar am Briefkasten in der StuSie? Einen schönen Tag noch!
 
 -> handy_shop_visit
 
@@ -145,8 +145,8 @@ Genau — in drei bis fünf Tagen liegen beide Briefe in Ihrem StuSie-Briefkaste
 # register: du
 # xray: v1=Unterschreib;v1=nimm
 # vocab: prepaid, der_vertrag, die_laufzeit, der_ausweis
-# english: Awesome that your bank account is done! Now watch out in German phone shops: NEVER sign a 24-month contract on Week 2 — always take a Prepaid SIM without a contract, and keep your passport ready for ID verification!
-Stark, dass dein Konto fertig ist! Pass hier aber gut auf: Unterschreib niemals einen Vertrag über vierundzwanzig Monate — nimm immer Prepaid ohne Vertrag, und halt deinen Reisepass für die Ausweis-Prüfung bereit!
+# english: Awesome — your bank account is already done! Now watch out in German phone shops: NEVER sign a 24-month contract on Week 2 — always take a Prepaid SIM without a contract, and keep your passport ready for ID verification!
+Stark — dein Konto ist schon fertig! Pass hier aber gut auf: Unterschreib niemals einen Vertrag über vierundzwanzig Monate — nimm immer Prepaid ohne Vertrag, und halt deinen Reisepass für die Ausweis-Prüfung bereit!
 
 # speaker: thought
 # register: thought
@@ -177,6 +177,7 @@ Du vergleichst die Handy-Tarife und wählst deine neue SIM-Karte.
     # register: du
     # kultur: +6 :: Prepaid ohne Vertrag clever gewählt!
     # flag: picked_prepaid_sim=true
+    # rel: mina +6
     # xray: v1=Sag
     # vocab: prepaid, sparen, die_simkarte
     # english: Boom — 15 GB for 9.99 Euros, zero contract, activated right after your passport check! Tell the clerk cleanly in German!
