@@ -3,7 +3,7 @@ import type { PhoneMessage, PhrasingUpgrade, SatzbauChallenge } from '../../type
 export const EP15_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> = {
   buergeramt_ep15_called: {
     id: 'buergeramt_ep15_called',
-    senderId: 'herr_hoffmann',
+    senderId: 'frau_vogel',
     senderName: 'Bürgeramt · Aufruf-Anzeige',
     time: '09:00',
     german:

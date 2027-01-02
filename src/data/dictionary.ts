@@ -7831,6 +7831,26 @@ export const DICTIONARY: LexiconEntry[] = [
     english: 'snack / treat',
     cefr: 'A1',
   },
+  // ── Episodes 12–15 QA Polish Additions ──
+  {
+    id: 'die_verhandlung',
+    lemma: 'Verhandlung',
+    forms: ['Verhandlung', 'Verhandlungen'],
+    partOfSpeech: 'noun',
+    gender: 'die',
+    english: 'negotiation / bargaining („Verhandlungsbasis“ = VB)',
+    cefr: 'A1',
+  },
+  {
+    id: 'das_rad',
+    lemma: 'Rad',
+    forms: ['Rad', 'Räder'],
+    partOfSpeech: 'noun',
+    gender: 'das',
+    plural: 'die Räder',
+    english: 'bike / wheel („Rad fahren“ = to ride a bicycle)',
+    cefr: 'A1',
+  },
 ];
 
 const exactFormMap = new Map<string, LexiconEntry>();

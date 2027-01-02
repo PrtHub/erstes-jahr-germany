@@ -22,8 +22,8 @@ Tag 25, Donnerstag, 17:00 Uhr. Warmes Herbstlicht fällt in das ordentliche Haus
     # register: Sie
     # xray: v2=sind;v1=Sagen
     # vocab: puenktlich, formell, die_wohnungsgeberbestaetigung
-    # english: Good afternoon! At least you are on time today — I still remember your casual „du“ on Day 1! So: please ask me politely in proper „Sie“ what document you need today.
-    Guten Tag! Immerhin sind Sie heute pünktlich — an Ihr lockeres „du“ an Tag eins erinnere ich mich noch genau! Also: Sagen Sie mir bitte höflich per „Sie“, welches Dokument Sie heute brauchen.
+    # english: Good afternoon! At least you are on time today — I still remember your casual „du“ on Day 1! So: please ask me politely in proper „Sie“: which document do you need today?
+    Guten Tag! Immerhin sind Sie heute pünktlich — an Ihr lockeres „du“ an Tag eins erinnere ich mich noch genau! Also: Sagen Sie mir bitte höflich per „Sie“: Welches Dokument brauchen Sie heute?
 }
 { not duzed_hoffmann:
     # speaker: herr_hoffmann
@@ -32,8 +32,8 @@ Tag 25, Donnerstag, 17:00 Uhr. Warmes Herbstlicht fällt in das ordentliche Haus
     # kultur: +5 :: Respektvolles „Sie“ aus Episode 2 zahlt sich aus!
     # xray: v2=liegt;v1=Sagen
     # vocab: die_wohnungsgeberbestaetigung, der_ordner, puenktlich
-    # english: Good afternoon! Always polite and punctual since Day 1 — I already printed your Wohnungsgeberbestätigung and placed it in a neat folder! Tell me briefly what you need it for!
-    Guten Tag! Immer höflich und pünktlich seit Tag eins — Ihre Wohnungsgeberbestätigung liegt schon ordentlich im Ordner bereit! Sagen Sie mir kurz, wofür Sie das Dokument brauchen!
+    # english: Good afternoon! Always polite and punctual since Day 1 — I already printed your Wohnungsgeberbestätigung and placed it in a neat folder! Tell me briefly: what do you need the document for?
+    Guten Tag! Immer höflich und pünktlich seit Tag eins — Ihre Wohnungsgeberbestätigung liegt schon ordentlich im Ordner bereit! Sagen Sie mir kurz: Wofür brauchen Sie das Dokument?
 }
 
 # speaker: narrator
@@ -41,7 +41,7 @@ Tag 25, Donnerstag, 17:00 Uhr. Warmes Herbstlicht fällt in das ordentliche Haus
 # type: ep14_type_hoffmann
 # vocab: die_unterschrift, die_wohnungsgeberbestaetigung, die_anmeldung
 # english: Ask Herr Hoffmann politely in formal „Sie“ for his signature on your Wohnungsgeberbestätigung!
-Bitten Sie Herr Hoffmann höflich per „Sie“ um seine Unterschrift auf der Wohnungsgeberbestätigung!
+Bitte Herr Hoffmann höflich per „Sie“ um seine Unterschrift auf der Wohnungsgeberbestätigung!
 
 # speaker: herr_hoffmann
 # mood: friendly
@@ -140,7 +140,7 @@ Du füllst zusammen mit Mina die Felder im deutschen Anmeldeformular aus.
 # satzbau: ep14_perfekt_formular
 # vocab: ausfuellen, das_formular, pruefen
 # english: Confirm proudly in Perfekt that you filled out the form and checked your room number!
-Bestätige stolz im Perfekt, dass du das Formular ausgefüllt und deine Zimmernummer geprüft hast!
+Bestätige stolz im Perfekt: Formular ausgefüllt und Zimmernummer geprüft!
 
 # speaker: lukas
 # mood: warm

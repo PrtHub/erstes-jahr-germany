@@ -3676,7 +3676,7 @@ export function PropInspector({
                 </div>
                 <div className="flex justify-between border-b border-dashed border-[#f5efe3]/12 pb-2">
                   <span className="text-[#9c907f]">Anschrift der Wohnung</span>
-                  <span className="text-[#f2b3a7] font-semibold">
+                  <span className="text-[#faf6ee] font-semibold">
                     Sundgauallee 36 · Zimmer 205 · 79114 Freiburg
                   </span>
                 </div>
@@ -3859,7 +3859,7 @@ export function PropInspector({
                 </div>
                 <div className="flex justify-between">
                   <span className="text-[#9c907f]">Gemeldete Anschrift</span>
-                  <span className="text-[#f2b3a7] font-semibold">
+                  <span className="text-[#faf6ee] font-semibold">
                     Sundgauallee 63 · Zi. 204 · 79114 Freiburg
                   </span>
                 </div>

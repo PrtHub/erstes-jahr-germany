@@ -13,7 +13,7 @@ export const EP14_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
   },
   buergeramt_ep14_finale_ping: {
     id: 'buergeramt_ep14_finale_ping',
-    senderId: 'herr_hoffmann',
+    senderId: 'frau_vogel',
     senderName: 'Bürgeramt Freiburg · Erinnerung',
     time: '20:15',
     german:

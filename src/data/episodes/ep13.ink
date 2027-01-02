@@ -37,6 +37,25 @@ Hey, prüf zuerst alles genau — Bremsen, Reifen, Klingel, Licht und Schloss! D
 # english: You inspect Tobi's dark-green bicycle point by point before asking for a test ride.
 Du prüfst das dunkelgrüne Fahrrad von Tobi Punkt für Punkt.
 
+{ spotted_light_defect:
+    # speaker: jonas
+    # mood: friendly
+    # register: du
+    # xray: v2=leuchtet;v1=Merk
+    # vocab: das_ruecklicht, verhandeln
+    # english: Psst — good eye, the rear light does not work! Keep that in mind for bargaining in a moment!
+    Psst — gut gesehen, das Rücklicht leuchtet nicht! Merk dir das gleich für die Verhandlung!
+}
+{ not spotted_light_defect:
+    # speaker: jonas
+    # mood: friendly
+    # register: du
+    # xray: v1=schau
+    # vocab: das_ruecklicht
+    # english: Looks good — just take one quick look at the rear light at the end too!
+    Sieht gut aus — aber schau gleich am Ende noch einmal kurz auf das Rücklicht!
+}
+
 # speaker: tobi
 # mood: friendly
 # register: du
@@ -50,7 +69,7 @@ Sieht doch gut aus, oder? Möchtest du eine kurze Runde über den Platz drehen?
 # type: ep13_type_probefahrt
 # vocab: die_probefahrt, testen, das_fahrrad
 # english: Ask Tobi yourself in natural German if you can take a quick test ride!
-Frag Tobi selbst auf Deutsch, ob du kurz eine Probefahrt machen kannst!
+Frag Tobi selbst auf Deutsch: Kann ich kurz eine Probefahrt machen?
 
 # speaker: tobi
 # mood: warm
@@ -140,12 +159,12 @@ Formuliere die deutsche Fahrradlicht-Regel mit „muss“ und „denn“!
 # mood: warm
 # register: du
 # phone_ping: hoffmann_ep13_anmeldung_teaser
-# xray: v2=bist;v2=schreibt
+# xray: v2=fährst;v2=schreibt
 # freeze_hint_1: You officially own a dark-green Freiburg bicycle with working lights and a solid lock! Celebrate with Jonas!
-# freeze_hint_2: Answer happily in „du“ about riding back to StuSie along the river („Jetzt bin ich endlich ein echter Freiburger! Fahren wir über die Dreisam zurück?“).
+# freeze_hint_2: Answer happily in „du“ about riding back to StuSie along the river („Endlich ein eigenes Fahrrad! Fahren wir über die Dreisam zurück?“).
 # freeze_hint_3: „Endlich ein eigenes Fahrrad! Komm, wir fahren zusammen am Dreisam-Ufer zurück zur StuSie!“
-# english: Lights on, lock ready, tires pumped — you are officially a Freiburg cyclist! Oh, and Herr Hoffmann just texted you about Thursday — time to grab your Wohnungsgeberbestätigung for Monday's Anmeldung!
-Licht an, Schloss dabei, Reifen voll — jetzt bist du offiziell ein Freiburger Radfahrer! Oh, und Herr Hoffmann schreibt dir gerade wegen Donnerstag — Zeit für deine Wohnungsgeberbestätigung!
+# english: Lights on, lock ready, tires pumped — now you ride a bike just like a real Freiburg local! Oh, and Herr Hoffmann just texted you about Thursday — time to grab your Wohnungsgeberbestätigung for Monday's Anmeldung!
+Licht an, Schloss dabei, Reifen voll — jetzt fährst du offiziell wie echte Freiburger Rad! Oh, und Herr Hoffmann schreibt dir gerade wegen Donnerstag — Zeit für deine Wohnungsgeberbestätigung!
 
 + [„Endlich ein eigenes Fahrrad! Komm, wir fahren zusammen am Dreisam-Ufer zurück zur StuSie!“]
     -> bike_sunset_ride

@@ -506,10 +506,28 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Generated **11 updated/new pure `de-DE` studio neural voice clips** (**369 total cached pure `de-DE` clips** in `src/data/voiceManifest.json`).
   - Verified **6/6** full-matrix Ink branches across Episodes 09–11 (`completed=true`, `0` missing voices, `0` missing `# vocab:`, `0` bad `# xray:`, `0` uncovered words) and confirmed clean `npm run build` (`tsc -b && vite build` → `0` errors).
 
+### 40. Season 1 Episode-by-Episode QA Polish — Episodes 12–15 (*Café Dreisamblick*, *Fahrrad*, *Hausmeisterbüro & WG-Abend*, *Bürgeramt Finale*) + **15/15 Full-Season Grand Sweep!**
+- **Episode 12 (*„Kaffee & Kuchen an der Dreisam“*, Tag 20 · Samstag — `ep12.ink`):**
+  - Wired previously unused **`cafe_order`** (`kirschtorte` vs. `apfelstrudel`) into Lena's serving response so your exact cake order is remembered at the table.
+  - Fixed broken `# xray: v2=wünsche` on `getrennt_exact`, cleaned `wie`-Nebensatz on Lukas's Dreisam line into crisp main-clause V2, and added `# rel: jonas +6` / `# rel: mina +6`.
+- **Episode 13 (*„Ein gebrauchtes Fahrrad!“*, Tag 22 · Montag — `ep13.ink`):**
+  - Wired previously unused **`spotted_light_defect`** into a dynamic Jonas whisper right after the 5-point `kleinanzeigen_fahrrad` check so spotting the dead rear light pays off immediately before bargaining.
+  - Removed `ob`-Nebensatz on the Probefahrt prompt and made Jonas's cycling line gender-inclusive (`jetzt fährst du offiziell wie echte Freiburger Rad!`).
+- **Episode 14 (*„Wo ist das Formular?“*, Tag 25 · Donnerstag — `ep14.ink`, `ep14.meta.ts`, `PropInspector.tsx`):**
+  - Fixed narrator register consistency (`Bitten Sie Herr Hoffmann…` → `Bitte Herr Hoffmann…`), removed `welches`/`wofür`/`dass` subordinate clauses, and fixed `buergeramt_ep14_finale_ping` `senderId` (`herr_hoffmann` → `frau_vogel`).
+  - **Authentic Typo Hunt UX (`PropInspector.tsx`):** Removed the visual pink-highlight giveaway on `Zimmer 205` inside `wohnungsgeber_bestaetigung` so all 4 lines render in uniform official ink and the player genuinely catches the typo by reading German!
+- **Episode 15 (*„Die Anmeldung & Schwarzwald-Fahrt“*, Tag 29 · Montag — `ep15.ink`, `ep15.meta.ts`, `PropInspector.tsx`):**
+  - Fixed `buergeramt_ep15_called` `senderId` (`herr_hoffmann` → `frau_vogel`), removed `dass`-Nebensatz on the Final Boss opening prompt, and removed the pink-highlight giveaway on `Sundgauallee 63` inside `meldebestaetigung_check` so catching the swapped street number is a genuine A1 Boss Fight reading test!
+- **Dictionary, Art, Voices & 15/15 Full-Season Grand Verification (`dictionary.ts`, `voiceManifest.json`):**
+  - Added `die_verhandlung` (`Verhandlung`) and `das_rad` (`Rad` / `Räder`) so Episodes 12–15 hit **0 missing `# vocab:`**, **0 bad `# xray:`**, and **0 uncovered German words**.
+  - Visually verified all Episode 12–15 custom watercolors (`kellnerin_lena`, `cafe_dreisam`, `dreisam_ufer`, `tobi_berger`, `stuehlinger_kirchplatz`, `fahrrad_laden`, `hoffmann_office`, `stusie_dinner`, `frau_vogel`) — all 10/10 cohesive art, 0 defects.
+  - Generated **12 updated/new pure `de-DE` studio neural voice clips** (**372 total cached pure `de-DE` clips** across all 15 Season 1 episodes in `src/data/voiceManifest.json`, **0 bad/missing files**).
+  - **Season 1 Grand Sweep — 100% PASS:** Verified **15/15 episodes** (`33/33` full-matrix branches), **50/50** portrait & backdrop artworks present on disk, **372/372** pure `de-DE` neural voice clips verified on disk, **0** missing `# vocab:` IDs, **0** bad `# xray:` targets across the entire season, and clean production build (`tsc -b && vite build` → **0 errors**)!
+
 ---
 
-## Season 1 Complete — What’s Next
-- **Episode-by-Episode QA Polish:** Episodes 01–11 **DONE** → Final QA Sweep: **Episodes 12–15** (*Café Dreisamblick*, *Fahrrad*, *Hausmeisterbüro & WG-Abend*, *Bürgeramt Finale & Schwarzwald*)!
-- **Optional Art Polish (after image quota resets):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors for Episode 15.
-- **Playtest & Learn Full Season 1 (Episodes 01–15):** Run `npm run dev` and play through all 30 days in Freiburg using **Listening-First (`Hören`)**, **Typed German Replies**, and ***Notizbuch Üben*** active recall!
-- **Future Season 2 (Goethe A2 · Leipzig):** Ready to plan whenever you finish conquering Freiburg!
+## Season 1 Complete & Fully QA-Polished (15/15 Episodes!) — What’s Next
+- **Optional Art Swap (after daily image quota resets ~14:55 IST):** Replace the two cohesive temporary stand-ins (`buergeramt_schalter.jpg` & `schwarzwald_train.jpg`) with bespoke custom watercolor paintings.
+- **GitHub Push (whenever you say the word):** Ready to commit and push the entire polished Season 1 QA pass (`Steps 35–40`) to `PrtHub/erstes-jahr-germany`.
+- **Playtest & Learn Full Season 1:** Run `npm run dev` and play through all 30 days in Freiburg!
+- **Season 2 (Goethe A2 · Leipzig):** Ready to design whenever you want to expand *Erstes Jahr*!

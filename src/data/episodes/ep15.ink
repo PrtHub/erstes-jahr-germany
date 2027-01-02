@@ -31,7 +31,7 @@ Guten Morgen! Ich bin Doktor Ingrid Vogel. Nehmen Sie bitte Platz. Was führt Si
 # type: ep15_type_anmeldung
 # vocab: anmelden, der_reisepass, das_anmeldeformular, die_wohnungsgeberbestaetigung
 # english: Final Boss Opening: tell Frau Dr. Vogel yourself in formal German that you want to register in Freiburg and present your documents!
-Finale-Prüfung: Sag Frau Dr. Vogel selbst auf Deutsch, dass du dich heute in Freiburg anmelden möchtest!
+Finale-Prüfung: Sag Frau Dr. Vogel selbst auf Deutsch: Ich möchte mich heute in Freiburg anmelden!
 
 # speaker: frau_vogel
 # mood: friendly
