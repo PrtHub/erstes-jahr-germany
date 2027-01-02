@@ -524,6 +524,22 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Generated **12 updated/new pure `de-DE` studio neural voice clips** (**372 total cached pure `de-DE` clips** across all 15 Season 1 episodes in `src/data/voiceManifest.json`, **0 bad/missing files**).
   - **Season 1 Grand Sweep — 100% PASS:** Verified **15/15 episodes** (`33/33` full-matrix branches), **50/50** portrait & backdrop artworks present on disk, **372/372** pure `de-DE` neural voice clips verified on disk, **0** missing `# vocab:` IDs, **0** bad `# xray:` targets across the entire season, and clean production build (`tsc -b && vite build` → **0 errors**)!
 
+### 41. Documented Language Learning Playbook (`docs/learning-techniques.md`)
+- Created `docs/learning-techniques.md` capturing the 7 highest-impact, research-backed language acquisition techniques (Comprehensible Input `i+1`, Active Recall + SRS with `der/die/das`, Chunk Learning, Shadowing, Forced Early Output, Survival Repair Phrases, and the 30-Minute Daily Study Loop), mapped directly against *Ankunft: Freiburg*'s built-in features and future high-leverage app upgrades.
+
+### 42. Integrated True Spaced Repetition (SRS), Auto-Queued Mistakes, German Voice Mic Speaking & Shadowing Studio
+- **Spaced Repetition Engine (`src/engine/srs.ts`, `src/types/game.ts`, `src/store/useGameStore.ts`):**
+  - Built a backward-compatible Leitner/SM-2 SRS scheduler (`Box 0 = Heute fällig → 1d → 3d → 7d → 14d → 30d Gemeistert`) persisted in `wordMastery`.
+  - Added `queueMistakeCard` and wired it directly into `App.tsx`'s `tags.upgrade` handler so every in-episode mistake or phrasing upgrade (*„Ich will“ → „Ich hätte gern“*, *„halb sieben“*, *„keinen den Bon“*, etc.) is automatically saved into *Notizbuch* as a high-priority **`Fehler-Fokus`** SRS card.
+  - Upgraded `NotizbuchQuiz.tsx` with a **`Fällig (SRS)`** mode, mistake-first priority sorting, and exact next-review interval readouts (`Nächste Wiederholung: in 3 Tagen`) after every card.
+  - Surfaced live **`N fällig`** badges in `HudBar.tsx`, `NotizbuchDrawer.tsx` (`Fällig` & `Fehler` filter chips), and a clean **`5-Minuten-Training`** bar right on `TitleScreen.tsx` (with `<NotizbuchDrawer />` now accessible directly from both the Title Screen and Episode Autopsy!).
+- **Free German Speech Recognition & Shadowing Studio (`src/engine/speechRecognizer.ts`, `src/components/overlays/NotizbuchShadowing.tsx`, `TypedReplyModal.tsx`, `DialogueBox.tsx`):**
+  - Built a free browser-native `de-DE` Web Speech API wrapper with forgiving German pronunciation scoring (`scoreShadowingAttempt`, umlaut/number normalization, Levenshtein word matching) plus `MediaRecorder` self-recording playback fallback.
+  - Upgraded all **15 `TypedReplyModal` challenges** with a **`Sprechen` (DE Mic)** button so learners can either **speak OR type** their German responses out loud to Frau Becker, Herr Hoffmann, Dr. Lindner, and Frau Dr. Vogel!
+  - Added the **`Sprechen` (Shadowing Studio)** tab inside `NotizbuchDrawer.tsx` pulling authentic NPC studio neural voice clips across all 15 episodes (`1×` / `0.7×` playback, optional *Nur hören* blind mode, live word-by-word green/terracotta pronunciation diff, and optional *Eigene Stimme aufnehmen & selbst hören* accent playback).
+  - Added a whisper-quiet inline **`Nachsprechen`** mic button directly on live NPC lines in `DialogueBox.tsx`.
+- **Bonus Polish & Build Verification:** Fixed `Ep 010`–`Ep 015` zero-padding across `TitleScreen.tsx`, `HudBar.tsx`, `NotizbuchDrawer.tsx`, and `NotizbuchQuiz.tsx`, updated Title Screen episode counter (`/ 10` → `/ 15`), and verified clean `npm run build` (`tsc -b && vite build` → `0` errors).
+
 ---
 
 ## Season 1 Complete & Fully QA-Polished (15/15 Episodes!) — What’s Next

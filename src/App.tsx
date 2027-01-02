@@ -74,6 +74,7 @@ export default function App() {
     adjustKultur,
     pushPhoneMessage,
     addNotebookEntry,
+    queueMistakeCard,
     addPhrasingUpgrade,
     setStoryFlag,
     adjustRelationship,
@@ -200,7 +201,20 @@ export default function App() {
 
       if (tags.upgrade) {
         const upg = bundle.upgrades[tags.upgrade];
-        if (upg) addPhrasingUpgrade(upg);
+        if (upg) {
+          addPhrasingUpgrade(upg);
+          // Automatically queue in-episode phrasing mistakes into Notizbuch SRS ("Fehler-Fokus")
+          queueMistakeCard({
+            id: `upgrade_${upg.id}`,
+            german: upg.localWay,
+            english: upg.explanation,
+            gender: null,
+            note: `Statt: ${upg.whatYouSaid}`,
+            episode: episodeNum,
+            sceneTitle,
+            kind: 'upgrade',
+          });
+        }
       }
 
       if (tags.prop) {
@@ -255,6 +269,7 @@ export default function App() {
       adjustKultur,
       pushPhoneMessage,
       addNotebookEntry,
+      queueMistakeCard,
       addPhrasingUpgrade,
       setStoryFlag,
       adjustRelationship,
@@ -725,19 +740,25 @@ export default function App() {
 
   if (screen === 'title') {
     return (
-      <TitleScreen
-        onPlayEpisode={(ep) => launchEpisode(ep, false)}
-        onResumeSaved={resumeSavedEpisode}
-      />
+      <>
+        <TitleScreen
+          onPlayEpisode={(ep) => launchEpisode(ep, false)}
+          onResumeSaved={resumeSavedEpisode}
+        />
+        <NotizbuchDrawer />
+      </>
     );
   }
 
   if (screen === 'autopsy') {
     return (
-      <EpisodeAutopsy
-        onReplay={() => launchEpisode(currentEpisode, false)}
-        onPlayNextEpisode={(nextEp) => launchEpisode(nextEp, true)}
-      />
+      <>
+        <EpisodeAutopsy
+          onReplay={() => launchEpisode(currentEpisode, false)}
+          onPlayNextEpisode={(nextEp) => launchEpisode(nextEp, true)}
+        />
+        <NotizbuchDrawer />
+      </>
     );
   }
 

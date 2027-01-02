@@ -1,3 +1,4 @@
+import { useMemo } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   BookOpen,
@@ -6,6 +7,7 @@ import {
   Smartphone,
 } from 'lucide-react';
 import type { MusicThemeId } from '../../engine/soundEngine';
+import { getSrsDeckStats } from '../../engine/srs';
 import { useGameStore } from '../../store/useGameStore';
 import { MusicControl } from './MusicControl';
 
@@ -21,6 +23,7 @@ export function HudBar({ themeId }: HudBarProps) {
     kulturMeter,
     messages,
     notizbuch,
+    wordMastery,
     settings,
     toasts,
     toggleSetting,
@@ -31,6 +34,10 @@ export function HudBar({ themeId }: HudBarProps) {
   } = useGameStore();
 
   const unreadCount = messages.filter((m) => m.unread).length;
+  const srsStats = useMemo(
+    () => getSrsDeckStats(notizbuch, wordMastery),
+    [notizbuch, wordMastery]
+  );
 
   return (
     <>
@@ -50,7 +57,7 @@ export function HudBar({ themeId }: HudBarProps) {
 
             <div className="hidden md:flex items-center gap-2 pr-1">
               <span className="font-mono text-[11px] font-medium uppercase tracking-[0.16em] text-[#d4a353]">
-                Ep 0{currentEpisode}
+                Ep {String(currentEpisode).padStart(2, '0')}
               </span>
               <span className="h-3 w-px bg-[#f5efe3]/15" />
               <span className="text-xs text-[#c8bca8]">Tag {day} / 30</span>
@@ -146,12 +153,21 @@ export function HudBar({ themeId }: HudBarProps) {
               <button
                 type="button"
                 onClick={() => setNotizbuchOpen(true)}
-                title="Mein Notizbuch"
-                className="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#c8bca8] hover:bg-white/10 hover:text-[#f5efe3] transition cursor-pointer"
+                title={
+                  srsStats.dueCount > 0
+                    ? `Mein Notizbuch (${srsStats.dueCount} SRS-Karten heute fällig)`
+                    : 'Mein Notizbuch'
+                }
+                className="relative inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-[#c8bca8] hover:bg-white/10 hover:text-[#f5efe3] transition cursor-pointer"
               >
                 <BookOpen className="w-3.5 h-3.5 text-[#d4a353]" strokeWidth={1.7} />
                 <span className="hidden md:inline">Notizbuch</span>
                 <span className="font-mono text-[10px] text-[#e6c589]">{notizbuch.length}</span>
+                {srsStats.dueCount > 0 && (
+                  <span className="rounded-full bg-[#e88c7d]/24 border border-[#e88c7d]/45 px-1.5 py-0.2 font-mono text-[9px] font-semibold text-[#f7cbc3]">
+                    {srsStats.dueCount} fällig
+                  </span>
+                )}
               </button>
 
               <button

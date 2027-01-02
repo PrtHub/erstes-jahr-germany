@@ -1,5 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
+import { computeNextMastery } from '../engine/srs';
 import type {
   ActiveEpisodeSave,
   BankTransaction,
@@ -9,6 +10,8 @@ import type {
   StoryBeat,
   WordMastery,
 } from '../types/game';
+
+export type NotizbuchTab = 'entries' | 'quiz' | 'shadow';
 
 export interface HudToast {
   id: string;
@@ -47,6 +50,7 @@ interface GameStoreState {
   beatHistory: StoryBeat[];
   activePhoneOpen: boolean;
   activeNotizbuchOpen: boolean;
+  notizbuchTab: NotizbuchTab;
   activeHistoryOpen: boolean;
 
   setScreen: (screen: 'title' | 'playing' | 'autopsy') => void;
@@ -61,6 +65,7 @@ interface GameStoreState {
   pushPhoneMessage: (msg: Omit<PhoneMessage, 'unread'>) => void;
   markAllMessagesRead: () => void;
   addNotebookEntry: (entry: NotebookEntry) => void;
+  queueMistakeCard: (entry: NotebookEntry) => void;
   recordWordReview: (wordId: string, correct: boolean) => void;
   setStoryFlag: (key: string, value: boolean | string) => void;
   adjustRelationship: (npcId: string, delta: number) => void;
@@ -79,7 +84,8 @@ interface GameStoreState {
   ) => void;
   setMusicVolume: (volume: number) => void;
   setPhoneOpen: (open: boolean) => void;
-  setNotizbuchOpen: (open: boolean) => void;
+  setNotizbuchOpen: (open: boolean, tab?: NotizbuchTab) => void;
+  setNotizbuchTab: (tab: NotizbuchTab) => void;
   setHistoryOpen: (open: boolean) => void;
   restoreSnapshotState: (data: {
     euros: number;
@@ -155,6 +161,7 @@ export const useGameStore = create<GameStoreState>()(
       beatHistory: [],
       activePhoneOpen: false,
       activeNotizbuchOpen: false,
+      notizbuchTab: 'entries',
       activeHistoryOpen: false,
 
       setScreen: (screen) => set({ screen }),
@@ -258,26 +265,36 @@ export const useGameStore = create<GameStoreState>()(
         }));
       },
 
-      recordWordReview: (wordId, correct) =>
+      queueMistakeCard: (entry) => {
+        const now = Date.now();
         set((state) => {
-          const prev = state.wordMastery[wordId] ?? {
-            correct: 0,
-            wrong: 0,
-            streak: 0,
-            lastReviewed: 0,
-          };
+          const exists = state.notizbuch.some((n) => n.id === entry.id);
+          const prev = state.wordMastery[entry.id];
           return {
+            notizbuch: exists ? state.notizbuch : [entry, ...state.notizbuch],
             wordMastery: {
               ...state.wordMastery,
-              [wordId]: {
-                correct: prev.correct + (correct ? 1 : 0),
-                wrong: prev.wrong + (correct ? 0 : 1),
-                streak: correct ? prev.streak + 1 : 0,
-                lastReviewed: Date.now(),
+              [entry.id]: {
+                correct: prev?.correct ?? 0,
+                wrong: (prev?.wrong ?? 0) + 1,
+                streak: 0,
+                lastReviewed: prev?.lastReviewed ?? 0,
+                box: 0,
+                nextReviewAt: now,
+                flaggedMistake: true,
               },
             },
           };
-        }),
+        });
+      },
+
+      recordWordReview: (wordId, correct) =>
+        set((state) => ({
+          wordMastery: {
+            ...state.wordMastery,
+            [wordId]: computeNextMastery(state.wordMastery[wordId], correct),
+          },
+        })),
 
       setStoryFlag: (key, value) =>
         set((state) => ({
@@ -349,8 +366,15 @@ export const useGameStore = create<GameStoreState>()(
         set({ activePhoneOpen: open, activeNotizbuchOpen: false, activeHistoryOpen: false });
       },
 
-      setNotizbuchOpen: (open) =>
-        set({ activeNotizbuchOpen: open, activePhoneOpen: false, activeHistoryOpen: false }),
+      setNotizbuchOpen: (open, tab) =>
+        set((state) => ({
+          activeNotizbuchOpen: open,
+          notizbuchTab: tab ?? state.notizbuchTab,
+          activePhoneOpen: false,
+          activeHistoryOpen: false,
+        })),
+
+      setNotizbuchTab: (tab) => set({ notizbuchTab: tab }),
 
       setHistoryOpen: (open) =>
         set({ activeHistoryOpen: open, activePhoneOpen: false, activeNotizbuchOpen: false }),

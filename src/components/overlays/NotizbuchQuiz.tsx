@@ -13,10 +13,16 @@ import {
 import { DICTIONARY } from '../../data/dictionary';
 import { pronouncer, type SpeechState } from '../../engine/pronouncer';
 import { soundEngine } from '../../engine/soundEngine';
+import {
+  formatNextIntervalAfterAnswer,
+  getMasteryBox,
+  getSrsDeckStats,
+  isCardDue,
+} from '../../engine/srs';
 import { useGameStore } from '../../store/useGameStore';
 import type { NotebookEntry, NounGender, WordMastery } from '../../types/game';
 
-type DrillFilter = 'mixed' | 'artikel' | 'hoer';
+type DrillFilter = 'due' | 'mixed' | 'artikel' | 'hoer';
 type CardKind = 'artikel' | 'hoer' | 'recall';
 
 interface QuizCard {
@@ -136,39 +142,51 @@ function buildSprintDeck(
   wordMastery: Record<string, WordMastery>,
   mode: DrillFilter
 ): QuizCard[] {
+  const now = Date.now();
   const filtered =
     mode === 'artikel'
       ? sourcePool.filter((e) => isSingularGender(e.gender))
+      : mode === 'due'
+      ? sourcePool.filter((e) => isCardDue(wordMastery[e.id], now))
       : sourcePool;
 
-  // Spaced priority: recently missed first, then unmastered, then oldest reviewed
-  const ranked = [...filtered].sort((a, b) => {
+  const activePool = filtered.length > 0 ? filtered : sourcePool;
+
+  // True Spaced Repetition priority:
+  // 0 = Flagged in-episode mistake / missed card
+  // 1 = Due today (nextReviewAt <= now or brand new)
+  // 2 = Lowest SRS box
+  // 3 = Oldest reviewed
+  const ranked = [...activePool].sort((a, b) => {
     const ma = wordMastery[a.id];
     const mb = wordMastery[b.id];
-    const scoreA = !ma
-      ? 1
-      : ma.wrong > 0 && ma.streak === 0
+    const tierA = ma?.flaggedMistake
       ? 0
-      : ma.streak < 2
-      ? 2
-      : 3;
-    const scoreB = !mb
+      : isCardDue(ma, now)
       ? 1
-      : mb.wrong > 0 && mb.streak === 0
+      : 2 + getMasteryBox(ma);
+    const tierB = mb?.flaggedMistake
       ? 0
-      : mb.streak < 2
-      ? 2
-      : 3;
-    if (scoreA !== scoreB) return scoreA - scoreB;
+      : isCardDue(mb, now)
+      ? 1
+      : 2 + getMasteryBox(mb);
+    if (tierA !== tierB) return tierA - tierB;
     return (ma?.lastReviewed ?? 0) - (mb?.lastReviewed ?? 0);
   });
 
-  // Slight shuffle among top candidates so repeated rounds stay fresh
-  const topSlice = shuffle(ranked.slice(0, Math.min(ranked.length, 10))).slice(0, 6);
+  // Keep flagged mistakes pinned at top, lightly shuffle remaining due candidates
+  const pinnedMistakes = ranked.filter((e) => wordMastery[e.id]?.flaggedMistake).slice(0, 3);
+  const pinnedIds = new Set(pinnedMistakes.map((e) => e.id));
+  const restCandidates = shuffle(
+    ranked.filter((e) => !pinnedIds.has(e.id)).slice(0, 10)
+  );
+  const topSlice = [...pinnedMistakes, ...restCandidates].slice(0, 6);
 
   return topSlice.map((entry, idx) => {
     let kind: CardKind;
-    if (mode === 'artikel') {
+    if (entry.kind === 'upgrade') {
+      kind = 'recall';
+    } else if (mode === 'artikel') {
       kind = 'artikel';
     } else if (mode === 'hoer') {
       kind = 'hoer';
@@ -195,12 +213,19 @@ interface NotizbuchQuizProps {
 
 export function NotizbuchQuiz({ onBackToEntries }: NotizbuchQuizProps) {
   const { notizbuch, wordMastery, recordWordReview } = useGameStore();
-  const [drillMode, setDrillMode] = useState<DrillFilter>('mixed');
+  const srsStats = useMemo(
+    () => getSrsDeckStats(notizbuch, wordMastery),
+    [notizbuch, wordMastery]
+  );
+  const [drillMode, setDrillMode] = useState<DrillFilter>(() =>
+    srsStats.dueCount > 0 ? 'due' : 'mixed'
+  );
   const [roundSeed, setRoundSeed] = useState<number>(0);
   const [cardIndex, setCardIndex] = useState<number>(0);
   const [answered, setAnswered] = useState<{
     correct: boolean;
     chosen?: string;
+    nextBox: number;
   } | null>(null);
   const [recallRevealed, setRecallRevealed] = useState<boolean>(false);
   const [results, setResults] = useState<ReviewResult[]>([]);
@@ -250,11 +275,13 @@ export function NotizbuchQuiz({ onBackToEntries }: NotizbuchQuizProps) {
 
   const submitAnswer = (correct: boolean, chosen?: string) => {
     if (!currentCard || answered) return;
-    const prevStreak = wordMastery[currentCard.entry.id]?.streak ?? 0;
-    const newlyMastered = correct && prevStreak === 1;
+    const prevMastery = wordMastery[currentCard.entry.id];
+    const prevBox = getMasteryBox(prevMastery);
+    const nextBox = correct ? Math.min(5, prevBox + 1) : 0;
+    const newlyMastered = correct && prevBox < 2 && nextBox >= 2;
 
     recordWordReview(currentCard.entry.id, correct);
-    setAnswered({ correct, chosen });
+    setAnswered({ correct, chosen, nextBox });
     setResults((prev) => [...prev, { entry: currentCard.entry, correct, newlyMastered }]);
 
     if (correct) {
@@ -284,7 +311,12 @@ export function NotizbuchQuiz({ onBackToEntries }: NotizbuchQuizProps) {
       <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#f5efe3]/8">
         <div className="flex flex-wrap gap-1.5">
           {[
-            { id: 'mixed' as const, label: 'Gemischt' },
+            {
+              id: 'due' as const,
+              label: `Fällig (${srsStats.dueCount})`,
+              disabled: false,
+            },
+            { id: 'mixed' as const, label: 'Alle' },
             {
               id: 'artikel' as const,
               label: 'der · die · das',
@@ -604,7 +636,9 @@ export function NotizbuchQuiz({ onBackToEntries }: NotizbuchQuizProps) {
                     )}
                   </div>
                   <p className="mt-1 font-mono text-[10px] text-[#7d7263]">
-                    Ep 0{currentCard.entry.episode} · {currentCard.entry.sceneTitle}
+                    Ep {String(currentCard.entry.episode).padStart(2, '0')} ·{' '}
+                    {currentCard.entry.sceneTitle}
+                    {currentCard.entry.kind === 'upgrade' ? ' · Fehler-Upgrade' : ''}
                   </p>
                 </div>
 
@@ -668,6 +702,9 @@ export function NotizbuchQuiz({ onBackToEntries }: NotizbuchQuizProps) {
                       {answered.correct
                         ? 'Richtig! Weiter so.'
                         : `Richtige Antwort: ${currentCard.entry.german}`}
+                    </p>
+                    <p className="mt-0.5 font-mono text-[10px] text-[#d4a353]">
+                      {formatNextIntervalAfterAnswer(answered.correct, answered.nextBox)}
                     </p>
                     {currentCard.kind !== 'recall' && currentCard.entry.note && (
                       <p className="mt-1 text-xs text-[#9c907f] leading-relaxed">

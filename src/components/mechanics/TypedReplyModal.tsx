@@ -6,10 +6,17 @@ import {
   CheckCircle2,
   Compass,
   Keyboard,
+  Mic,
+  MicOff,
   Volume2,
 } from 'lucide-react';
 import { evaluateTypedReply, type TypedEvalResult } from '../../engine/germanMatcher';
 import { pronouncer } from '../../engine/pronouncer';
+import {
+  isSpeechRecognitionSupported,
+  startGermanRecognition,
+  type RecognitionHandle,
+} from '../../engine/speechRecognizer';
 import { soundEngine } from '../../engine/soundEngine';
 import type { TypedReplyChallenge } from '../../types/game';
 
@@ -29,15 +36,65 @@ export function TypedReplyModal({
   const [draft, setDraft] = useState('');
   const [evalResult, setEvalResult] = useState<TypedEvalResult | null>(null);
   const [freezeTier, setFreezeTier] = useState(0);
+  const [listening, setListening] = useState(false);
+  const [micError, setMicError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
+  const recognitionRef = useRef<RecognitionHandle | null>(null);
+  const speechSupported = isSpeechRecognitionSupported();
 
   useEffect(() => {
+    recognitionRef.current?.stop();
+    recognitionRef.current = null;
+    setListening(false);
+    setMicError(null);
     setDraft('');
     setEvalResult(null);
     setFreezeTier(0);
     const timer = window.setTimeout(() => inputRef.current?.focus(), 120);
-    return () => window.clearTimeout(timer);
+    return () => {
+      window.clearTimeout(timer);
+      recognitionRef.current?.stop();
+    };
   }, [challenge.id]);
+
+  const handleToggleMic = () => {
+    if (evalResult?.ok) return;
+    if (listening) {
+      recognitionRef.current?.stop();
+      setListening(false);
+      return;
+    }
+
+    setMicError(null);
+    setEvalResult(null);
+
+    const handle = startGermanRecognition({
+      onStart: () => setListening(true),
+      onInterim: (text) => setDraft(text),
+      onFinal: (finalText) => {
+        setDraft(finalText);
+        const result = evaluateTypedReply(finalText, challenge);
+        setEvalResult(result);
+        if (result.ok) {
+          soundEngine.playKulturUp();
+          if (pronouncer.isSupported()) {
+            pronouncer.speakGerman(challenge.modelAnswerDe, { slow: false });
+          }
+        } else {
+          soundEngine.playKulturDown();
+        }
+      },
+      onError: (msg) => {
+        setMicError(msg);
+        setListening(false);
+      },
+      onEnd: () => {
+        setListening(false);
+        recognitionRef.current = null;
+      },
+    });
+    recognitionRef.current = handle;
+  };
 
   const insertChar = (ch: string) => {
     const el = inputRef.current;
@@ -89,7 +146,9 @@ export function TypedReplyModal({
             </div>
             <div>
               <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#d4a353]">
-                Selbst schreiben · Aktiv-Produktion
+                {speechSupported
+                  ? 'Schreiben oder Sprechen · Aktiv-Produktion'
+                  : 'Selbst schreiben · Aktiv-Produktion'}
               </p>
               <p className="font-editorial text-base font-medium text-[#f5efe3]">
                 {challenge.contextDe}
@@ -115,22 +174,64 @@ export function TypedReplyModal({
             {challenge.promptEn}
           </p>
 
-          {/* German Text Input */}
+          {/* German Text Input + Optional DE Voice Mic Button */}
           <div className="space-y-2">
-            <input
-              ref={inputRef}
-              type="text"
-              value={draft}
-              disabled={Boolean(evalResult?.ok)}
-              onChange={(e) => {
-                setDraft(e.target.value);
-                if (evalResult && !evalResult.ok) setEvalResult(null);
-              }}
-              placeholder={challenge.placeholderDe}
-              autoComplete="off"
-              spellCheck={false}
-              className="w-full rounded-xl border border-[#f5efe3]/20 bg-[#100e0c] px-4 py-3.5 font-editorial text-lg text-[#faf6ee] placeholder-[#6e6456] focus:border-[#d4a353] focus:outline-none transition disabled:opacity-75"
-            />
+            <div className="flex items-stretch gap-2">
+              <input
+                ref={inputRef}
+                type="text"
+                value={draft}
+                disabled={Boolean(evalResult?.ok)}
+                onChange={(e) => {
+                  setDraft(e.target.value);
+                  if (evalResult && !evalResult.ok) setEvalResult(null);
+                  if (micError) setMicError(null);
+                }}
+                placeholder={
+                  listening
+                    ? 'Höre zu… sprich deinen deutschen Satz!'
+                    : challenge.placeholderDe
+                }
+                autoComplete="off"
+                spellCheck={false}
+                className={`flex-1 rounded-xl border bg-[#100e0c] px-4 py-3.5 font-editorial text-lg text-[#faf6ee] placeholder-[#6e6456] focus:border-[#d4a353] focus:outline-none transition disabled:opacity-75 ${
+                  listening ? 'border-[#c94a3c]/80' : 'border-[#f5efe3]/20'
+                }`}
+              />
+
+              {speechSupported && !evalResult?.ok && (
+                <button
+                  type="button"
+                  onClick={handleToggleMic}
+                  title={
+                    listening
+                      ? 'Spracherkennung stoppen'
+                      : 'Auf Deutsch sprechen (kostenloses Browser-Mikrofon)'
+                  }
+                  className={`inline-flex items-center justify-center gap-1.5 rounded-xl border px-3.5 text-xs font-semibold transition cursor-pointer shrink-0 ${
+                    listening
+                      ? 'border-[#c94a3c] bg-[#c94a3c] text-white shadow-[0_0_0_3px_rgba(201,74,60,0.28)]'
+                      : 'border-[#d4a353]/40 bg-[#d4a353]/12 hover:bg-[#d4a353]/22 text-[#e6c589]'
+                  }`}
+                >
+                  {listening ? (
+                    <>
+                      <MicOff className="w-4 h-4 animate-pulse" />
+                      <span className="hidden sm:inline">Stopp</span>
+                    </>
+                  ) : (
+                    <>
+                      <Mic className="w-4 h-4" strokeWidth={2} />
+                      <span className="hidden sm:inline">Sprechen</span>
+                    </>
+                  )}
+                </button>
+              )}
+            </div>
+
+            {micError && (
+              <p className="text-xs text-[#f7cbc3] pl-1">{micError}</p>
+            )}
 
             {/* Quick Umlaut Buttons + Freeze Shield */}
             <div className="flex flex-wrap items-center justify-between gap-2">

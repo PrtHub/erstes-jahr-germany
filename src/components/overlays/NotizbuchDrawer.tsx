@@ -1,10 +1,17 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import { BookOpen, Check, GraduationCap, Volume2, X } from 'lucide-react';
+import { BookOpen, Check, GraduationCap, Mic, Volume2, X } from 'lucide-react';
 import { pronouncer, type SpeechState } from '../../engine/pronouncer';
+import {
+  formatNextIntervalDe,
+  getMasteryBox,
+  getSrsDeckStats,
+  isCardDue,
+} from '../../engine/srs';
 import { useGameStore } from '../../store/useGameStore';
 import type { NounGender } from '../../types/game';
 import { NotizbuchQuiz } from './NotizbuchQuiz';
+import { NotizbuchShadowing } from './NotizbuchShadowing';
 
 const GENDER_DOT: Record<Exclude<NounGender, null>, { dot: string; text: string }> = {
   der: { dot: 'bg-[#7db4e8]', text: 'text-[#8ec0f0]' },
@@ -14,9 +21,15 @@ const GENDER_DOT: Record<Exclude<NounGender, null>, { dot: string; text: string 
 };
 
 export function NotizbuchDrawer() {
-  const { activeNotizbuchOpen, setNotizbuchOpen, notizbuch, wordMastery } = useGameStore();
-  const [activeTab, setActiveTab] = useState<'entries' | 'quiz'>('entries');
-  const [filter, setFilter] = useState<'all' | 'der' | 'die' | 'das' | 'other'>('all');
+  const {
+    activeNotizbuchOpen,
+    setNotizbuchOpen,
+    notizbuchTab,
+    setNotizbuchTab,
+    notizbuch,
+    wordMastery,
+  } = useGameStore();
+  const [filter, setFilter] = useState<'all' | 'due' | 'mistakes' | 'der' | 'die' | 'das' | 'other'>('all');
   const [speechState, setSpeechState] = useState<SpeechState>(() => pronouncer.getState());
   const listRef = useRef<HTMLDivElement>(null);
 
@@ -28,14 +41,19 @@ export function NotizbuchDrawer() {
     if (activeNotizbuchOpen && listRef.current) {
       listRef.current.scrollTop = 0;
     }
-  }, [activeNotizbuchOpen, filter, activeTab]);
+  }, [activeNotizbuchOpen, filter, notizbuchTab]);
 
-  const masteredCount = notizbuch.filter(
-    (item) => (wordMastery[item.id]?.streak ?? 0) >= 2
-  ).length;
+  const srsStats = useMemo(
+    () => getSrsDeckStats(notizbuch, wordMastery),
+    [notizbuch, wordMastery]
+  );
 
   const filtered = notizbuch.filter((entry) => {
     if (filter === 'all') return true;
+    if (filter === 'due') return isCardDue(wordMastery[entry.id]);
+    if (filter === 'mistakes') {
+      return Boolean(wordMastery[entry.id]?.flaggedMistake || entry.kind === 'upgrade');
+    }
     if (filter === 'other') return entry.gender === null;
     return entry.gender === filter;
   });
@@ -63,7 +81,7 @@ export function NotizbuchDrawer() {
                     Mein Notizbuch
                   </h2>
                   <p className="font-mono text-[10px] uppercase tracking-[0.14em] text-[#9c907f]">
-                    {notizbuch.length} Einträge · {masteredCount} gemeistert
+                    {srsStats.total} Einträge · {srsStats.dueCount} fällig · {srsStats.masteredCount} gemeistert
                   </p>
                 </div>
               </div>
@@ -77,42 +95,71 @@ export function NotizbuchDrawer() {
               </button>
             </div>
 
-            {/* Segmented View Tabs: Einträge vs. Üben (Active Recall) */}
-            <div className="grid grid-cols-2 gap-1.5 border-b border-[#f5efe3]/8 bg-[#120f0d] px-6 py-2.5">
+            {/* 3-Tab Editorial Segmented Strip: Einträge · SRS Üben · Nachsprechen */}
+            <div className="grid grid-cols-3 gap-1.5 border-b border-[#f5efe3]/8 bg-[#120f0d] px-5 py-2.5">
               <button
                 type="button"
-                onClick={() => setActiveTab('entries')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium transition cursor-pointer ${
-                  activeTab === 'entries'
+                onClick={() => setNotizbuchTab('entries')}
+                className={`inline-flex items-center justify-center gap-1 rounded-full py-1.5 text-[11px] font-medium transition cursor-pointer ${
+                  notizbuchTab === 'entries'
                     ? 'bg-[#f5efe3] text-[#110f0d] font-semibold'
                     : 'text-[#c8bca8] hover:text-[#f5efe3]'
                 }`}
               >
                 <BookOpen className="w-3.5 h-3.5" strokeWidth={1.8} />
-                Einträge ({notizbuch.length})
+                Einträge
               </button>
               <button
                 type="button"
-                onClick={() => setActiveTab('quiz')}
-                className={`inline-flex items-center justify-center gap-1.5 rounded-full py-1.5 text-xs font-medium transition cursor-pointer ${
-                  activeTab === 'quiz'
+                onClick={() => setNotizbuchTab('quiz')}
+                className={`inline-flex items-center justify-center gap-1 rounded-full py-1.5 text-[11px] font-medium transition cursor-pointer ${
+                  notizbuchTab === 'quiz'
                     ? 'bg-[#d4a353] text-[#110f0d] font-semibold'
                     : 'text-[#e6c589] hover:bg-[#d4a353]/12'
                 }`}
               >
                 <GraduationCap className="w-3.5 h-3.5" strokeWidth={1.9} />
-                Üben (Active Recall)
+                SRS
+                {srsStats.dueCount > 0 && (
+                  <span
+                    className={`rounded-full px-1.5 py-0.2 font-mono text-[9px] font-bold ${
+                      notizbuchTab === 'quiz'
+                        ? 'bg-[#110f0d]/20 text-[#110f0d]'
+                        : 'bg-[#e88c7d]/25 text-[#f7cbc3]'
+                    }`}
+                  >
+                    {srsStats.dueCount}
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setNotizbuchTab('shadow')}
+                className={`inline-flex items-center justify-center gap-1 rounded-full py-1.5 text-[11px] font-medium transition cursor-pointer ${
+                  notizbuchTab === 'shadow'
+                    ? 'bg-[#7bc99f] text-[#110f0d] font-semibold'
+                    : 'text-[#8fd8b0] hover:bg-[#7bc99f]/12'
+                }`}
+              >
+                <Mic className="w-3.5 h-3.5" strokeWidth={1.9} />
+                Sprechen
               </button>
             </div>
 
-            {activeTab === 'quiz' ? (
-              <NotizbuchQuiz onBackToEntries={() => setActiveTab('entries')} />
+            {notizbuchTab === 'quiz' ? (
+              <NotizbuchQuiz onBackToEntries={() => setNotizbuchTab('entries')} />
+            ) : notizbuchTab === 'shadow' ? (
+              <NotizbuchShadowing />
             ) : (
               <>
-                {/* Minimal Filter Tabs */}
+                {/* Minimal Filter Tabs including SRS Due & Mistakes */}
                 <div className="flex flex-wrap gap-1.5 border-b border-[#f5efe3]/8 px-6 py-3">
                   {[
                     { id: 'all' as const, label: 'Alle' },
+                    { id: 'due' as const, label: `Fällig (${srsStats.dueCount})` },
+                    ...(srsStats.mistakeCount > 0
+                      ? [{ id: 'mistakes' as const, label: `Fehler (${srsStats.mistakeCount})` }]
+                      : []),
                     { id: 'der' as const, label: 'der' },
                     { id: 'die' as const, label: 'die' },
                     { id: 'das' as const, label: 'das' },
@@ -146,8 +193,13 @@ export function NotizbuchDrawer() {
                   ) : (
                     filtered.map((item) => {
                       const g = item.gender ? GENDER_DOT[item.gender] : null;
-                      const streak = wordMastery[item.id]?.streak ?? 0;
-                      const isMastered = streak >= 2;
+                      const mastery = wordMastery[item.id];
+                      const box = getMasteryBox(mastery);
+                      const isDue = isCardDue(mastery);
+                      const isMistake = Boolean(mastery?.flaggedMistake);
+                      const isMastered = box >= 2 && !isMistake;
+                      const srsLabel = formatNextIntervalDe(mastery);
+
                       return (
                         <div key={item.id} className="py-4">
                           <div className="flex items-baseline justify-between gap-2">
@@ -187,18 +239,30 @@ export function NotizbuchDrawer() {
                                   </button>
                                 );
                               })()}
-                              {isMastered && (
+                              {isMistake ? (
+                                <span className="rounded-full bg-[#e88c7d]/16 border border-[#e88c7d]/35 px-1.5 py-0.5 font-mono text-[9px] text-[#f7cbc3] shrink-0">
+                                  Fehler
+                                </span>
+                              ) : isMastered ? (
                                 <span
-                                  title="Gemeistert (2× in Folge richtig)"
+                                  title={srsLabel}
                                   className="inline-flex items-center gap-0.5 rounded-full bg-[#7bc99f]/14 border border-[#7bc99f]/30 px-1.5 py-0.5 font-mono text-[9px] text-[#8fd8b0] shrink-0"
                                 >
                                   <Check className="w-2.5 h-2.5" strokeWidth={2.5} />
-                                  Sitzt
+                                  {srsLabel}
+                                </span>
+                              ) : isDue ? (
+                                <span className="rounded-full bg-[#d4a353]/14 border border-[#d4a353]/30 px-1.5 py-0.5 font-mono text-[9px] text-[#e6c589] shrink-0">
+                                  Fällig
+                                </span>
+                              ) : (
+                                <span className="font-mono text-[9px] text-[#7d7263] shrink-0">
+                                  {srsLabel}
                                 </span>
                               )}
                             </div>
                             <span className="font-mono text-[10px] text-[#7d7263] shrink-0">
-                              Ep 0{item.episode} · {item.sceneTitle}
+                              Ep {String(item.episode).padStart(2, '0')} · {item.sceneTitle}
                             </span>
                           </div>
                           <p className="mt-1 text-sm text-[#e6dccb]">{item.english}</p>
@@ -213,15 +277,23 @@ export function NotizbuchDrawer() {
                   )}
                 </div>
 
-                {/* Quick Active-Recall Launch Footer */}
-                <div className="border-t border-[#f5efe3]/10 bg-[#120f0d] px-6 py-3.5">
+                {/* Quick Active-Recall & Shadowing Launch Footer */}
+                <div className="border-t border-[#f5efe3]/10 bg-[#120f0d] px-6 py-3.5 flex gap-2">
                   <button
                     type="button"
-                    onClick={() => setActiveTab('quiz')}
-                    className="inline-flex w-full items-center justify-center gap-2 rounded-full border border-[#d4a353]/45 bg-[#d4a353]/14 hover:bg-[#d4a353]/24 px-4 py-2 text-xs font-semibold text-[#e6c589] transition cursor-pointer"
+                    onClick={() => setNotizbuchTab('quiz')}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#d4a353]/45 bg-[#d4a353]/14 hover:bg-[#d4a353]/24 px-3 py-2 text-xs font-semibold text-[#e6c589] transition cursor-pointer"
                   >
                     <GraduationCap className="w-4 h-4" strokeWidth={1.8} />
-                    60-Sekunden-Training starten (der·die·das & Hör-Quiz)
+                    SRS ({srsStats.dueCount} fällig)
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setNotizbuchTab('shadow')}
+                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full border border-[#7bc99f]/45 bg-[#7bc99f]/14 hover:bg-[#7bc99f]/24 px-3 py-2 text-xs font-semibold text-[#8fd8b0] transition cursor-pointer"
+                  >
+                    <Mic className="w-4 h-4" strokeWidth={1.8} />
+                    Nachsprechen
                   </button>
                 </div>
               </>

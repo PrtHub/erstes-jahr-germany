@@ -80,6 +80,8 @@ export interface NotebookEntry {
   note?: string;
   episode: number;
   sceneTitle: string;
+  /** 'vocab' = dictionary word, 'upgrade' = auto-queued mistake / phrasing chunk */
+  kind?: 'vocab' | 'upgrade';
 }
 
 export interface WordMastery {
@@ -87,6 +89,12 @@ export interface WordMastery {
   wrong: number;
   streak: number;
   lastReviewed: number;
+  /** Spaced Repetition Leitner box (0=Today, 1=1d, 2=3d, 3=7d, 4=14d, 5=30d) */
+  box?: number;
+  /** Timestamp (ms) when card is next due for review */
+  nextReviewAt?: number;
+  /** True if flagged from an in-episode mistake or missed quiz card */
+  flaggedMistake?: boolean;
 }
 
 export interface PhrasingUpgrade {

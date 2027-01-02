@@ -1,8 +1,9 @@
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import { motion } from 'framer-motion';
-import { ArrowRight, BookOpen, Check, Lock } from 'lucide-react';
+import { ArrowRight, BookOpen, Check, GraduationCap, Lock, Mic } from 'lucide-react';
 import { SEASON_1_EPISODES } from '../data/episodes/ep01.meta';
 import { EPISODE_REGISTRY } from '../data/episodes/registry';
+import { getSrsDeckStats } from '../engine/srs';
 import { useGameStore } from '../store/useGameStore';
 import { MusicControl } from './stage/MusicControl';
 
@@ -12,9 +13,20 @@ interface TitleScreenProps {
 }
 
 export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) {
-  const { playerName, setPlayerName, completedEpisodes, notizbuch, activeEpisodeSave } =
-    useGameStore();
+  const {
+    playerName,
+    setPlayerName,
+    completedEpisodes,
+    notizbuch,
+    wordMastery,
+    activeEpisodeSave,
+    setNotizbuchOpen,
+  } = useGameStore();
   const [draftName, setDraftName] = useState(playerName);
+  const srsStats = useMemo(
+    () => getSrsDeckStats(notizbuch, wordMastery),
+    [notizbuch, wordMastery]
+  );
 
   const handleLaunch = (episodeNumber: number) => {
     setPlayerName(draftName);
@@ -56,10 +68,14 @@ export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) 
               Goethe A1 · Freiburg im Breisgau
             </span>
             {notizbuch.length > 0 && (
-              <span className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#e6c589]">
+              <button
+                type="button"
+                onClick={() => setNotizbuchOpen(true, 'entries')}
+                className="inline-flex items-center gap-1.5 font-mono text-[11px] text-[#e6c589] hover:text-[#faf6ee] transition cursor-pointer"
+              >
                 <BookOpen className="w-3.5 h-3.5" strokeWidth={1.6} />
                 {notizbuch.length} Wörter
-              </span>
+              </button>
             )}
             <MusicControl themeId="title" showTrackLabel />
           </div>
@@ -126,11 +142,40 @@ export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) 
                   className="inline-flex items-center justify-center gap-2 rounded-full border border-[#d4a353]/55 bg-[#191511]/85 hover:bg-[#261f18] px-5 py-3.5 text-xs font-semibold tracking-wide text-[#e6c589] transition cursor-pointer"
                 >
                   <span>
-                    Ep 0{activeEpisodeSave.episodeNumber} fortsetzen (Tag {activeEpisodeSave.day})
+                    Ep {String(activeEpisodeSave.episodeNumber).padStart(2, '0')} fortsetzen (Tag{' '}
+                    {activeEpisodeSave.day})
                   </span>
                   <ArrowRight className="w-3.5 h-3.5" strokeWidth={2} />
                 </button>
               )}
+            </div>
+
+            {/* Quiet Daily Training Strip: Direct SRS Active Recall & Shadowing Studio */}
+            <div className="mt-6 flex flex-wrap items-center gap-2.5">
+              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#9c907f] mr-1">
+                5-Minuten-Training:
+              </span>
+              <button
+                type="button"
+                onClick={() => setNotizbuchOpen(true, 'quiz')}
+                className="surface-pill inline-flex items-center gap-2 rounded-full border border-[#d4a353]/40 hover:border-[#e6c589] px-3.5 py-1.5 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+              >
+                <GraduationCap className="w-3.5 h-3.5 text-[#d4a353]" strokeWidth={1.8} />
+                <span>SRS-Wortschatz</span>
+                {srsStats.dueCount > 0 && (
+                  <span className="rounded-full bg-[#e88c7d]/25 border border-[#e88c7d]/45 px-1.5 py-0.2 font-mono text-[10px] font-semibold text-[#f7cbc3]">
+                    {srsStats.dueCount} fällig
+                  </span>
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setNotizbuchOpen(true, 'shadow')}
+                className="surface-pill inline-flex items-center gap-2 rounded-full border border-[#7bc99f]/35 hover:border-[#8fd8b0] px-3.5 py-1.5 text-xs font-medium text-[#e6dccb] hover:text-[#f5efe3] transition cursor-pointer"
+              >
+                <Mic className="w-3.5 h-3.5 text-[#8fd8b0]" strokeWidth={1.8} />
+                <span>Nachsprechen (Shadowing)</span>
+              </button>
             </div>
           </motion.div>
         </div>
@@ -148,7 +193,8 @@ export function TitleScreen({ onPlayEpisode, onResumeSaved }: TitleScreenProps) 
             </h2>
           </div>
           <span className="font-mono text-xs text-[#9c907f]">
-            {completedEpisodes.length} / 10 Episodes completed · {playableEpisodes.length} playable
+            {completedEpisodes.length} / {SEASON_1_EPISODES.length} Episodes completed ·{' '}
+            {playableEpisodes.length} playable
           </span>
         </div>
 
