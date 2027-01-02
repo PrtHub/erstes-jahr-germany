@@ -19,6 +19,7 @@ import { HudBar } from './components/stage/HudBar';
 import { DialogueBox } from './components/dialogue/DialogueBox';
 import {
   PropInspector,
+  type AnmeldeformularResult,
   type ApothekePayResult,
   type BakeryCheckoutResult,
   type BankAccountChoiceResult,
@@ -35,6 +36,7 @@ import {
   type UebergabeSubmitResult,
   type UniEnrollmentResult,
   type UniTimetableResult,
+  type WohnungsgeberResult,
 } from './components/mechanics/PropInspector';
 import { SatzbauModal } from './components/mechanics/SatzbauModal';
 import { TypedReplyModal } from './components/mechanics/TypedReplyModal';
@@ -632,6 +634,31 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleWohnungsgeberCheck = (result: WohnungsgeberResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('caught_room_typo', result.caughtRoomTypo);
+    setStoryFlag('caught_room_typo', result.caughtRoomTypo);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleAnmeldeformularSubmit = (result: AnmeldeformularResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('filled_form_cleanly', result.filledCleanly);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -747,6 +774,8 @@ export default function App() {
           onCafeBillPay={handleCafeBillPay}
           onBikeInspect={handleBikeInspect}
           onBikeBuy={handleBikeBuy}
+          onWohnungsgeberCheck={handleWohnungsgeberCheck}
+          onAnmeldeformularSubmit={handleAnmeldeformularSubmit}
         />
       )}
 

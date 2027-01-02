@@ -11,6 +11,7 @@ import ep10InkSource from './ep10.ink?raw';
 import ep11InkSource from './ep11.ink?raw';
 import ep12InkSource from './ep12.ink?raw';
 import ep13InkSource from './ep13.ink?raw';
+import ep14InkSource from './ep14.ink?raw';
 import {
   EP01_PHONE_MESSAGES,
   EP01_SATZBAU,
@@ -78,6 +79,11 @@ import {
   EP13_UPGRADES,
 } from './ep13.meta';
 import {
+  EP14_PHONE_MESSAGES,
+  EP14_SATZBAU,
+  EP14_UPGRADES,
+} from './ep14.meta';
+import {
   EP01_TYPED,
   EP02_TYPED,
   EP03_TYPED,
@@ -91,6 +97,7 @@ import {
   EP11_TYPED,
   EP12_TYPED,
   EP13_TYPED,
+  EP14_TYPED,
 } from './typedChallenges';
 import type {
   EpisodeSummaryMeta,
@@ -324,6 +331,22 @@ export const EPISODE_REGISTRY: Record<number, EpisodeBundle> = {
     startingKultur: 98,
     nextEpisodeTeaser:
       'Your own dark-green Freiburg bicycle is road-legal & ready! Next up in Episode 14 (Tag 25): WG dinner, Herr Hoffmann’s Wohnungsgeberbestätigung & filling your real Anmeldeformular!',
+  },
+  14: {
+    number: 14,
+    inkSource: ep14InkSource,
+    meta: SEASON_1_EPISODES[13],
+    phoneMessages: EP14_PHONE_MESSAGES,
+    satzbau: EP14_SATZBAU,
+    typedReplies: EP14_TYPED,
+    upgrades: EP14_UPGRADES,
+    defaultScene: 'hoffmann_office',
+    heroBackdropUrl: '/assets/scenes/stusie_dinner.jpg',
+    autopsyBackdropUrl: '/assets/scenes/hoffmann_office.jpg',
+    startingEuros: 291.54,
+    startingKultur: 98,
+    nextEpisodeTeaser:
+      'Blue Bürgeramt folder 100% ready! Next up — the Season 1 Finale: Episode 15 (Tag 29) „Die Anmeldung & Schwarzwald-Fahrt“ at Rathaus im Stühlinger!',
   },
 };
 

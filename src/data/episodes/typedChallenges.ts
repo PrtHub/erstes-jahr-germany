@@ -606,3 +606,47 @@ export const EP13_TYPED: Record<string, TypedReplyChallenge> = {
     kulturBonus: 6,
   },
 };
+
+export const EP14_TYPED: Record<string, TypedReplyChallenge> = {
+  ep14_type_hoffmann: {
+    id: 'ep14_type_hoffmann',
+    promptEn:
+      'Ask Herr Hoffmann politely in formal „Sie“: “Good afternoon, Herr Hoffmann! I need your signature for the Wohnungsgeberbestätigung (or Anmeldung), please.”',
+    contextDe: 'Herr Hoffmann blickt dich erwartungsvoll über seinen Schreibtisch hinweg an:',
+    placeholderDe: 'z. B. Guten Tag, Herr Hoffmann! Ich brauche bitte die Wohnungsgeberbestätigung für meine Anmeldung.',
+    modelAnswerDe: 'Guten Tag, Herr Hoffmann! Ich brauche bitte die Wohnungsgeberbestätigung für meine Anmeldung.',
+    acceptedAnswers: [
+      'Guten Tag, Herr Hoffmann! Ich brauche bitte die Wohnungsgeberbestätigung für meine Anmeldung.',
+      'Ich brauche bitte Ihre Unterschrift für die Wohnungsgeberbestätigung.',
+      'Ich brauche bitte die Wohnungsgeberbestätigung für das Bürgeramt.',
+      'Können Sie bitte meine Wohnungsgeberbestätigung unterschreiben?',
+      'Ich brauche das Formular für meine Anmeldung, bitte.',
+      'Guten Tag! Ich brauche die Bestätigung für meine Anmeldung, bitte.',
+    ],
+    requiredKeywordGroups: [
+      ['brauche', 'moechte', 'koennen', 'haette', 'bitte'],
+      ['wohnungsgeberbestaetigung', 'bestaetigung', 'unterschrift', 'formular', 'dokument'],
+      ['anmeldung', 'buergeramt', 'bitte', 'unterschreiben', 'ihre'],
+    ],
+    diagnostics: [
+      {
+        pattern: '\\b(du|kannst du|deine)\\b',
+        feedbackDe:
+          'Vorsicht bei Herr Hoffmann! Immer formelles „Sie / Ihre“ nutzen — sonst wird er wieder streng!',
+      },
+      {
+        pattern: '\\b(signature|landlord|registration|form)\\b',
+        feedbackDe:
+          'Schreib auf Deutsch! „signature“ = Unterschrift, „registration“ = Anmeldung, „form“ = Formular!',
+      },
+    ],
+    grammarTip:
+      'Formal German office request: „Ich brauche bitte Ihre Unterschrift für die Anmeldung“ or „Können Sie bitte das Formular unterschreiben?“',
+    freezeHints: [
+      'Always use formal „Sie / Ihre“ with Herr Hoffmann! Combine „Ich brauche bitte“ + „die Wohnungsgeberbestätigung“ (or „Ihre Unterschrift“) + „für meine Anmeldung“.',
+      'Guten Tag, Herr Hoffmann! Ich brauche bitte die ___ für meine ___.',
+      'Guten Tag, Herr Hoffmann! Ich brauche bitte die Wohnungsgeberbestätigung für meine Anmeldung.',
+    ],
+    kulturBonus: 6,
+  },
+};

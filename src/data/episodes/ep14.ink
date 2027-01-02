@@ -20,7 +20,7 @@ Tag 25, Donnerstag, 17:00 Uhr. Warmes Herbstlicht fällt in das ordentliche Haus
     # speaker: herr_hoffmann
     # mood: stern
     # register: Sie
-    # xray: v2=sind;v2=bleiben
+    # xray: v2=sind;v1=Sagen
     # vocab: puenktlich, formell, die_wohnungsgeberbestaetigung
     # english: Good afternoon! At least you are on time today — I still remember your casual „du“ on Day 1! So: please ask me politely in proper „Sie“ what document you need today.
     Guten Tag! Immerhin sind Sie heute pünktlich — an Ihr lockeres „du“ an Tag eins erinnere ich mich noch genau! Also: Sagen Sie mir bitte höflich per „Sie“, welches Dokument Sie heute brauchen.
@@ -30,7 +30,7 @@ Tag 25, Donnerstag, 17:00 Uhr. Warmes Herbstlicht fällt in das ordentliche Haus
     # mood: warm
     # register: Sie
     # kultur: +5 :: Respektvolles „Sie“ aus Episode 2 zahlt sich aus!
-    # xray: v2=liegt;v2=arbeiten
+    # xray: v2=liegt;v1=Sagen
     # vocab: die_wohnungsgeberbestaetigung, der_ordner, puenktlich
     # english: Good afternoon! Always polite and punctual since Day 1 — I already printed your Wohnungsgeberbestätigung and placed it in a neat folder! Tell me briefly what you need it for!
     Guten Tag! Immer höflich und pünktlich seit Tag eins — Ihre Wohnungsgeberbestätigung liegt schon ordentlich im Ordner bereit! Sagen Sie mir kurz, wofür Sie das Dokument brauchen!
@@ -46,7 +46,7 @@ Bitten Sie Herr Hoffmann höflich per „Sie“ um seine Unterschrift auf der Wo
 # speaker: herr_hoffmann
 # mood: friendly
 # register: Sie
-# xray: v1=Prüfen;v2=schauen
+# xray: v1=Prüfen;v2=schaut
 # vocab: das_einzugsdatum, die_anschrift, die_unterschrift, pruefen
 # english: Very good! Here is the official Wohnungsgeberbestätigung under Section 19 of the Federal Registration Act. Please check every line carefully before I stamp it — the Bürgeramt looks closely!
 Sehr gut! Hier ist die offizielle Wohnungsgeberbestätigung nach Paragraf neunzehn. Prüfen Sie bitte jede Zeile genau vor meinem Stempel — das Bürgeramt schaut sehr genau hin!
@@ -101,10 +101,10 @@ Du prüfst jede Zeile der offiziellen Wohnungsgeberbestätigung vor dem Stempel.
 # speaker: mina
 # mood: friendly
 # register: du
-# xray: v2=sitzt;v2=füllen
+# xray: v2=hat;end=gestempelt;v2=füllen
 # vocab: das_anmeldeformular, der_familienstand, ledig, das_geburtsdatum
-# english: Awesome that Herr Hoffmann stamped your Wohnungsgeberbestätigung! Before we eat, let us fill out the Anmeldeformular together — watch out for tricky German bureaucracy words like „Familienstand: ledig“ and „Staatsangehörigkeit“!
-Stark, dass Herr Hoffmann deine Wohnungsgeberbestätigung gestempelt hat! Vor dem Essen füllen wir zusammen dein Anmeldeformular aus — achte auf typische Amtswörter wie „Familienstand: ledig“ und „Staatsangehörigkeit“!
+# english: Awesome — Herr Hoffmann stamped your Wohnungsgeberbestätigung! Before we eat, let us fill out the Anmeldeformular together — watch out for typical German bureaucracy words like „Familienstand: ledig“ and „Staatsangehörigkeit“!
+Super — Herr Hoffmann hat deine Wohnungsgeberbestätigung gestempelt! Vor dem Essen füllen wir zusammen dein Anmeldeformular aus — achte auf typische Amtswörter wie „Familienstand: ledig“ und „Staatsangehörigkeit“!
 
 # speaker: narrator
 # register: narrator
@@ -119,7 +119,7 @@ Du füllst zusammen mit Mina die Felder im deutschen Anmeldeformular aus.
     # register: du
     # kultur: -4 :: „Familienstand: ledig“ mit „verheiratet“ verwechselt
     # upgrade: decode_familienstand_ledig
-    # xray: v2=bedeutet;v2=streichen
+    # xray: v2=bedeutet;v2=kreuzen;sep=an
     # vocab: ledig, verheiratet, der_familienstand
     # english: Haha, wait — „verheiratet“ means married! „Ledig“ is German for single! Let us check the right box cleanly!
     Haha, halt — „verheiratet“ heißt verheiratet! „Ledig“ bedeutet unverheiratet! Wir kreuzen schnell das richtige Feld an!
@@ -129,7 +129,7 @@ Du füllst zusammen mit Mina die Felder im deutschen Anmeldeformular aus.
     # mood: warm
     # register: du
     # kultur: +6 :: Echtes deutsches Anmeldeformular fehlerfrei ausgefüllt!
-    # xray: v2=passt;v2=bist
+    # xray: v2=stimmt
     # vocab: das_anmeldeformular, ledig, perfekt
     # english: Every single box is spotless — Familienname, Geburtsdatum, Staatsangehörigkeit, ledig, and Einzugsdatum! Put it safely into your blue folder!
     Jedes einzelne Feld stimmt — Familienname, Geburtsdatum, Staatsangehörigkeit, ledig und Einzugsdatum! Ab damit in deine blaue Mappe!
@@ -145,7 +145,7 @@ Bestätige stolz im Perfekt, dass du das Formular ausgefüllt und deine Zimmernu
 # speaker: lukas
 # mood: warm
 # register: du
-# xray: v2=ist;v2=kochen
+# xray: v1=Hebt;v1=Bist
 # vocab: das_abendessen, anstossen, nervoes, die_anmeldung
 # english: Blue folder zipped and ready — now let us eat!! Raise your glasses everyone! Are you nervous about Desk 4 on Monday morning?
 Blaue Mappe zu und fertig — jetzt wird gegessen!! Hebt die Gläser, alle zusammen! Bist du ein bisschen nervös vor Schalter 4 am Montagmorgen?
@@ -178,7 +178,7 @@ Du schaffst das am Montag locker — und schau, deine Termin-Erinnerung vom Bür
 # mood: warm
 # register: du
 # kultur: +5 :: Herzlicher WG-Toast vor dem Finale!
-# xray: v2=klingt
+# xray: v2=sehen
 # vocab: prost, der_schwarzwald, die_anmeldung
 # english: Cheers to Freiburg and the Black Forest — see you at the Hbf right after Desk 4!
 Prost auf Freiburg und den Schwarzwald — wir sehen uns am Montag direkt nach Schalter 4 am Hauptbahnhof!
@@ -190,7 +190,7 @@ Prost auf Freiburg und den Schwarzwald — wir sehen uns am Montag direkt nach S
 # mood: amused
 # register: du
 # kultur: +5 :: Selbstbewusst ins Season-1-Finale!
-# xray: v2=ist
+# xray: v2=hat
 # vocab: prost, mutig, der_monat
 # english: Haha, that is the spirit — Desk 4 does not stand a chance! Cheers!
 Haha, genau so — Schalter 4 hat keine Chance! Prost!

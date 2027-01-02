@@ -114,6 +114,14 @@ export interface BikeBuyResult {
   label: string;
 }
 
+export interface WohnungsgeberResult {
+  caughtRoomTypo: boolean;
+}
+
+export interface AnmeldeformularResult {
+  filledCleanly: boolean;
+}
+
 interface PropInspectorProps {
   propId: string;
   playerName?: string;
@@ -138,6 +146,8 @@ interface PropInspectorProps {
   onCafeBillPay?: (result: CafeBillResult) => void;
   onBikeInspect?: (result: BikeInspectResult) => void;
   onBikeBuy?: (result: BikeBuyResult) => void;
+  onWohnungsgeberCheck?: (result: WohnungsgeberResult) => void;
+  onAnmeldeformularSubmit?: (result: AnmeldeformularResult) => void;
 }
 
 const PFAND_ITEMS = [
@@ -262,6 +272,8 @@ export function PropInspector({
   onCafeBillPay,
   onBikeInspect,
   onBikeBuy,
+  onWohnungsgeberCheck,
+  onAnmeldeformularSubmit,
 }: PropInspectorProps) {
   const [decodedWord, setDecodedWord] = useState<LexiconEntry | null>(null);
   const [lampDefectChecked, setLampDefectChecked] = useState(false);
@@ -3563,6 +3575,185 @@ export function PropInspector({
                   className="w-full rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
                 >
                   Direkt 95 € bezahlen
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 14 PROP 1: § 19 BMG Wohnungsgeberbestätigung Typo Hunt   */}
+        {/* ================================================================ */}
+        {propId === 'wohnungsgeber_bestaetigung' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#1d1914] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#d4a353]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#d4a353]/40 bg-[#d4a353]/15">
+                  <FileText className="w-5 h-5 text-[#e6c589]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#e6c589]">
+                    § 19 BMG · Wohnungsgeberbestätigung
+                  </p>
+                  <InteractiveText
+                    text="Bitte jede Zeile vor dem Stempel genau prüfen!"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#f5efe3]/15 bg-[#1b1815] p-5 font-mono text-xs space-y-2.5">
+                <div className="flex justify-between border-b border-dashed border-[#f5efe3]/12 pb-2">
+                  <span className="text-[#9c907f]">Einziehende Person</span>
+                  <span className="text-[#faf6ee] font-semibold">{playerName}</span>
+                </div>
+                <div className="flex justify-between border-b border-dashed border-[#f5efe3]/12 pb-2">
+                  <span className="text-[#9c907f]">Einzugsdatum</span>
+                  <span className="text-[#faf6ee]">01. Oktober (Tag 1)</span>
+                </div>
+                <div className="flex justify-between border-b border-dashed border-[#f5efe3]/12 pb-2">
+                  <span className="text-[#9c907f]">Anschrift der Wohnung</span>
+                  <span className="text-[#f2b3a7] font-semibold">
+                    Sundgauallee 36 · Zimmer 205 · 79114 Freiburg
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#9c907f]">Wohnungsgeber</span>
+                  <span className="text-[#faf6ee]">Studierendenwerk Freiburg · i. A. Hoffmann</span>
+                </div>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onWohnungsgeberCheck?.({ caughtRoomTypo: true })}
+                  className="rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2.5 px-4 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  „Entschuldigung — hier steht Zimmer 205 statt 204!“
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onWohnungsgeberCheck?.({ caughtRoomTypo: false })}
+                  className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  „Alles richtig — bitte direkt stempeln!“
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ================================================================ */}
+        {/* EPISODE 14 PROP 2: Real German Bürgeramt Anmeldeformular         */}
+        {/* ================================================================ */}
+        {propId === 'anmeldeformular_prep' && (
+          <div>
+            <div className="flex items-center justify-between bg-[#15202b] px-6 py-5 text-[#f5efe3] border-b-[3px] border-[#7db4e8]">
+              <div className="flex items-center gap-3.5">
+                <div className="flex h-10 w-10 items-center justify-center rounded-lg border border-[#7db4e8]/40 bg-[#7db4e8]/15">
+                  <ClipboardCheck className="w-5 h-5 text-[#8ec0f0]" strokeWidth={1.7} />
+                </div>
+                <div>
+                  <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#8ec0f0]">
+                    Stadt Freiburg · Bürgeramt · Anmeldung einer Wohnung
+                  </p>
+                  <InteractiveText
+                    text="Anmeldeformular sauber ausfüllen"
+                    sceneTitle={sceneLabel}
+                    disableGenderColors
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="font-editorial text-lg sm:text-xl font-medium text-[#f5efe3]"
+                  />
+                </div>
+              </div>
+
+              {onBack && (
+                <button
+                  type="button"
+                  onClick={onBack}
+                  className="inline-flex items-center gap-1 rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 px-3 py-1 text-xs font-medium text-[#f5efe3] transition cursor-pointer"
+                >
+                  <ArrowLeft className="w-3.5 h-3.5" />
+                  Zurück
+                </button>
+              )}
+            </div>
+
+            {decodedWord && (
+              <div className="border-b border-[#f5efe3]/10 bg-[#120f0d] px-6 py-4">
+                <PocketDictionaryCard
+                  entry={decodedWord}
+                  sceneTitle={sceneLabel}
+                  onClose={() => setDecodedWord(null)}
+                />
+              </div>
+            )}
+
+            <div className="p-6 space-y-4 bg-[#14110f]">
+              <div className="rounded-xl border border-[#f5efe3]/14 bg-[#1b1815] p-4 space-y-2.5 text-xs sm:text-sm">
+                <InteractiveText
+                  text={`Vorname & Familienname: ${playerName} · Neue Anschrift: Sundgauallee 36, Zi. 204, 79114 Freiburg · Einzugsdatum: 01.10. · Alleinige Wohnung.`}
+                  sceneTitle={sceneLabel}
+                  onWordSelect={handleWordSelect}
+                  activeExternalWordId={decodedWord?.id}
+                  className="text-[#f5efe3] leading-relaxed"
+                />
+                <div className="border-t border-[#f5efe3]/10 pt-2.5">
+                  <p className="font-mono text-[10px] uppercase tracking-[0.16em] text-[#8ec0f0] mb-1">
+                    Letztes Feld · Familienstand
+                  </p>
+                  <InteractiveText
+                    text="Welches Kreuz passt für eine unverheiratete Studentin oder einen unverheirateten Studenten?"
+                    sceneTitle={sceneLabel}
+                    onWordSelect={handleWordSelect}
+                    activeExternalWordId={decodedWord?.id}
+                    className="text-[#e6dccb]"
+                  />
+                </div>
+              </div>
+
+              <div className="grid gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => onAnmeldeformularSubmit?.({ filledCleanly: true })}
+                  className="rounded-full bg-[#f5efe3] hover:bg-[#e6c589] py-2.5 px-4 text-xs font-semibold text-[#110f0d] transition cursor-pointer"
+                >
+                  [×] ledig (unverheiratet) → Formular fertig!
+                </button>
+                <button
+                  type="button"
+                  onClick={() => onAnmeldeformularSubmit?.({ filledCleanly: false })}
+                  className="rounded-full border border-[#f5efe3]/20 bg-white/6 hover:bg-white/12 py-2.5 px-4 text-xs font-semibold text-[#e6dccb] transition cursor-pointer"
+                >
+                  [×] verheiratet → Formular fertig!
                 </button>
               </div>
             </div>

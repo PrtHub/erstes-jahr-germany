@@ -1858,5 +1858,119 @@
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
+  },
+  "narrator::Tag 25, Donnerstag, 17:00 Uhr. Warmes Herbstlicht fällt in das ordentliche Hausmeisterbüro von Herr Hoffmann. Hinter seinem Schreibtisch stehen bunte Aktenordner und der große Schlüsselkasten.": {
+    "url": "/assets/voices/ep14/ep14_narrator_875e453727.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Guten Tag! Immerhin sind Sie heute pünktlich — an Ihr lockeres „du“ an Tag eins erinnere ich mich noch genau! Also: Sagen Sie mir bitte höflich per „Sie“, welches Dokument Sie heute brauchen.": {
+    "url": "/assets/voices/ep14/ep14_herr_hoffmann_803a1f97c9.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Guten Tag! Immer höflich und pünktlich seit Tag eins — Ihre Wohnungsgeberbestätigung liegt schon ordentlich im Ordner bereit! Sagen Sie mir kurz, wofür Sie das Dokument brauchen!": {
+    "url": "/assets/voices/ep14/ep14_herr_hoffmann_e07df871f4.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::Bitten Sie Herr Hoffmann höflich per „Sie“ um seine Unterschrift auf der Wohnungsgeberbestätigung!": {
+    "url": "/assets/voices/ep14/ep14_narrator_5bff54d69f.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Sehr gut! Hier ist die offizielle Wohnungsgeberbestätigung nach Paragraf neunzehn. Prüfen Sie bitte jede Zeile genau vor meinem Stempel — das Bürgeramt schaut sehr genau hin!": {
+    "url": "/assets/voices/ep14/ep14_herr_hoffmann_890b4cf172.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::Du prüfst jede Zeile der offiziellen Wohnungsgeberbestätigung vor dem Stempel.": {
+    "url": "/assets/voices/ep14/ep14_narrator_401e76a317.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Stopp! Schauen Sie genau hin — da steht Zimmer 205 statt Zimmer 204! Im Bürgeramt schicken sie Sie damit direkt wieder nach Hause! Ich korrigiere das sofort und stemple das saubere Blatt!": {
+    "url": "/assets/voices/ep14/ep14_herr_hoffmann_318c6e07eb.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "herr_hoffmann::Respekt!! Sie haben den Tippfehler „Zimmer 205“ sofort gefunden! Ich ändere es auf Zimmer 204, unterschreibe und setze den Stempel darunter — am Montag klappt Ihre Anmeldung perfekt!": {
+    "url": "/assets/voices/ep14/ep14_herr_hoffmann_8b88ac1f37.mp3",
+    "speaker": "herr_hoffmann",
+    "voice": "de-DE-ConradNeural",
+    "isPA": false
+  },
+  "narrator::19:15 Uhr. Warme Lichterketten leuchten am Küchenfenster der StuSie. Auf dem Holztisch stehen dampfende Pasta, frischer Salat und Apfelschorle — und neben deinem Teller liegt das weiße Anmeldeformular für das Bürgeramt.": {
+    "url": "/assets/voices/ep14/ep14_narrator_314c4c4629.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Super — Herr Hoffmann hat deine Wohnungsgeberbestätigung gestempelt! Vor dem Essen füllen wir zusammen dein Anmeldeformular aus — achte auf typische Amtswörter wie „Familienstand: ledig“ und „Staatsangehörigkeit“!": {
+    "url": "/assets/voices/ep14/ep14_mina_e737f439a1.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Du füllst zusammen mit Mina die Felder im deutschen Anmeldeformular aus.": {
+    "url": "/assets/voices/ep14/ep14_narrator_2352f7d933.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Haha, halt — „verheiratet“ heißt verheiratet! „Ledig“ bedeutet unverheiratet! Wir kreuzen schnell das richtige Feld an!": {
+    "url": "/assets/voices/ep14/ep14_mina_ff11573fb4.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "mina::Jedes einzelne Feld stimmt — Familienname, Geburtsdatum, Staatsangehörigkeit, ledig und Einzugsdatum! Ab damit in deine blaue Mappe!": {
+    "url": "/assets/voices/ep14/ep14_mina_6af07042df.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "narrator::Bestätige stolz im Perfekt, dass du das Formular ausgefüllt und deine Zimmernummer geprüft hast!": {
+    "url": "/assets/voices/ep14/ep14_narrator_c0e68d6951.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Blaue Mappe zu und fertig — jetzt wird gegessen!! Hebt die Gläser, alle zusammen! Bist du ein bisschen nervös vor Schalter 4 am Montagmorgen?": {
+    "url": "/assets/voices/ep14/ep14_lukas_40adf1af2e.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "narrator::Antworte Lukas mit dem Position-0-Konnektor „aber“!": {
+    "url": "/assets/voices/ep14/ep14_narrator_cfc61e70aa.mp3",
+    "speaker": "narrator",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "jonas::Du schaffst das am Montag locker — und schau, deine Termin-Erinnerung vom Bürgeramt kommt gerade rein! Direkt nach deiner Meldebestätigung treffen wir uns am Hauptbahnhof und fahren in den Schwarzwald!": {
+    "url": "/assets/voices/ep14/ep14_jonas_c1ca395747.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "mina::Prost auf Freiburg und den Schwarzwald — wir sehen uns am Montag direkt nach Schalter 4 am Hauptbahnhof!": {
+    "url": "/assets/voices/ep14/ep14_mina_cf7c4053c9.mp3",
+    "speaker": "mina",
+    "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "lukas::Haha, genau so — Schalter 4 hat keine Chance! Prost!": {
+    "url": "/assets/voices/ep14/ep14_lukas_481f8635e2.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
   }
 }
