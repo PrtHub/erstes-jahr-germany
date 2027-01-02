@@ -225,4 +225,20 @@ export const SCENES: Record<string, SceneProfile> = {
     backdropUrl: '/assets/scenes/fahrrad_laden.jpg',
     defaultLighting: 'daylight_crisp',
   },
+  hoffmann_office: {
+    id: 'hoffmann_office',
+    title: 'StuSie · Hausmeisterbüro',
+    subtitle: 'Tag 25 · Donnerstag · 17:00 Uhr',
+    locationDe: 'Wohnungsgeberbestätigung',
+    backdropUrl: '/assets/scenes/hoffmann_office.jpg',
+    defaultLighting: 'morning_gold',
+  },
+  stusie_dinner: {
+    id: 'stusie_dinner',
+    title: 'StuSie · WG-Abend & Formulare',
+    subtitle: 'Tag 25 · Donnerstag · 19:15 Uhr',
+    locationDe: 'Gemeinschaftsküche · Abendessen',
+    backdropUrl: '/assets/scenes/stusie_dinner.jpg',
+    defaultLighting: 'dusk_warm',
+  },
 };

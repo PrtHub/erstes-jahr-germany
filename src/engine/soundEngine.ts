@@ -37,6 +37,8 @@ export type MusicThemeId =
   | 'dreisam_ufer'
   | 'stuehlinger_kirchplatz'
   | 'fahrrad_laden'
+  | 'hoffmann_office'
+  | 'stusie_dinner'
   | 'autopsy';
 
 export interface ThemeMeta {
@@ -220,6 +222,18 @@ export const THEME_META: Record<MusicThemeId, ThemeMeta> = {
     titleDe: 'Ankunft in der StuSie',
     subtitle: 'Freiburger Fahrradwerkstatt',
     audioUrl: '/assets/audio/04_ankunft_stusie.mp3',
+  },
+  hoffmann_office: {
+    id: 'hoffmann_office',
+    titleDe: 'Freiburg im Licht',
+    subtitle: 'Hausmeisterbüro · Formular',
+    audioUrl: '/assets/audio/02_freiburg_im_licht.mp3',
+  },
+  stusie_dinner: {
+    id: 'stusie_dinner',
+    titleDe: 'Abendlicht über Freiburg',
+    subtitle: 'StuSie · WG-Abendessen',
+    audioUrl: '/assets/audio/05_abendlicht_dossier.mp3',
   },
   autopsy: {
     id: 'autopsy',

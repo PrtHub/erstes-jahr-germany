@@ -231,12 +231,18 @@ export const SEASON_1_EPISODES: EpisodeSummaryMeta[] = [
     number: 14,
     titleDe: 'Wo ist das Formular?',
     titleEn: 'Where Is the Form?',
-    setting: 'StuSie, WG & Campus Copyshop',
+    setting: 'Hausmeisterbüro & StuSie WG-Abend',
     day: 25,
-    playable: false,
-    grammarGoals: ['Perfekt (haben & sein)', 'Konnektoren (und/aber/oder/denn)', 'Ordinalzahlen & Datum'],
-    a1Skills: ['Get Herr Hoffmann’s Wohnungsgeberbestätigung & fill the real Anmeldeformular'],
-    description: 'Three days before your Bürgeramt Termin—your Ep 2 & Ep 5 relationship with Herr Hoffmann pays off as you track down your paperwork!',
+    playable: true,
+    grammarGoals: ['Wohnungsgeberbestätigung & Anmeldeformular', 'Perfekt (ausgefüllt, geprüft, unterschrieben)', 'Konnektoren (aber / denn)', 'Formelles Sie & Erinnerung'],
+    a1Skills: [
+      'Experience real cross-episode payoff as Herr Hoffmann remembers your Ep 2 & Ep 5 conduct',
+      'Spot a room-number typo on your official § 19 BMG Wohnungsgeberbestätigung before signing',
+      'Decode every real German Anmeldeformular field (Familienname, Geburtsdatum, Familienstand: ledig, Einzugsdatum)',
+      'Celebrate Month 1 at a cozy StuSie WG dinner & rehearse for Monday’s Bürgeramt Season Finale',
+    ],
+    description:
+      'Four days before your Bürgeramt Termin! Collect Herr Hoffmann’s signed Wohnungsgeberbestätigung (where your past choices pay off!), fill your real Anmeldeformular, and celebrate at a cozy WG dinner.',
   },
   {
     number: 15,

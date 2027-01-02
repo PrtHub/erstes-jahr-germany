@@ -22,6 +22,8 @@ import {
   type ApothekePayResult,
   type BakeryCheckoutResult,
   type BankAccountChoiceResult,
+  type BikeBuyResult,
+  type BikeInspectResult,
   type CafeBillResult,
   type CafeOrderChoiceResult,
   type DhlCardResult,
@@ -604,6 +606,32 @@ export default function App() {
     applyBeatEffects(next, activeEpisodeRef.current);
   };
 
+  const handleBikeInspect = (result: BikeInspectResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('spotted_light_defect', result.spottedLightDefect);
+    soundEngine.playChoice();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
+  const handleBikeBuy = (result: BikeBuyResult) => {
+    const runner = runnerRef.current;
+    if (!runner) return;
+    pushUndoFrame();
+    runner.setVariable('negotiated_bike_price', result.negotiated);
+    setStoryFlag('bought_bike', true);
+    adjustEuros(-result.cost, result.label, '17:05');
+    soundEngine.playEuro();
+    setActivePropId(null);
+    const next = runner.step();
+    setSnapshot(next);
+    applyBeatEffects(next, activeEpisodeRef.current);
+  };
+
   const handleSatzbauComplete = (usedFreezeTier: number) => {
     const runner = runnerRef.current;
     if (!runner) return;
@@ -717,6 +745,8 @@ export default function App() {
           onUniTimetable={handleUniTimetable}
           onCafeOrderSelect={handleCafeOrderSelect}
           onCafeBillPay={handleCafeBillPay}
+          onBikeInspect={handleBikeInspect}
+          onBikeBuy={handleBikeBuy}
         />
       )}
 
