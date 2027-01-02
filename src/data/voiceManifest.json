@@ -1013,8 +1013,26 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Also, bevor wir die Tabletts holen — sag mal auf gutem Deutsch, was du heute essen möchtest!": {
-    "url": "/assets/voices/ep06/ep06_jonas_f926d52f08.mp3",
+  "jonas::Käsespätzle mit Röstzwiebeln — echte badische Küche! Die schmecken in der Rempartstraße immer klasse!": {
+    "url": "/assets/voices/ep06/ep06_jonas_686b893737.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Veganes Linsencurry — genau wie Mina! Sie nimmt diesen Klimateller fast jeden Freitag!": {
+    "url": "/assets/voices/ep06/ep06_jonas_5098c499ac.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Hähnchen-Schnitzel mit Pommes — der Mensa-Klassiker! Das ist echtes Studenten-Essen!": {
+    "url": "/assets/voices/ep06/ep06_jonas_033f6cbb8d.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Also, vor den Tabletts — sag mal auf gutem Deutsch: Was möchtest du heute essen?": {
+    "url": "/assets/voices/ep06/ep06_jonas_ea3e52a8fc.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -1115,8 +1133,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "frau_bauer::Hoppla, das sind zweihundertdreißig Gramm geworden — darf's ein bisschen mehr sein?": {
-    "url": "/assets/voices/ep07/ep07_frau_bauer_53844a0c0d.mp3",
+  "frau_bauer::Hoppla, das sind genau zweihundertdreißig Gramm — darf's ein bisschen mehr sein?": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_664451fda9.mp3",
     "speaker": "frau_bauer",
     "voice": "de-DE-TanjaNeural",
     "isPA": false
@@ -1139,10 +1157,22 @@
     "voice": "de-DE-TanjaNeural",
     "isPA": false
   },
+  "frau_bauer::Entschuldigung, die große Glocke vom Münster läutet gerade so laut — bestellen Sie Ihren Bergkäse bitte noch einmal deutlich!": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_9375cdd21f.mp3",
+    "speaker": "frau_bauer",
+    "voice": "de-DE-TanjaNeural",
+    "isPA": false
+  },
   "narrator::Bestell deinen Bergkäse selbst am Stand auf Deutsch!": {
     "url": "/assets/voices/ep07/ep07_narrator_3248c7b690.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
+    "isPA": false
+  },
+  "frau_bauer::Wunderbar, ich packe den Bergkäse frisch für Sie ein! Schauen Sie noch auf unsere Preistafel — vielleicht auch eine Freiburger Lange Rote vom Grill?": {
+    "url": "/assets/voices/ep07/ep07_frau_bauer_305f492dc2.mp3",
+    "speaker": "frau_bauer",
+    "voice": "de-DE-TanjaNeural",
     "isPA": false
   },
   "narrator::Du wählst dein Picknick am Stand auf dem Münstermarkt.": {
@@ -1151,20 +1181,50 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "mina::Hey, kurzer Check, bevor wir auf den Schlossberg gehen — hast du genug Essen für morgen, Sonntag?": {
-    "url": "/assets/voices/ep07/ep07_mina_b8d572e7a1.mp3",
+  "jonas::Oha — eine echte Freiburger Lange Rote vom Grill! Mit Zwiebeln ist das der absolute Klassiker auf dem Münstermarkt!": {
+    "url": "/assets/voices/ep07/ep07_jonas_532691fe03.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "jonas::Frischer Bergkäse und süße Trauben — oben auf dem Schlossberg schmecken sie doppelt so gut!": {
+    "url": "/assets/voices/ep07/ep07_jonas_599f0a4ab5.mp3",
+    "speaker": "jonas",
+    "voice": "de-DE-FlorianMultilingualNeural",
+    "isPA": false
+  },
+  "lukas::Noch eine schnelle Frage hier am Stand: Trinken wir erst einen frischen Apfelmost, oder packen wir alles ein und essen oben auf dem Schlossberg?": {
+    "url": "/assets/voices/ep07/ep07_lukas_6b9a4f12ce.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "lukas::Super Idee! Oben auf der Holzterrasse schmeckt der Käse mit Blick auf das Münster noch besser!": {
+    "url": "/assets/voices/ep07/ep07_lukas_a6447778d0.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "lukas::Das ist ein echter Freiburger Samstag! Ein kleiner Schluck Apfelmost, und dann ab in die Sonne auf den Berg!": {
+    "url": "/assets/voices/ep07/ep07_lukas_d6d83432ec.mp3",
+    "speaker": "lukas",
+    "voice": "de-DE-KillianNeural",
+    "isPA": false
+  },
+  "mina::Hey, kurzer Check vor dem Schlossberg — hast du genug Essen für morgen, Sonntag?": {
+    "url": "/assets/voices/ep07/ep07_mina_9adaf3f601.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "mina::Schau dich an — schon ein echter Deutschland-Profi! Komm mit: Gehen wir hoch auf den Schlossberg, bevor es am Nachmittag bewölkt wird!": {
-    "url": "/assets/voices/ep07/ep07_mina_8acb199331.mp3",
+  "mina::Schau dich an — schon ein echter Deutschland-Profi! Komm mit: Gehen wir hoch auf den Schlossberg, gleich am Nachmittag kommen sicher Wolken!": {
+    "url": "/assets/voices/ep07/ep07_mina_1f2546a5ef.mp3",
     "speaker": "mina",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi und Lidl komplett geschlossen! Gut, dass wir heute hier Bergkäse und Trauben kaufen!": {
-    "url": "/assets/voices/ep07/ep07_jonas_8a658ce6d0.mp3",
+  "jonas::Haha, stopp! Willkommen bei der deutschen Sonntagsruhe: Morgen sind REWE, Aldi und Lidl komplett geschlossen! Zum Glück kaufen wir heute hier Bergkäse und Trauben!": {
+    "url": "/assets/voices/ep07/ep07_jonas_ebfbc4899b.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -1181,8 +1241,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "lukas::Unglaubliche Aussicht, oder?! Moment — merkst du, wie kühl und windig es hier oben plötzlich wird? Ich schaue kurz auf den Wetterbericht!": {
-    "url": "/assets/voices/ep07/ep07_lukas_08a24607ff.mp3",
+  "lukas::Unglaubliche Aussicht, oder?! Brrr — es wird hier oben plötzlich ganz kühl und windig! Ich schaue kurz auf den Wetterbericht!": {
+    "url": "/assets/voices/ep07/ep07_lukas_73fdd9ed59.mp3",
     "speaker": "lukas",
     "voice": "de-DE-KillianNeural",
     "isPA": false
@@ -1193,8 +1253,8 @@
     "voice": "de-DE-AmalaNeural",
     "isPA": false
   },
-  "jonas::Hatschi?! Gesundheit! Pass auf — du hast keinen Schal dabei, und elf Grad mit Herbstwind sind kein Spaß! Komm, wir gehen runter und trinken heißen Tee!": {
-    "url": "/assets/voices/ep07/ep07_jonas_136bdea5d8.mp3",
+  "jonas::Hatschi?! Gesundheit! Pass auf — du hast keinen Schal dabei, und der kühle Herbstwind heute und elf Grad morgen sind kein Spaß! Komm, wir gehen runter und trinken heißen Tee!": {
+    "url": "/assets/voices/ep07/ep07_jonas_6b65456bcf.mp3",
     "speaker": "jonas",
     "voice": "de-DE-FlorianMultilingualNeural",
     "isPA": false
@@ -1241,8 +1301,8 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "narrator::Schreib Dr. Lindner selbst auf Deutsch, was dir wehtut und seit wann!": {
-    "url": "/assets/voices/ep08/ep08_narrator_7de304294a.mp3",
+  "narrator::Schreib Dr. Lindner selbst auf Deutsch: Was tut weh, und seit wann?": {
+    "url": "/assets/voices/ep08/ep08_narrator_b7f4a9a0bc.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false
@@ -1277,8 +1337,8 @@
     "voice": "de-DE-KatjaNeural",
     "isPA": false
   },
-  "narrator::10:35 Uhr. In der warmen Löwen-Apotheke glänzen braune Glasflaschen im Sonnenlicht. Apotheker Herr Thomas Kramer nimmt Ihr Rezept mit einem freundlichen Lächeln entgegen.": {
-    "url": "/assets/voices/ep08/ep08_narrator_caae0181cc.mp3",
+  "narrator::10:35 Uhr. In der warmen Löwen-Apotheke glänzen braune Glasflaschen im Sonnenlicht. Apotheker Herr Thomas Kramer nimmt dein Rezept mit einem freundlichen Lächeln entgegen.": {
+    "url": "/assets/voices/ep08/ep08_narrator_bb7e6efd49.mp3",
     "speaker": "narrator",
     "voice": "de-DE-AmalaNeural",
     "isPA": false

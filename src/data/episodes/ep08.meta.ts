@@ -17,9 +17,9 @@ export const EP08_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
     senderName: 'Mina Al-Mansoor',
     time: '11:05',
     german:
-      'Hab dir heißen Ingwertee vor Zimmer 204 gestellt! Ruh dich diese Woche gut aus — aber Achtung: Nächste Woche ist dein gebuchter Bürgeramt-Termin! Hast du Herr Hoffmanns Wohnungsgeberbestätigung schon? 📄⏰',
+      'Heißer Ingwertee steht vor Zimmer 204! Ruh dich bis Donnerstag gut aus — dann gehen wir zusammen zur Sparkasse für dein deutsches Konto und eine lokale SIM-Karte! 🫖🏦',
     englishHint:
-      'Put hot ginger tea outside Room 204 for you! Rest well this week — but heads up: your booked Bürgeramt appointment is next week! Do you have Herr Hoffmann’s landlord confirmation yet?',
+      'Hot ginger tea is waiting outside Room 204! Rest well until Thursday — then we’ll go together to Sparkasse for your German bank account and a local SIM card!',
   },
 };
 
@@ -67,7 +67,7 @@ export const EP08_SATZBAU: Record<string, SatzbauChallenge> = {
     id: 'ep08_modal_sollen',
     promptEn:
       'Confirm the pharmacist’s instruction using modal „sollen“: “I should take the tablets three times daily after eating.”',
-    contextDe: 'Apotheker Herr Kramer prüft freundlich, ob die Dosierung klar ist:',
+    contextDe: 'Apotheker Herr Kramer fragt freundlich: Ist die Dosierung klar?',
     targetTokens: [
       'Ich',
       'soll',

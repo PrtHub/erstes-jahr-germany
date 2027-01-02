@@ -470,10 +470,28 @@ A chronological log of everything built, decided, fixed, and verified as we brin
   - Generated **18 updated/new pure `de-DE` studio neural voice clips** via `scripts/generate-voices.py` (**358 total cached pure `de-DE` clips** in `src/data/voiceManifest.json`).
   - Verified **9/9** full-matrix Ink branches across Episodes 03–05 (`completed=true`, `0` empty beats, `0` missing `# vocab:` IDs, `0` bad `# xray:` targets, `100%` verified pure `de-DE` MP3 files on disk) and confirmed clean `npm run build` (`tsc -b && vite build` → `0` errors).
 
+### 38. Season 1 Episode-by-Episode QA Polish — Episodes 06–08 (*Uni-Mensa*, *Münstermarkt & Schlossberg*, *Hausarzt & Apotheke*)
+- **Fixed 17 Broken Grammar X-Ray Tags & Missing Core Dictionary Entries (`ep06.ink`, `ep07.ink`, `ep08.ink`, `dictionary.ts`):**
+  - Repaired all **17** silently failing `# xray:` tags across Episodes 06–08 (4 in Ep 06, 7 in Ep 07, 6 in Ep 08) and upgraded modal verb beats (`möchtest … essen`, `müssen … kochen`, `sollen … bleiben`) to highlight our new `end=` Verb-End bracket role!
+  - Added missing `# vocab:` entry **`der_magen`**, split **`der_tee`** (`Tee` / `Ingwertee`) cleanly off `der_apfelmost` (so tapping `Tee` no longer shows *"apple cider"*!), added missing global pronoun **`er_pron`**, and added 25+ individual A1 entries & forms (`kalt`, `denken`, `lachen`, `läuten`, `Klassiker`, `Wolke`, `Tafel`, `Dach`, `Vorsicht`, `Ruhe`, `Stress`, `Job`, `Verlauf`, `Wirkung`, `zwischen`, `danach`, `toll`, `Sekunde`, `Schluck`, `Glasflasche`, `Wohnheimküche`, `Frage`, `sparst`, `schaust`, `schreibe`, `bezahlst`, `Preise`, `Supermärkte`) — hitting **0 missing `# vocab:`**, **0 bad `# xray:`**, and **0 uncovered German words** across all three episodes.
+- **Episode 06 (*„Kaffee in der Mensa“*, Tag 5 · Freitag — `ep06.ink`):**
+  - Wired previously unused `mensa_meal` (`spaetzle` / `curry` / `schnitzel`) into dynamic Jonas lunch reactions so your actual Mensa choice changes dialogue.
+  - Replaced premature `bevor` + `was`-Nebensatz on Jonas's tray prompt with crisp A1 (`Was möchtest du heute essen?`), wired `# rel: lukas` friendship bonuses (`+10` / `+5`), and fixed closing thought timeline (`Six days` → `Five days`).
+- **Episode 07 (*„Samstag auf dem Münstermarkt“*, Tag 6 · Samstag — `ep07.ink`, `ep07.meta.ts`):**
+  - **Expanded & Enriched Story:** Eliminated the back-to-back narrator `type` → `prop` jump by adding natural **Frau Bauer** bridge beats (cathedral bells ringing loudly + wrapping the cheese), wired previously unused **`bought_sausage`** into dynamic Jonas reactions to your Freiburg *Lange Rote* choice, and added a new social market choice with **Lukas** (*Apfelmost* at the stand vs. straight up to the Schlossberg terrace with `# rel: lukas +8` / `+6`).
+  - Removed premature Day-6 *Perfekt* (`geworden`, `habe vorgesorgt`), premature Day-6 *Präteritum* (`war` in `mina_ep7_cold_teaser`), and all `bevor`/`dass`/`wie` subordinate clauses; synced Jonas's temperature line (`16 °C` today / `11 °C` tomorrow) with `freiburg_wetter_app`.
+- **Episode 08 (*„Ich habe Fieber!“*, Tag 8 · Montag — `ep08.ink`, `ep08.meta.ts`):**
+  - **Synced 30-Day Continuity into Episode 9:** Updated Mina's closing SMS (`mina_ep8_anmeldung_clock`) and Alex's closing thought from the legacy 14-day schedule to cleanly tee up **Thursday, Day 11 — Episode 9 (*Sparkasse Konto & SIM-Karte!*)** (also removing premature *Perfekt* `Hab … gestellt!` from Mina's SMS).
+  - Fixed narrator register consistency (`nimmt Ihr Rezept` → `nimmt dein Rezept`), replaced mis-tagged `# vocab: der_apfelmost` with `der_tee`, and removed `was`-Nebensatz on the symptom typing prompt.
+- **Art, Voices, Full-Matrix Tests & Build:**
+  - Visually inspected all **10/10** Episode 06–08 portraits & scene backdrops (`mensa_hall`, `uni_courtyard`, `muenstermarkt`, `schlossberg_view`, `hausarzt_praxis`, `apotheke_freiburg`, `lukas_stein`, `frau_bauer`, `dr_lindner`, `apotheker_kramer`) — all 10/10 museum-grade cohesive watercolor, 0 defects.
+  - Generated **19 updated/new pure `de-DE` studio neural voice clips** via `scripts/generate-voices.py` (**368 total cached pure `de-DE` clips** in `src/data/voiceManifest.json`).
+  - Verified **9/9** full-matrix Ink branches across Episodes 06–08 (`completed=true`, `0` empty beats, `0` missing `# vocab:`, `0` bad `# xray:`, `0` uncovered words, `100%` verified pure `de-DE` MP3 files on disk) and confirmed clean `npm run build` (`tsc -b && vite build` → `0` errors).
+
 ---
 
 ## Season 1 Complete — What’s Next
-- **Episode-by-Episode QA Polish:** Episodes 01–05 **DONE** → Next up: **Episodes 06–08** (*Mensa*, *Münstermarkt & Schlossberg*, *Hausarzt & Apotheke*) forensic audit & polish!
+- **Episode-by-Episode QA Polish:** Episodes 01–08 **DONE** → Next up: **Episodes 09–11** (*Sparkasse & SIM-Karte*, *DHL-Paketshop*, *International Office & Stundenplan*) forensic audit & polish!
 - **Optional Art Polish (after image quota resets):** Generate bespoke `buergeramt_schalter.jpg` and `schwarzwald_train.jpg` watercolors during the Episode 15 QA pass.
 - **Playtest & Learn Full Season 1 (Episodes 01–15):** Run `npm run dev` and play through all 30 days in Freiburg using **Listening-First (`Hören`)**, **Typed German Replies**, and ***Notizbuch Üben*** active recall!
 - **Future Season 2 (Goethe A2 · Leipzig):** Ready to plan whenever you finish conquering Freiburg!

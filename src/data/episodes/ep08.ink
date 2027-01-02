@@ -53,7 +53,7 @@ Guten Morgen! Haben Sie einen Termin, oder kommen Sie zur Akutsprechstunde? Sind
 # register: Sie
 # kultur: +6 :: Versichertenkarte & Akutsprechstunde gemeistert
 # flag: used_versichertenkarte=true
-# xray: v2=komme;v2=nehmen
+# xray: v2=ist;v1=Nehmen
 # vocab: die_versichertenkarte, platz, das_sprechzimmer
 # english: Very good, your health insurance card is valid! Take a seat right here in the consultation room — we will look at you right away.
 Sehr gut, Ihre Versichertenkarte ist gültig! Nehmen Sie gleich hier im Sprechzimmer Platz — ich schaue sofort nach Ihnen.
@@ -66,7 +66,7 @@ Sehr gut, Ihre Versichertenkarte ist gültig! Nehmen Sie gleich hier im Sprechzi
 # register: Sie
 # kultur: +4 :: Nachgefragt & Versichertenkarte gelernt
 # flag: used_versichertenkarte=true
-# xray: v2=ist;v2=nehmen
+# xray: v2=spreche;v1=Kommen
 # vocab: die_versichertenkarte, die_krankenkasse, langsam
 # english: Of course, I speak slowly: the Versichertenkarte is your card from your health insurance (Krankenkasse)! Ah, there it is — perfect! Come into the consultation room.
 Gern, ich spreche langsam: Die Versichertenkarte ist Ihre Karte von der Krankenkasse! Ah, da ist sie ja — perfekt! Kommen Sie ins Sprechzimmer.
@@ -105,12 +105,12 @@ Time for REAL spoken past tense for „sein“ & „haben“ (Präteritum: „ic
 # type: ep08_type_symptoms
 # vocab: seit, das_fieber, die_halsschmerzen, die_kopfschmerzen
 # english: Type your symptoms and since when you have had them in German!
-Schreib Dr. Lindner selbst auf Deutsch, was dir wehtut und seit wann!
+Schreib Dr. Lindner selbst auf Deutsch: Was tut weh, und seit wann?
 
 # speaker: dr_lindner
 # mood: friendly
 # register: Sie
-# xray: v2=war;v2=hatten
+# xray: v1=Sagen
 # vocab: das_wochenende, der_schlossberg, der_wind, gestern
 # english: Ah, the cold wind on the Schlossberg! Put the whole weekend timeline together once more using „war“ and „hatte“.
 Ah, der kalte Wind auf dem Schlossberg! Sagen Sie den ganzen Verlauf noch einmal mit „war“ und „hatte“.
@@ -125,7 +125,7 @@ Bilde den Satz im Präteritum mit „war“ und „hatte“!
 # speaker: dr_lindner
 # mood: warm
 # register: Sie
-# xray: v2=sollen;v2=bleiben
+# xray: v2=sollen;end=bleiben
 # vocab: sollen, die_erkaeltung, das_bett, das_rezept, die_krankschreibung
 # freeze_hint_1: Dr. Lindner gives „sollen“ advice („Sie sollen drei Tage im Bett bleiben“) and asks if you need an official „Krankschreibung“ (AU) for university!
 # freeze_hint_2: In Germany, ALWAYS get a free „Krankschreibung (AU)“ if you miss mandatory classes or exams!
@@ -160,7 +160,7 @@ Sehr vernünftig! Ich schreibe Sie von Montag bis Mittwoch krank. Gehen Sie jetz
 # kultur: -3 :: Krankschreibung (AU) abgelehnt
 # flag: got_krankschreibung=false
 # upgrade: au_krankschreibung
-# xray: v2=denken;v2=brauchen
+# xray: v1=denken;v1=Gehen
 # vocab: die_krankschreibung, die_apotheke
 # english: Alright — just remember for exams or jobs in Germany, you always need an official Krankschreibung! Now head across the street to Löwen-Apotheke — get well soon!
 Gut — denken Sie bei Prüfungen oder einem Job in Deutschland aber immer an die Krankschreibung! Gehen Sie jetzt zur Löwen-Apotheke — gute Besserung!
@@ -174,7 +174,7 @@ Gut — denken Sie bei Prüfungen oder einem Job in Deutschland aber immer an di
 # register: narrator
 # vocab: die_apotheke, der_apotheker, das_rezept, die_tablette, der_hustensaft
 # english: 10:35 AM. Inside the warm oak-lined Löwen-Apotheke, sunlight glints off amber apothecary bottles as pharmacist Herr Thomas Kramer takes your prescription with a kind smile.
-10:35 Uhr. In der warmen Löwen-Apotheke glänzen braune Glasflaschen im Sonnenlicht. Apotheker Herr Thomas Kramer nimmt Ihr Rezept mit einem freundlichen Lächeln entgegen.
+10:35 Uhr. In der warmen Löwen-Apotheke glänzen braune Glasflaschen im Sonnenlicht. Apotheker Herr Thomas Kramer nimmt dein Rezept mit einem freundlichen Lächeln entgegen.
 
 # speaker: apotheker_kramer
 # mood: friendly
@@ -211,7 +211,7 @@ Du liest die Dosierung auf der Packung und bezahlst in der Löwen-Apotheke.
     # mood: warm
     # register: Sie
     # kultur: +6 :: Deutsche Apotheken-Dosierung genau gelesen
-    # xray: v2=stimmt;v2=nehmen
+    # xray: v1=Sagen
     # vocab: die_dosierung, nach, das_essen
     # english: Exactly right — three times daily after eating, and one spoon of cough syrup in the evening! Repeat it once with „sollen“ so it sticks.
     Genau richtig — dreimal täglich nach dem Essen, und abends einen Löffel Hustensaft! Sagen Sie es noch einmal mit „sollen“.
@@ -228,13 +228,13 @@ Bestätige die Dosierung mit dem Modalverb „sollen“!
 # mood: warm
 # register: Sie
 # phone_ping: mina_ep8_anmeldung_clock
-# xray: v2=bleiben;v2=trinken
-# vocab: die_besserung, das_bett, heiss, der_apfelmost
+# xray: v1=Bleiben;v1=trinken
+# vocab: die_besserung, das_bett, heiss, der_tee
 # english: Perfect! Stay warmly in bed, drink lots of hot tea, and by Thursday you will feel fit again! Get well soon!
 Perfekt! Bleiben Sie warm im Bett, trinken Sie viel heißen Tee, und am Donnerstag sind Sie wieder fit! Gute Besserung!
 
 # speaker: thought
 # register: thought
 # episode_complete: true
-I just survived my first German doctor's visit AND pharmacy run completely in German — Versichertenkarte, symptoms in Präteritum, sollen advice, and dosage labels! Oh — Mina just left hot ginger tea outside my door AND reminded me: my booked Bürgeramt Anmeldung appointment is coming up next week, and I still need Herr Hoffmann's signed Wohnungsgeberbestätigung! Episode 8: done!
+I just survived my first German doctor's visit AND pharmacy run completely in German — Versichertenkarte, symptoms in Präteritum, sollen advice, and dosage labels! Oh — Mina left hot ginger tea outside Room 204 and reminded me: once I'm fit again on Thursday (Day 11), we are tackling Episode 9 — opening my German Sparkasse bank account and getting a local SIM card! Episode 8: done!
 -> END

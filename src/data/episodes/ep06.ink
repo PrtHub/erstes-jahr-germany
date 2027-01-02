@@ -59,13 +59,41 @@ Du liest den Speiseplan der Uni-Mensa Rempartstraße und wählst dein Mittagesse
     Stark — mit deiner UniCard sparst du sofort Geld! Und ehrlich: In Freiburg schmeckt die Mensa richtig gut.
 }
 
+{ mensa_meal == "spaetzle":
+    # speaker: jonas
+    # mood: warm
+    # register: du
+    # xray: v2=schmecken
+    # vocab: die_kaesespaetzle, schmecken, lecker
+    # english: Käsespätzle with crispy onions — real Baden student food! They always taste amazing at Rempartstraße!
+    Käsespätzle mit Röstzwiebeln — echte badische Küche! Die schmecken in der Rempartstraße immer klasse!
+}
+{ mensa_meal == "curry":
+    # speaker: jonas
+    # mood: warm
+    # register: du
+    # xray: v2=nimmt
+    # vocab: vegan, nehmen, der_freitag
+    # english: Vegan lentil curry — just like Mina! She picks this climate-friendly dish almost every Friday!
+    Veganes Linsencurry — genau wie Mina! Sie nimmt diesen Klimateller fast jeden Freitag!
+}
+{ mensa_meal == "schnitzel":
+    # speaker: jonas
+    # mood: amused
+    # register: du
+    # xray: v2=ist
+    # vocab: der_klassiker, das_mittagessen
+    # english: Chicken schnitzel with fries — the classic Mensa dish! Real student fuel!
+    Hähnchen-Schnitzel mit Pommes — der Mensa-Klassiker! Das ist echtes Studenten-Essen!
+}
+
 # speaker: jonas
 # mood: friendly
 # register: du
-# xray: v2=nimmst
+# xray: v2=möchtest;end=essen
 # vocab: moechte, essen, der_salat, gern
-# english: Alright, before we grab our trays — tell me in clean German what you want to eat today!
-Also, bevor wir die Tabletts holen — sag mal auf gutem Deutsch, was du heute essen möchtest!
+# english: Alright, before the trays — say in clean German: what would you like to eat today?
+Also, vor den Tabletts — sag mal auf gutem Deutsch: Was möchtest du heute essen?
 
 # speaker: narrator
 # register: narrator
@@ -77,7 +105,7 @@ Bilde einen Satz mit dem Modalverb „möchte“ und „essen“ am Ende!
 # speaker: mina
 # mood: warm
 # register: du
-# xray: v2=trinken;v2=sitzt
+# xray: v1=Hol;v2=sitzt
 # vocab: der_innenhof, die_pause, treffen, der_freund
 # english: Perfect! Grab an espresso in a reusable cup — let us head outside into the sunlit courtyard! My friend Lukas from geography is already sitting in the sun.
 Perfekt! Hol dir noch einen Espresso im Mehrwegbecher — gehen wir raus in den sonnigen Innenhof! Mein Kumpel Lukas aus der Geografie sitzt dort schon in der Sonne.
@@ -138,6 +166,7 @@ Und erzähl mal — was machst du in deiner Freizeit gern? Ich fahre gern Fahrra
 # mood: warm
 # register: du
 # kultur: +6 :: Hobbys & „gern“ natürlich genutzt
+# rel: lukas +10
 # xray: v2=passt;v2=kannst
 # vocab: wandern, fotografieren, der_schwarzwald, koennen
 # english: Oh, that fits Freiburg one hundred percent! From campus you can literally walk straight into the forest in fifteen minutes!
@@ -150,7 +179,8 @@ Oh, das passt zu hundert Prozent nach Freiburg! Vom Campus aus kannst du in fün
 # mood: warm
 # register: du
 # kultur: +6 :: „gern / lieber“ perfekt gesteigert!
-# xray: v2=klingt;v2=koennen
+# rel: lukas +10
+# xray: v2=schlägt;v2=müssen;end=kochen
 # vocab: kochen, lieber, der_kaffee, die_sonne
 # english: Haha, coffee in the Freiburg sun beats everything — and next week we must cook pasta together in your dorm kitchen!
 Haha, Kaffee in der Freiburger Sonne schlägt alles — und nächste Woche müssen wir unbedingt zusammen in eurer Wohnheimküche kochen!
@@ -162,6 +192,7 @@ Haha, Kaffee in der Freiburger Sonne schlägt alles — und nächste Woche müss
 # mood: amused
 # register: du
 # kultur: -3 :: Vokalwechsel „er isst“ (nicht „esst“)
+# rel: lukas +5
 # upgrade: stem_change_essen
 # xray: v2=isst;v2=nimmt
 # vocab: essen, nehmen, sprechen
@@ -209,5 +240,5 @@ Mega — das wird ein toller Samstag! Hier ist meine Nummer für dein Handy. Bis
 # speaker: thought
 # register: thought
 # episode_complete: true
-Espresso warm in my hand, autumn leaves drifting over bicycles in the sunlit Uni-Innenhof, and a brand-new friend's number buzzing in my DeutschPhone for Saturday morning at the Münstermarkt. Six days in Germany and I don't just survive here — I belong here! Episode 6: done!
+Espresso warm in my hand, autumn leaves drifting over bicycles in the sunlit Uni-Innenhof, and a brand-new friend's number buzzing in my DeutschPhone for Saturday morning at the Münstermarkt. Five days in Germany and I don't just survive here — I belong here! Episode 6: done!
 -> END

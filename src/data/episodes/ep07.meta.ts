@@ -17,9 +17,9 @@ export const EP07_PHONE_MESSAGES: Record<string, Omit<PhoneMessage, 'unread'>> =
     senderName: 'Mina Al-Mansoor',
     time: '13:05',
     german:
-      'Gesundheit!! Der Wind auf dem Schlossberg war echt eisig — trink heute Abend heißen Ingwertee, sonst liegst du am Montag mit Fieber im Bett! 🫖🤧',
+      'Gesundheit!! Der Wind auf dem Schlossberg ist echt eisig — trink heute Abend heißen Ingwertee, sonst liegst du am Montag mit Fieber im Bett! 🫖🤧',
     englishHint:
-      'Bless you!! The wind on the Schlossberg was really icy — drink hot ginger tea tonight or you’ll be in bed with a fever on Monday!',
+      'Bless you!! The wind on the Schlossberg is really icy — drink hot ginger tea tonight or you’ll be in bed with a fever on Monday!',
   },
 };
 
